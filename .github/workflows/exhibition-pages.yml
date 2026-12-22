@@ -2,6 +2,11 @@ name: Deploy Jiji Sustainable Exhibition
 on:
   push:
     branches: [jiji-sustainable-exhibition]
+    paths:
+      - 'exhibition/**'
+      - 'research/**'
+      - 'index.html'
+      - '.github/workflows/exhibition-pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
