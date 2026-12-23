@@ -1,0 +1,31 @@
+const scenarios={
+banana:{status:'已查證地方農產',banner:'集集山蕉列於縣府地方特產；個別供應鏈與金流尚未查證。',labels:['土地、土壤、水、山蕉','種植、採收與分級','鮮果、加工與體驗可能','居民、旅客、合作通路','收益、工作、地方認同','香蕉假莖去向待確認'],nodes:{
+resource:['資源投入','集集山蕉列於南投縣政府地方特產資料。個別果園位置、品種、季節與農業投入仍待農友訪談。','已查證地方農產；來源：南投縣政府鄉鎮特產頁。'],
+maker:['農友與生產者','農友栽培、照護、採收與分級是價值鏈的關鍵環節。本展尚未取得特定山蕉農友、農場名稱或訪談，故以角色模型呈現。','一般生產流程；個別集集生產者待確認。'],
+product:['商品與服務','鮮蕉是可確認的農產品類型。乾燥、烘焙、果醬、體驗等加工或服務是否由集集場域實際提供，仍待查證。','鮮果為地方農產；其他加工/服務屬待確認情境。'],
+consumer:['消費者與夥伴','居民、旅客及零售通路可能成為消費者。實際販售地點、合作品牌、採購量與通路關係尚未取得可靠資料。','可能的市場角色；合作關係待確認。'],
+return:['地方回饋','若產品由在地生產、加工並銷售，價值可能回到農友、加工者與服務提供者；收入分配與地方就業效果目前沒有量化資料。','策展分析；沒有金流數字。'],
+reuse:['剩餘資材再利用','香蕉假莖纖維、葉片或果品加工剩餘物可作為材料研究方向，但本展尚未證實集集業者實際取纖或再利用。','構想／待查證，非集集已實施案例。']}},
+produce:{status:'已查證地方農產',banner:'南投縣政府列出集集山蕉、番石榴與巨峰葡萄等地方農產；個別供應鏈待訪談。',labels:['土地、水與多樣農作','小農與農業勞動','鮮果、產地體驗','居民、旅客與通路','農業收入與地方連結','枝葉、果品剩餘物待查'],nodes:{
+resource:['資源投入','集集地方特產資料包括山蕉、番石榴與巨峰葡萄等。不同作物所需土地、水、栽培管理與季節各異。','已查證地方農產；種植細節仍待農業資料。'],
+maker:['農友與生產者','農友負責栽培、田間管理、採收與分級。本展尚未獲得特定農戶名單或訪談，不以虛構人物代替。','農業角色模型；特定農友待訪談。'],
+product:['商品與服務','鮮果、分級包裝、產地導覽或食農教育可能形成產品與服務組合；哪些已在集集提供，需與場域逐一確認。','鮮果為事實基礎；體驗服務待確認。'],
+consumer:['消費者與夥伴','地方居民、遊客、商店及可能的批發通路構成需求端。未取得實際合作名單與交易資料。','通用價值鏈；實際連結待確認。'],
+return:['地方回饋','消費可支持生產者和地方服務，但收益分配、在地採購比例及就業效果不可在沒有數據時量化。','策展分析；無經濟效益估算。'],
+reuse:['剩餘資材再利用','枝葉、果皮與不適售果可能有堆肥或加工用途，需確認現行處理方式、食品安全與成本。','待查證及構想情境。']}},
+bamboo:{status:'待進一步確認',banner:'文福農場為優先研究案例；竹林管理、綠竹筍生產與副產物去向尚待一手查證。',labels:['竹林、土壤、水、竹筍','文福農場／竹筍農友','綠竹筍與農事體驗','居民、旅客與市場','農業收入與食農教育','竹材邊料去向待訪'],nodes:{
+resource:['資源投入','本展研究指定集集廣文里文福農場作為待查案例。竹林面積、竹種、管理方式與水土涵養成效尚未取得公開一手證據。','待進一步確認。'],
+maker:['農友與生產者','文福農場經營者與實際工作者需訪談，確認生產季、採收流程、竹林撫育及農業勞動。不得預設農場已提供體驗。','待訪談；尚無人物授權。'],
+product:['商品與服務','綠竹筍產品與食農教育可作為訪談問題。農場有無加工、導覽、課程或販售服務，待當事人確認。','待進一步確認。'],
+consumer:['消費者與夥伴','可能的客群包含在地居民、遊客、餐飲與零售通路。實際客戶、合作夥伴與銷售方式須由農場提供佐證。','待進一步確認。'],
+return:['地方回饋','若有在地銷售或教育服務，可能連結農業收入、地方就業與食農知識傳遞；效益目前不可量化。','策展分析，尚無實證。'],
+reuse:['剩餘資材再利用','竹材邊料可研究工藝、覆蓋或其他用途，但需先確認農場目前怎麼處理、是否有需求與加工可行性。','構想，非已證實實踐。']}},
+culture:{status:'場域已查證；合作與經濟關係待確認',banner:'明新書院、舊武昌宮遺蹟等文化場域可查證；導覽、販售或合作收益關係仍須訪談。',labels:['建築、記憶與地方知識','文化保存者與場域管理者','參訪、導覽與教育','旅客、學校與居民','文化保存與地方認同','修繕材料循環待研究'],nodes:{
+resource:['資源投入','文化場域仰賴建築、歷史記憶、地方知識、管理與維護資源。明新書院與舊武昌宮遺蹟均有官方文化資料。','場域存在與文化背景已查證。'],
+maker:['文化保存者','管理人員、地方團體、研究者與導覽者可能參與保存與詮釋。本展未取得特定人物訪談或合作名單。','角色模型；個別人員待訪談。'],
+product:['商品與服務','文化參訪、導覽、教育活動或地方出版可能形成文化服務。各場域實際服務內容與營運方式應個別確認。','場域已查證；服務設計待確認。'],
+consumer:['消費者與夥伴','旅客、學校、研究者與居民是可能的參與者。未有資料可證明特定消費或採購合作關係。','可能參與角色；合作未查證。'],
+return:['地方回饋','參與能支持文化記憶傳承與地方認同；若涉及收入或維護經費，必須取得場域管理單位資料才能描述。','文化價值分析；無金流數據。'],
+reuse:['剩餘資材再利用','修繕材料、展覽耗材或活動資源的循環管理可成為後續研究方向，並非目前已證實的場域措施。','構想。']}}
+};
+let current='banana';const ids=['resource','maker','product','consumer','return','reuse'];function applyScenario(key){current=key;const s=scenarios[key];document.getElementById('evidenceBanner').innerHTML='<b>資料狀態：'+s.status+'</b><span>'+s.banner+'</span>';const labels=['labelResource','labelMaker','labelProduct','labelConsumer','labelReturn','labelReuse'];labels.forEach((id,i)=>document.getElementById(id).textContent=s.labels[i]);document.querySelectorAll('[data-scenario]').forEach(b=>b.classList.toggle('active',b.dataset.scenario===key));document.querySelectorAll('[data-node]').forEach(b=>b.classList.remove('selected'));renderNode('resource');}function renderNode(id){const s=scenarios[current].nodes[id];const box=document.getElementById('nodeDetail');box.innerHTML='<span class="detail-tag">'+(ids.indexOf(id)+1)+' / '+id.toUpperCase()+'</span><h2>'+s[0]+'</h2><p>'+s[1]+'</p><small class="state-note">'+s[2]+'</small>';document.querySelectorAll('[data-node]').forEach(b=>b.classList.toggle('selected',b.dataset.node===id));}document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>applyScenario(b.dataset.scenario)));document.querySelectorAll('[data-node]').forEach(b=>b.addEventListener('click',()=>renderNode(b.dataset.node)));applyScenario('banana');
