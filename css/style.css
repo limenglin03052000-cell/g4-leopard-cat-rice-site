@@ -134,3 +134,13 @@ html.intro-reveal-ready #intro .intro-grid:not(.entered),html.intro-reveal-ready
 .hero-credit,.hero-stage::after{opacity:var(--copy-opacity,1)}
 .hero-index{background:linear-gradient(#18201933,#18201966)}
 @media(prefers-reduced-motion:reduce){.hero-journey{height:100vh;height:100svh}.hero-stage{position:relative}.hero-photo{animation:none;filter:none;transform:none;inset:0}.hero-grid,.hero-scroll,.hero-credit{opacity:1!important}}
+
+/* V08: isolate camera compositing and separate exhibition pages. */
+.hero-photo{will-change:transform;animation:camera-focus 8s ease-out both;backface-visibility:hidden}
+@keyframes camera-focus{from{filter:blur(9px)}to{filter:blur(0)}}
+.hero-photo.camera-ready{animation:none;filter:none}
+.hero-grid{will-change:opacity}
+.exhibit-page .topbar{position:sticky;top:0;background:#24352c;color:#f8f5e9}
+.exhibit-page .chapter-navigation{display:flex;justify-content:center;align-items:center;gap:clamp(16px,5vw,70px);flex-wrap:wrap;padding:40px var(--pad);background:#e8e4da;color:#24352c}
+.exhibit-page .chapter-navigation a{text-decoration:none;border-bottom:1px solid currentColor;padding:8px 0}
+@media(prefers-reduced-motion:reduce){.hero-photo{will-change:auto;transform:none!important}}

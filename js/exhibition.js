@@ -5,7 +5,7 @@
   const $ = (query) => document.querySelector(query);
   const $all = (query) => [...document.querySelectorAll(query)];
   const element = (tag, text, className) => { const el=document.createElement(tag); if(text!==undefined)el.textContent=text; if(className)el.className=className; return el; };
-  const sourceLink = (ref, text="閱讀來源 ↗") => {const a=element("a",text,"inline-link");a.href=ref;return a;};
+  const sourceLink = (ref, text="閱讀來源 ↗") => {const a=element("a",text,"inline-link");a.href=/^#ref\d+$/.test(ref)?"exhibit-sources.html"+ref:ref;return a;};
   const bindButtons = (selector, attr, onSelect) => $all(selector).forEach(btn=>btn.addEventListener("click",()=>{
     $all(selector).forEach(peer=>{const active=peer===btn;peer.classList.toggle("active",active);peer.setAttribute("aria-pressed",String(active));});
     onSelect(btn.dataset[attr]);
@@ -25,7 +25,10 @@
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!nav.hidden){menu(false);toggle.focus();}});
   document.addEventListener("click",event=>{if(!nav.hidden&&!nav.contains(event.target)&&!toggle.contains(event.target))menu(false);});
   const hero=$(".hero"), header=$(".topbar"), reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  if(!hero)return;
   const journey=$(".hero-journey"), stage=$(".hero-stage");
+  const photo=$(".hero-photo");
+  photo.addEventListener("animationend",()=>photo.classList.add("camera-ready"),{once:true});
   let pending=false;
   function updateOpening(){
     pending=false;
@@ -38,8 +41,8 @@
     const range=Math.max(1,journey.offsetHeight-height);
     const p=reduced.matches?0:Math.max(0,Math.min(1,-rect.top/range));
     const fade=Math.max(0,Math.min(1,(p-.65)/.30));
-    hero.style.setProperty("--camera-offset",(-p*height*.35)+"px");
-    hero.style.setProperty("--copy-opacity",String(1-fade));
+    photo.style.transform="translate3d(0,"+(-p*height*.35)+"px,0)";
+    stage.style.setProperty("--copy-opacity",String(1-fade));
     const hidden=fade>=1;
     stage.inert=hidden;
   }
