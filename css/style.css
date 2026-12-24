@@ -164,14 +164,11 @@ html.intro-reveal-ready #intro .intro-grid:not(.entered),html.intro-reveal-ready
 @media(max-width:820px){.hero-mark h1{font-size:clamp(27px,5.6vw,44px)}.hero-left h2{font-size:clamp(30px,7vw,54px)}}
 @media(max-height:520px) and (orientation:landscape){.hero-mark h1{font-size:24px}.hero-left h2{font-size:35px}}
 
-/* V11: heavy editorial title, quiet horizontal species keywords. */
-.hero-left h2,.hero-left h2 span{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900}
+
+/* V13: restore original light typography, enlarge title, keep horizontal keywords. */
+.hero-left h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,calc(var(--unit)*5.445),106px)}
+.hero-left h2 span{font-size:1em;font-weight:inherit}
 .hero-words{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:clamp(10px,1.5vw,26px);margin-top:14px;letter-spacing:.22em;white-space:nowrap}
 .hero-words li{padding:0}
-@media(max-width:820px){.hero-words{gap:12px;font-size:11px;letter-spacing:.15em}}
-@media(max-height:520px) and (orientation:landscape){.hero-words{margin-top:6px;font-size:9px}}
-
-/* V12: use full font family to avoid mixed fallback glyphs; normalize title metrics. */
-.hero-left h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;font-synthesis:none;font-size-adjust:none;line-height:1.18;letter-spacing:.24em}
-.hero-left h2 span{font:inherit;display:block;letter-spacing:inherit;line-height:inherit}
-.hero-words li{font:inherit;letter-spacing:inherit}
+@media(max-width:820px){.hero-left h2{font-size:clamp(32px,7.5vw,59px)}.hero-words{gap:12px;font-size:11px;letter-spacing:.15em}}
+@media(max-height:520px) and (orientation:landscape){.hero-left h2{font-size:38px}.hero-words{margin-top:6px;font-size:9px}}
