@@ -24,26 +24,21 @@
   toggle.addEventListener("click",()=>menu(nav.hidden));nav.addEventListener("click",event=>{if(event.target.closest("a"))menu(false);});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!nav.hidden){menu(false);toggle.focus();}});
   document.addEventListener("click",event=>{if(!nav.hidden&&!nav.contains(event.target)&&!toggle.contains(event.target))menu(false);});
-  const hero=$(".hero"), stage=$(".hero-stage"), header=$(".topbar"), reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let scheduled=false;
-  function scroll(){
-    scheduled=false;
-    const rect=hero.getBoundingClientRect(), distance=Math.max(1,hero.offsetHeight-stage.offsetHeight);
-    const progress=Math.max(0,Math.min(1,-rect.top/distance));
-    const opening=rect.bottom>stage.offsetHeight*.15;
+  const hero=$(".hero"), header=$(".topbar"), reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  function updateHeader(){
+    const opening=hero.getBoundingClientRect().bottom>header.offsetHeight;
     document.documentElement.classList.toggle("opening-active",opening&&!reduced.matches);
     header.classList.toggle("solid",!opening);
     if(opening&&!nav.hidden)menu(false);
-    const amount=reduced.matches?0:Math.max(0,Math.min(1,(progress-.30)/.62));
-    const travel=reduced.matches?0:progress*stage.offsetHeight*.42;
-    stage.style.setProperty("--copy-opacity",String(1-amount*amount));
-    stage.style.setProperty("--copy-y",(-travel)+"px");
-    stage.style.setProperty("--image-y",(reduced.matches?0:progress*stage.offsetHeight*.045)+"px");
-    stage.style.setProperty("--shade",String(1-amount*.72));
   }
-  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(scroll);}}
-  window.addEventListener("scroll",schedule,{passive:true});
-  window.addEventListener("resize",schedule);
-  reduced.addEventListener("change",schedule);
-  scroll();
+  window.addEventListener("scroll",updateHeader,{passive:true});
+  window.addEventListener("resize",updateHeader);
+  updateHeader();
+  if("IntersectionObserver" in window&&!reduced.matches){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("entered");observer.unobserve(entry.target);}});
+    },{threshold:0,rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll("#intro .intro-grid,#intro .toc").forEach(el=>observer.observe(el));
+    document.documentElement.classList.add("intro-reveal-ready");
+  }
 })();
