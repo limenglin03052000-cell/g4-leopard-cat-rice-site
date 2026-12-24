@@ -14,31 +14,31 @@
 /* V01 opening A: independent typography layers; scroll fades their parent only. */
 .hero{position:relative;height:180svh;background:#263727;color:#f8f5e9}
 .hero-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;--unit:min(1vw,1.7778vh)}
-.hero-bg{position:absolute;inset:0;z-index:-2;background:url("../images/paddy-taiwan-hualien.jpg") center 57%/cover no-repeat;animation:opening-focus 6s cubic-bezier(.2,.65,.3,1) both}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url("../images/paddy-taiwan-hualien.jpg") center 57%/cover no-repeat;animation:opening-focus 12s cubic-bezier(.45,0,.55,1) both}
 .hero-stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#18201966,#1820192e 50%,#18201952),linear-gradient(0deg,#18201955,transparent 24%);opacity:var(--shade,1)}
 .hero-grid{position:absolute;inset:0;opacity:var(--copy-opacity,1);transform:translateY(var(--copy-y,0px));font-family:var(--serif)}
 .hero-mark{position:absolute;left:50%;top:5.5%;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.hero-mark h1{position:relative;isolation:isolate;font:500 clamp(32px,calc(var(--unit)*5),100px)/1.15 var(--serif);letter-spacing:-.11em;margin:0 .11em 0 0;animation:opening-arrive 1.7s .65s both}
+.hero-mark h1{position:relative;isolation:isolate;font:500 clamp(30px,calc(var(--unit)*4.5),82px)/1.15 var(--serif);letter-spacing:-.11em;margin:0 .11em 0 0;animation:opening-arrive 3s 1.5s both}
 .hero-mark h1::before{content:attr(data-shadow);position:absolute;left:19%;top:12%;z-index:-1;font-size:1.28em;letter-spacing:-.13em;color:#f8f5e9;opacity:.16;pointer-events:none}
-.hero-en{font:400 clamp(9px,calc(var(--unit)*.84),17px)/1.6 var(--sans);letter-spacing:.32em;margin-top:6px;animation:opening-arrive 1.5s 1.4s both}
-.hero-words{list-style:none;padding:0;margin:12px 0 0;font:400 clamp(12px,calc(var(--unit)*1.11),23px)/1.63 var(--serif);letter-spacing:.5em;animation:opening-arrive 1.8s 2s both}
+.hero-en{font:400 clamp(9px,calc(var(--unit)*.84),17px)/1.6 var(--sans);letter-spacing:.32em;margin-top:6px;animation:opening-arrive 3s 3s both}
+.hero-words{list-style:none;padding:0;margin:12px 0 0;font:400 clamp(11px,calc(var(--unit)*.95),18px)/1.63 var(--serif);letter-spacing:.5em;animation:opening-arrive 3.5s 4s both}
 .hero-words li{padding-left:.5em}
-.hero-left{position:absolute;left:8.194%;top:60.49%;transform:translateY(-.85em);animation:opening-arrive 1.8s 2.5s both}
-.hero-left h2{font:500 clamp(26px,calc(var(--unit)*4.167),84px)/1.16 var(--serif);letter-spacing:.4667em;white-space:nowrap}
-.hero-left h2 span{display:block;margin-left:calc(var(--unit)*6.806);font-size:.7667em;letter-spacing:.487em}
+.hero-left{position:absolute;left:8.194%;top:60.49%;transform:translateY(-.85em);animation:opening-arrive 4s 5s both}
+.hero-left h2{font:400 clamp(24px,calc(var(--unit)*3.5),68px)/1.16 var(--serif);letter-spacing:.38em;white-space:nowrap}
+.hero-left h2 span{display:block;margin-left:calc(var(--unit)*6.806);font-size:.7667em;letter-spacing:.38em}
 .hero-left p{margin:calc(var(--unit)*1.8) 0 0 calc(var(--unit)*7.22);font:400 clamp(12px,calc(var(--unit)*.98),20px)/1.6 var(--sans);letter-spacing:.22em}
-.hero-right{position:absolute;left:78.05%;top:33.33%;display:flex;flex-direction:row-reverse;gap:calc(var(--unit)*2.2);animation:opening-arrive 1.8s 2.8s both}
-.hero-right p{writing-mode:vertical-rl;font:400 clamp(15px,calc(var(--unit)*1.806),36px)/1.4 var(--serif);letter-spacing:.46em;white-space:nowrap}
-.hero-right p+p{margin:calc(var(--unit)*4.17) 0 0;font-size:clamp(12px,calc(var(--unit)*1.389),28px)}
-.hero-foot{position:absolute;bottom:6%;left:3.89%;right:3.89%;display:flex;justify-content:space-between;font:400 clamp(10px,calc(var(--unit)*.84),17px)/1.4 var(--sans);letter-spacing:.16em;animation:opening-arrive 1.5s 3s both}
+.hero-right{position:absolute;left:78.05%;top:33.33%;display:flex;flex-direction:row-reverse;gap:calc(var(--unit)*2.2);animation:opening-arrive 4s 5.5s both}
+.hero-right p{writing-mode:vertical-rl;font:400 clamp(13px,calc(var(--unit)*1.5),28px)/1.4 var(--serif);letter-spacing:.46em;white-space:nowrap}
+.hero-right p+p{margin:calc(var(--unit)*4.17) 0 0;font-size:clamp(11px,calc(var(--unit)*1.15),22px)}
+.hero-foot{position:absolute;bottom:6%;left:3.89%;right:3.89%;display:flex;justify-content:space-between;font:400 clamp(10px,calc(var(--unit)*.84),17px)/1.4 var(--sans);letter-spacing:.16em;animation:opening-arrive 3s 7s both}
 .hero-foot a{text-decoration:none}
 .hero-scroll{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:grid;place-items:center;width:44px;height:44px;text-decoration:none;opacity:var(--copy-opacity,1)}
-.scroll-arrow{animation:opening-arrive .7s 4.7s both,opening-blink 1.15s 5.4s 3}
+.scroll-arrow{animation:opening-arrive 1.8s 10s both,opening-blink 1.8s 11.8s 3}
 .hero-credit{position:absolute;right:3.89%;bottom:1.5%;max-width:90%;font:400 10px/1.4 var(--sans);color:#f8f5e9;text-shadow:0 1px 4px #000;text-align:right}
 .topbar{background:rgba(24,38,29,.42)}
 html.opening-active .topbar{opacity:0;visibility:hidden;pointer-events:none}
 html.opening-active .topbar:focus-within{opacity:1;visibility:visible;pointer-events:auto}
-@keyframes opening-focus{from{filter:blur(14px);transform:scale(1.12)}to{filter:blur(0);transform:scale(1)}}
+@keyframes opening-focus{from{filter:blur(20px);transform:scale(1.08)}to{filter:blur(0);transform:scale(1)}}
 @keyframes opening-arrive{from{opacity:0}to{opacity:1}}
 @keyframes opening-blink{0%,100%{opacity:1}50%{opacity:.2}}
 @media(max-width:820px){
@@ -63,3 +63,10 @@ html.opening-active .topbar:focus-within{opacity:1;visibility:visible;pointer-ev
 html.large-type .hero-words{font-size:clamp(15px,calc(var(--unit)*1.4),28px)}
 html.large-type .hero-left p{font-size:clamp(15px,calc(var(--unit)*1.2),24px)}
 @media(prefers-reduced-motion:reduce){.hero{height:100svh}.hero-stage{position:relative}.hero-grid{opacity:1!important;transform:none!important}.hero-bg{filter:none;transform:none}.hero-stage::after{opacity:1}}
+
+/* Quiet opening: secondary typography stays subordinate; credits remain visible. */
+.hero-mark h1::before{opacity:.10}
+.hero-en,.hero-words,.hero-left p,.hero-right p+p,.hero-foot{color:#e3e3d5}
+.hero-foot span{display:none}
+.hero-left p{max-width:34vw;letter-spacing:.12em}
+@media(max-width:820px){.hero-mark h1{font-size:clamp(34px,7vw,55px)}.hero-words{font-size:12px}.hero-left h2{font-size:clamp(23px,5vw,39px)}.hero-left p{max-width:68vw}.hero-right p{font-size:13px}.hero-right p+p{font-size:11px}}
