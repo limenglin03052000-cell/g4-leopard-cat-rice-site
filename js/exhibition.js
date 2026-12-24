@@ -25,15 +25,29 @@
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!nav.hidden){menu(false);toggle.focus();}});
   document.addEventListener("click",event=>{if(!nav.hidden&&!nav.contains(event.target)&&!toggle.contains(event.target))menu(false);});
   const hero=$(".hero"), header=$(".topbar"), reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-  function updateHeader(){
-    const opening=hero.getBoundingClientRect().bottom>header.offsetHeight;
+  const journey=$(".hero-journey"), stage=$(".hero-stage");
+  let pending=false;
+  function updateOpening(){
+    pending=false;
+    const rect=hero.getBoundingClientRect();
+    const opening=rect.bottom>header.offsetHeight;
     document.documentElement.classList.toggle("opening-active",opening&&!reduced.matches);
     header.classList.toggle("solid",!opening);
     if(opening&&!nav.hidden)menu(false);
+    const height=stage.offsetHeight;
+    const range=Math.max(1,journey.offsetHeight-height);
+    const p=reduced.matches?0:Math.max(0,Math.min(1,-rect.top/range));
+    const fade=Math.max(0,Math.min(1,(p-.65)/.30));
+    hero.style.setProperty("--camera-offset",(-p*height*.35)+"px");
+    hero.style.setProperty("--copy-opacity",String(1-fade));
+    const hidden=fade>=1;
+    stage.inert=hidden;
   }
-  window.addEventListener("scroll",updateHeader,{passive:true});
-  window.addEventListener("resize",updateHeader);
-  updateHeader();
+  function scheduleOpening(){if(!pending){pending=true;requestAnimationFrame(updateOpening);}}
+  window.addEventListener("scroll",scheduleOpening,{passive:true});
+  window.addEventListener("resize",scheduleOpening);
+  reduced.addEventListener("change",scheduleOpening);
+  updateOpening();
   if("IntersectionObserver" in window&&!reduced.matches){
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("entered");observer.unobserve(entry.target);}});

@@ -120,3 +120,17 @@ html.intro-reveal-ready #intro .intro-grid:not(.entered),html.intro-reveal-ready
 .hero-grid{z-index:2}
 .hero-bg{transform-origin:center;clip-path:inset(0)}
 @media(prefers-reduced-motion:reduce){.hero-bg{position:sticky;transform:none}}
+
+
+/* V07: one photographic camera, stationary opening copy, static index. */
+.hero{overflow:clip;isolation:isolate}
+.hero-bg{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;background:none;animation:none;filter:none;transform:none;clip-path:none;z-index:-2}
+.hero-photo{position:absolute;inset:0 0 -35%;background:url("../images/paddy-taiwan-hualien.jpg") center/cover no-repeat;transform:translate3d(0,var(--camera-offset,0px),0);animation:camera-focus 12s cubic-bezier(.45,0,.55,1) both}
+@keyframes camera-focus{from{filter:blur(20px)}to{filter:blur(0)}}
+.hero-journey{height:220vh;height:220svh}
+.hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero-grid,.hero-scroll{opacity:var(--copy-opacity,1);transform:none}
+.hero-scroll{transform:translateX(-50%)}
+.hero-credit,.hero-stage::after{opacity:var(--copy-opacity,1)}
+.hero-index{background:linear-gradient(#18201933,#18201966)}
+@media(prefers-reduced-motion:reduce){.hero-journey{height:100vh;height:100svh}.hero-stage{position:relative}.hero-photo{animation:none;filter:none;transform:none;inset:0}.hero-grid,.hero-scroll,.hero-credit{opacity:1!important}}
