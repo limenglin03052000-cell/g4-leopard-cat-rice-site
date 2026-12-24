@@ -34,9 +34,11 @@
     document.documentElement.classList.toggle("opening-active",opening&&!reduced.matches);
     header.classList.toggle("solid",!opening);
     if(opening&&!nav.hidden)menu(false);
-    const amount=reduced.matches?0:Math.max(0,Math.min(1,(progress-.08)/.57));
-    stage.style.setProperty("--copy-opacity",String(1-amount));
-    stage.style.setProperty("--copy-y",(-amount*24)+"px");
+    const amount=reduced.matches?0:Math.max(0,Math.min(1,(progress-.30)/.62));
+    const travel=reduced.matches?0:progress*stage.offsetHeight*.42;
+    stage.style.setProperty("--copy-opacity",String(1-amount*amount));
+    stage.style.setProperty("--copy-y",(-travel)+"px");
+    stage.style.setProperty("--image-y",(reduced.matches?0:progress*stage.offsetHeight*.045)+"px");
     stage.style.setProperty("--shade",String(1-amount*.72));
   }
   function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(scroll);}}
