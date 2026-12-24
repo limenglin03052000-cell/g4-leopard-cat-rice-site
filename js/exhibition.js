@@ -24,8 +24,24 @@
   toggle.addEventListener("click",()=>menu(nav.hidden));nav.addEventListener("click",event=>{if(event.target.closest("a"))menu(false);});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!nav.hidden){menu(false);toggle.focus();}});
   document.addEventListener("click",event=>{if(!nav.hidden&&!nav.contains(event.target)&&!toggle.contains(event.target))menu(false);});
-  const hero=$(".hero"), header=$(".topbar"), grid=$(".hero-grid"), reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const hero=$(".hero"), stage=$(".hero-stage"), header=$(".topbar"), reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   let scheduled=false;
-  function scroll(){scheduled=false;const height=hero.clientHeight,y=window.scrollY;header.classList.toggle("solid",y>height-95);if(!reduced.matches){const amount=Math.min(1,Math.max(0,(y-height*.10)/(height*.70)));grid.style.opacity=String(1-amount);grid.style.transform="translateY("+(-amount*46)+"px)";}else{grid.style.opacity="";grid.style.transform="";}}
-  window.addEventListener("scroll",()=>{if(!scheduled){scheduled=true;requestAnimationFrame(scroll);}}, {passive:true});window.addEventListener("resize",scroll);reduced.addEventListener("change",scroll);scroll();
+  function scroll(){
+    scheduled=false;
+    const rect=hero.getBoundingClientRect(), distance=Math.max(1,hero.offsetHeight-stage.offsetHeight);
+    const progress=Math.max(0,Math.min(1,-rect.top/distance));
+    const opening=rect.bottom>stage.offsetHeight*.15;
+    document.documentElement.classList.toggle("opening-active",opening&&!reduced.matches);
+    header.classList.toggle("solid",!opening);
+    if(opening&&!nav.hidden)menu(false);
+    const amount=reduced.matches?0:Math.max(0,Math.min(1,(progress-.08)/.57));
+    stage.style.setProperty("--copy-opacity",String(1-amount));
+    stage.style.setProperty("--copy-y",(-amount*24)+"px");
+    stage.style.setProperty("--shade",String(1-amount*.72));
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(scroll);}}
+  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("resize",schedule);
+  reduced.addEventListener("change",schedule);
+  scroll();
 })();
