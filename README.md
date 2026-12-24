@@ -1,85 +1,24 @@
-# 飯碗裡的石虎足跡：在集集，我們共同種下的風景
+# 土地上的鄰居｜石虎、人與農業的共存之路
+**V01 — bản nhánh độc lập để cùng rà soát nội dung.**
 
-數位人文地方策展專題實作｜第四組　文彤茵、孫浩恩、林廷紘、黎孟林
+## Chạy website
+Không có dependencies, không cần build hay API. Mở `index.html` trực tiếp hoặc phục vụ qua HTTP:
+`python3 -m http.server 8000` rồi truy cập http://localhost:8000 .
 
-網站網址：https://組長帳號.github.io/repo名稱/ 【待補：發布後貼上】
+## Sửa nội dung
+- `index.html`: kịch bản chính (phồn thể), bố cục 5 chương, nguồn và ảnh.
+- `data/content.js`: nội dung tương tác (nhận dạng, địa lý, môi trường, canh tác, vai trò).
+- `css/style.css`: hệ màu, typography, bố cục responsive, chế độ chữ lớn.
+- `js/exhibition.js`: điều khiển tương tác, menu, chuyển cảnh, chế độ chữ lớn.
+- `images/`: 4 ảnh có nguồn & ghi công ở cuối triển lãm; ảnh minh họa không được mô tả là cảnh thật ở 鹿光米農場.
 
-> 這個 repo 已經放好**可以直接上線的網站初稿**：依提案「序曲→轉折→共好→行動」四章，文字、圖片和 8 個互動元件都能運作。
-> 你們的任務是把 **【待補】虛線框** 換成集集訪談、友善店家資訊與自己拍的照片，並把藍色框 **【待查證】** 的內容查清楚。
+## Chốt sau V01
+1. Đọc và duyệt lại toàn bộ kịch bản, tên triển lãm, danh sách thành viên.
+2. Xác minh hiệu lực chứng nhận hiện tại, tình hình chi phí, thu nhập, trợ cấp và dữ liệu quan sát石虎 ở chính nông trại. Không lấy dữ liệu vùng Nam Đầu làm bằng chứng cho một nông trại.
+3. Thay ảnh minh họa bằng ảnh thực địa đã được phép sử dụng. Nguồn báo cáo chính thức về 鹿光米 có liên kết trong chương 04, chưa sao chép ảnh trong đó.
+4. Cân nhắc thêm bản đồ địa lý chuẩn có nguồn; phần địa lý V01 là sơ đồ tỷ lệ khái niệm, không phải bản đồ phân bố.
+5. Nội dung hỗ trợ bằng AI được ghi rõ cuối trang. Không có video/âm nhạc AI, chatbot, theo dõi cá nhân hay thanh toán.
+6. Nhánh riêng để rà soát, chưa triển khai Pages. Chỉ đổi website của nhóm khi mọi người chốt nội dung và cách triển khai.
 
-## 站圖與分工
-
-```
-index.html 首頁
-├── home.html     序曲：石虎的家在哪裡？
-├── crisis.html   轉折：田埂邊的危機
-├── together.html 共好：一口好米，一隻石虎
-├── action.html   行動：餐桌上的選擇題
-├── about.html    關於本展
-└── sources.html  參考資料與授權
-```
-
-| 檔名 | 頁面 | 負責人 | 已完成的互動元件 | 你要補的【待補】 |
-|---|---|---|---|---|
-| index.html | 首頁 | 文彤茵（組長） | 章節卡片 | 實地照片＋一句話 |
-| home.html | 序曲 | 孫浩恩 | 石虎 vs 家貓找特徵 | 集集石虎目擊小故事 |
-| crisis.html | 轉折 | 林廷紘 | 四個危機翻牌、老鼠藥連鎖反應、田埂今昔切換 | 農友或研究人員的觀點 |
-| together.html | 共好 | 黎孟林 | 如果我是農友（給付計算）、紅外線自動相機 | 集集小農訪談（本章最重要）、查證集集石虎米 |
-| action.html | 行動 | 文彤茵 | 三道生活選擇題、石虎腳印承諾牆 | 集集友善店家清單 |
-| about.html | 關於本展 | 林廷紘 | — | 四人自我介紹 |
-| sources.html | 參考資料與授權 | 孫浩恩 | — | 補齊來源連結、確認作者待補的圖片 |
-
-> 分工依提案分工表調整（孫浩恩負責整理資料，所以負責參考資料頁），組內可以改；改了請更新這張表。
-> 第一組（蕉換未來）也談石虎與友善農作，你們的重點是**稻米**與**餐桌選擇**，可以互相參考但不要重複。
-
-## 待辦清單（建議開成 Issues）
-
-- [ ] 首頁：放實地照片
-- [ ] 序曲：訪談集集鎮民，寫 2–3 則石虎目擊小故事（不寫精確地點）
-- [ ] 轉折：訪談農友或研究人員，寫「為什麼以前會用老鼠藥」
-- [ ] 共好：訪問集集友善石虎農作稻農（含照片，取得同意）
-- [ ] 共好：查證集集是否有「石虎米」產品與販售地點
-- [ ] 共好：（選做）向研究單位申請真實自動相機畫面，替換示意照
-- [ ] 行動：整理集集友善店家清單（取得店家同意）
-- [ ] 行動：（選做）承諾牆改用 Google 表單
-- [ ] 關於本展：四人自我介紹
-- [ ] 參考資料：補齊農業部、南投分署資料連結；確認白鼻心照片作者
-- [ ] 全站：手機版檢查
-- [ ] 發布 v1.0 Release（展覽開幕）
-
-## 工作規則
-
-1. 只修改自己負責的頁面；共用的 `css/style.css`、`js/main.js` 由組長修改（或先在群組說一聲）。
-2. 開始工作前，先在原始檔控制按「同步變更」。
-3. 圖片放在 `images/`，檔名用英文小寫加連字號（例如 `jiji-farmer-01.jpg`），每張 300 KB 以內。
-4. 連結與圖片一律使用相對路徑，不要以 `/` 開頭。
-5. 新增圖片時，同時把出處寫進 `sources.html`。
-6. **不要用老虎的圖代表石虎**（提案最後一頁是老虎）。
-7. 重要的 Copilot 提示詞記在 `PROMPTS.md`；完成 Issue 時提交訊息加 `closes #編號`。
-
-## 互動元件怎麼改？
-
-| 想改的東西 | 改哪裡 |
-|---|---|
-| 石虎辨識特徵 | `home.html` 的 `.spot-list` 按鈕 `data-answer` |
-| 四個危機 | `crisis.html` 的 `<button class="flip">` |
-| 老鼠藥連鎖說明 | `js/main.js` 第 3 段的 `TEXTS` |
-| 田埂今昔說明 | `js/main.js` 第 4 段 |
-| 給付金額 | `js/main.js` 第 5 段 |
-| 自動相機畫面 | `js/main.js` 第 6 段的 `FRAMES`（換成授權照片） |
-| 選擇題 | `action.html` 的 `.choice`；好選擇的按鈕要有 `class="best"` |
-| 承諾選項 | `action.html` 的 `<input name="pledge">` |
-
-## 檔案說明
-
-| 檔案或資料夾 | 用途 |
-|---|---|
-| `*.html` | 網站的各個頁面 |
-| `css/style.css` | 共用外觀（配色在檔案開頭） |
-| `js/main.js` | 所有互動元件 |
-| `images/` | 圖片 |
-| `PROMPTS.md` | AI 協作紀錄 |
-| `.devcontainer/` | Codespaces 設定，請勿刪除 |
-| `.github/copilot-instructions.md` | 給 Copilot 的共同規則，請勿刪除 |
-| `.github/workflows/pages.yml` | 自動發布網站，請勿刪除 |
-| `.github/ISSUE_TEMPLATE/` | Bug 回報、頁面任務表單 |
+## Kiểm thử
+Trang tĩnh chạy offline. Có thể mở các liên kết nguồn khi có internet. Tương tác không gửi dữ liệu đi; lựa chọn chữ lớn lưu trong trình duyệt. Tôn trọng thiết lập giảm chuyển động.
