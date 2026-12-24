@@ -1,25 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#24352c">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
 <title>同一片土地｜土地上的鄰居</title>
-<meta name="description" content="從石虎出發，沿著南投的淺山、田野與農村，探索人與農業如何共享土地。">
-<link rel="stylesheet" href="css/style.css?v=08">
-<script src="data/content.js" defer></script><script src="js/exhibition.js?v=08" defer></script>
+<meta name="description" content="土地上的鄰居：石虎、人與農業的共存之路。同一片土地">
+<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/rooms.css?v=14">
+<script src="js/rooms.js?v=14" defer></script>
 </head>
-<body class="exhibit-page">
-<a class="skip" href="#land">跳至展覽內容</a>
+<body class="exhibit-page editorial room-land">
+<a class="skip" href="#main">跳至展覽內容</a>
 <header class="topbar"><a class="brand" href="index.html#exhibition-index"><span class="brand-mark" aria-hidden="true">石</span><span>土地上的鄰居</span></a><div class="top-actions"><button id="font-size" aria-pressed="false" aria-label="切換大字閱讀模式">Aa <span>大字</span></button><button id="menu-toggle" aria-expanded="false" aria-controls="site-nav">目錄 <span class="menu-icon" aria-hidden="true">≡</span></button></div></header>
-<nav id="site-nav" class="nav-drawer" aria-label="展覽目錄" hidden>
-<a href="index.html#exhibition-index">返回展覽目錄</a><a href="exhibit-intro.html">展覽序言</a><a href="exhibit-cat.html">01　認識石虎</a><a href="exhibit-land.html">02　同一片土地</a><a href="exhibit-risk.html">03　生存的難題</a><a href="exhibit-coexist.html">04　田間的共生</a><a href="exhibit-future.html">05　未來的選擇</a><a href="exhibit-sources.html">參考資料</a>
-</nav>
-<main id="top">
-<section id="land" class="chapter land">
-<div class="section-inner"><div class="chapter-head"><span class="chapter-num">02</span><div><p class="eyebrow">從臺灣走近南投</p><h2>同一片土地</h2><p>放大地理尺度，理解一個物種與地方生活的關係。</p></div></div>
-<div class="land-explorer"><div class="scope-control" role="group" aria-label="選擇地理尺度"><button class="scope-btn active" data-scope="taiwan" aria-pressed="true">臺灣</button><button class="scope-btn" data-scope="nantou" aria-pressed="false">南投</button><button class="scope-btn" data-scope="local" aria-pressed="false">集集・鹿谷</button></div>
-<div class="scope-visual" id="scope-visual" data-level="taiwan"><div class="scope-rings"><div class="ring ring-outer"></div><div class="ring ring-mid"></div><div class="ring ring-inner"></div><span class="ring-label outer-label">臺灣</span><span class="ring-label mid-label">南投</span><span class="ring-label inner-label">集集・鹿谷</span></div><p class="diagram-note">地理尺度示意，並非精確棲地分布圖。</p></div><div id="scope-detail" class="scope-detail" aria-live="polite"><p class="eyebrow">01 / 03　全臺尺度</p><h3>從廣泛分布到淺山棲地</h3><p>現今臺灣石虎的主要分布集中在苗栗、臺中及南投等地。淺山與農村交錯的環境，因此成為觀察人與石虎互動的重要場域。</p><a class="inline-link" href="exhibit-sources.html#ref2">閱讀來源 ↗</a></div></div>
-<div class="local-grid"><figure><img src="images/jiji-station-front.jpg" alt="集集車站正面木造站房" width="1200" height="800" loading="lazy"><figcaption>集集車站。Takoradee / CC BY 2.5</figcaption></figure><div><p class="eyebrow">本展地方範圍</p><h3>從集集延伸至鹿谷</h3><p>集集與鹿谷是南投縣不同的鄉鎮。本展以集集的地方策展脈絡出發，延伸至鹿谷鄉瑞田村，觀察濁水溪沿線的農業與生態環境。</p><p class="muted">鹿光米農場位於鹿谷，不應誤稱為集集農場；兩地的連結是區域景觀與地方農業，而非行政歸屬相同。</p></div></div>
-</div></section><nav class="chapter-navigation" aria-label="展區導覽"><a href="exhibit-cat.html">← 認識石虎</a><a href="index.html#exhibition-index">返回展覽目錄</a><a href="exhibit-risk.html">生存的難題 →</a></nav></main><footer><div class="section-inner"><span>土地上的鄰居</span><span>線上策展 V01　·　2026</span><a href="#top">返回頂部 ↑</a></div></footer>
-<noscript><p class="noscript">互動功能需啟用 JavaScript；主要展覽文字仍可閱讀。</p></noscript>
+<nav id="site-nav" class="nav-drawer" aria-label="展覽目錄" hidden><a href="index.html#exhibition-index">返回展覽目錄</a><a href="exhibit-intro.html">展覽序言</a><a href="exhibit-cat.html">01　認識石虎</a><a href="exhibit-land.html" aria-current=page>02　同一片土地</a><a href="exhibit-risk.html">03　生存的難題</a><a href="exhibit-coexist.html">04　田間的共存</a><a href="exhibit-future.html">05　未來的選擇</a><a href="exhibit-sources.html">關於本展</a></nav>
+<main id="main">
+<div class="room-frame"><div class="room-cover"><div class="cover-copy"><p class="room-kicker">第二展區</p><h1>同一片土地</h1><p class="core-question">牠生活在哪裡？</p><p class="cover-lead">從島嶼尺度一路走近南投：農地、林地、水域與聚落共同構成生活空間。</p></div><figure class="photo cover-photo"><img src="images/paddy-taiwan-hualien.jpg" alt="山腳下的稻田與田埂" fetchpriority=high><figcaption>花蓮田野意象，非南投或鹿光米農場實景。Fred Hsu / CC BY-SA 3.0 <a href="exhibit-sources.html#images">圖像來源</a></figcaption></figure></div>
+<nav class="room-toc" aria-label="本展區內容"><a href="#s2-1"><span>2.1</span>從臺灣看見石虎</a><a href="#s2-2"><span>2.2</span>走進南投</a><a href="#s2-3"><span>2.3</span>田野不只是農地</a><a href="#s2-4"><span>2.4</span>土地上的不同居民</a></nav>
+
+<section class="story-block " id="s2-1"><div class="story-head"><span class="section-number">2.1</span><h2>從臺灣看見石虎</h2></div><p class="section-intro">淺山並不是沒有人的自然保護區，而是人類活動與野生動物棲地可能重疊的環境。選擇不同尺度，從分布理解地方。</p><div class="interactive" data-interactive="scales"><div class="choice-controls" role="group" aria-label="切換地理尺度" hidden><button type="button" data-choice="taiwan" aria-pressed="true" aria-controls="scales-taiwan">臺灣</button><button type="button" data-choice="nantou" aria-pressed="false" aria-controls="scales-nantou">南投</button><button type="button" data-choice="local" aria-pressed="false" aria-controls="scales-local">集集・鹿谷</button></div><div class="choice-panels" aria-live="polite"><div id="scales-taiwan" data-panel="taiwan" class="choice-panel"><h3 class="fallback-label">臺灣</h3><div class="scale-map scale-taiwan" aria-label="臺灣及中部地區的概略位置"><div class="island"><span class="map-dot m1"></span><span class="map-dot m2"></span><span class="map-dot m3"></span></div><ul class="map-labels"><li>苗栗</li><li>臺中</li><li>南投</li></ul></div><h4>從島嶼看主要分布</h4><p>主要族群位於苗栗、臺中及南投，其他縣市亦有零星紀錄。標記只是縣市尺度概略位置，不代表個體所在地。</p><p><a href="https://www.forest.gov.tw/0008043" target="_blank" rel="noopener">官方物種頁與 2012–2021 分布紀錄圖 ↗</a></p></div><div id="scales-nantou" data-panel="nantou" class="choice-panel"><h3 class="fallback-label">南投</h3><div class="scale-map scale-region"><div class="region-box"><span>南投縣</span><div><span>淺山</span><span>農村</span><span>河谷</span></div></div></div><h4>南投的多樣地景</h4><p>林地、河谷與農地相互鄰接。地方景觀提供生產與生活空間，也可能供野生動物覓食及移動。</p></div><div id="scales-local" data-panel="local" class="choice-panel"><h3 class="fallback-label">集集・鹿谷</h3><div class="scale-map scale-local"><div class="local-label"><span>集集鎮</span><span aria-hidden="true">⋯</span><span>鹿谷鄉<br><small>瑞田村</small></span></div><div class="river-line">濁水溪沿線地方脈絡</div></div><h4>從集集延伸至鹿谷</h4><p>兩地屬於不同鄉鎮。本展個案鹿光米農場位於鹿谷鄉瑞田村，並非集集農場。</p></div></div></div><p class="diagram-note">策展自製地理尺度示意；非行政界線、等比例地圖或精確石虎分布。完整分布資料請查官方圖。</p><p class="room-ref">資料來源：<a href="exhibit-sources.html#ref1">林業保育署：石虎物種資訊</a>、<a href="exhibit-sources.html#ref8">友善石虎農作標章（2023）</a></p></section>
+
+<section class="story-block " id="s2-2"><div class="story-head"><span class="section-number">2.2</span><h2>走進南投</h2></div><div class="editorial-split "><figure class="photo land-local"><img src="images/jiji-station-front.jpg" alt="集集車站木造站房" loading=lazy><figcaption>南投集集車站。Takoradee / CC BY-SA 3.0 <a href="exhibit-sources.html#images">圖像來源</a></figcaption></figure><div class="reading"><h3>從集集到鹿谷瑞田</h3><p>集集與鹿谷位於南投，具有各自的地方景觀和產業。以鹿光米農場為個案，展覽把視線從行政地名移向稻田與周圍環境的關係。</p><p>石虎活動範圍不以人類的行政邊界為限；理解農村的生態需要觀察相互連接的土地。</p><p class="room-ref">資料來源：<a href="exhibit-sources.html#ref3">臺中區農業專訊（2024）</a>、<a href="exhibit-sources.html#ref4">食農教育資訊整合平臺</a></p></div></div></section>
+
+<section class="story-block " id="s2-3"><div class="story-head"><span class="section-number">2.3</span><h2>田野不只是農地</h2></div><div class="land-mosaic"><article><h3>農田</h3><p>作物生長、農業勞動與部分動物覓食的空間。</p></article><article><h3>草生地</h3><p>可能提供遮蔽、食物與移動路徑。</p></article><article><h3>林地</h3><p>樹木及灌叢形成多層次的自然環境。</p></article><article><h3>水域</h3><p>溪流與水邊環境支持不同生物，也與農業用水有關。</p></article></div><p class="section-intro">除了單一地塊的品質，田埂、草生帶和相鄰林地如何連接，也關係到野生動物能否利用這些空間。</p><p class="room-ref">資料來源：<a href="exhibit-sources.html#ref8">友善石虎農作標章（2023）</a></p></section>
+
+<section class="story-block " id="s2-4"><div class="story-head"><span class="section-number">2.4</span><h2>土地上的不同居民</h2></div><div class="editorial-split "><div class="reading"><h3>同一片地景，不同的需求</h3><p>農民需要耕作、灌溉及管理田地；地方居民需要道路與生活機能。石虎及其他野生動物則需覓食、躲藏與移動。</p><p>這些生活空間有重疊，也有相互影響。了解土地上的不同居民，才能進一步討論調整方式。</p></div><figure class="photo "><img src="images/rice-harvested-field.jpg" alt="收割後的稻田" loading=lazy><figcaption>收割後的稻田意象，非鹿光米農場實景。wanko / CC BY 2.0 <a href="exhibit-sources.html#images">圖像來源</a></figcaption></figure></div></section>
+<blockquote class="room-transition">共享土地並不代表彼此之間沒有衝突。當生活空間逐漸改變，石虎與人都面臨新的生存難題。</blockquote>
+<nav class="room-pagination" aria-label="展區導覽"><a class="prev-room" href="exhibit-cat.html">← 認識石虎</a><a href="index.html#exhibition-index">展覽目錄</a><a class="next-room" href="exhibit-risk.html">生存的難題 →</a></nav>
+</div>
+</main>
+<footer><div class="section-inner"><span>土地上的鄰居</span><a href="exhibit-sources.html">關於本展</a><a href="#main">返回頂部 ↑</a></div></footer>
 </body></html>
