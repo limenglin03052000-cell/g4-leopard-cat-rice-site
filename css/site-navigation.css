@@ -24,3 +24,7 @@
   .topbar .top-actions button,.editorial .topbar .top-actions button{font-size:.70rem;padding-inline:3px}
   .editorial .room-pagination{gap:8px 20px}
 }
+
+/* Align the menu label and three-line icon on the same centerline. */
+.topbar #menu-toggle,.editorial .topbar #menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.topbar #menu-toggle .menu-icon,.editorial .topbar #menu-toggle .menu-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;margin:0;flex-shrink:0}
