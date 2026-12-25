@@ -50,3 +50,27 @@
 .room-cat .room-transition{font-weight:400;min-height:50svh;display:flex;align-items:center}
 @media(max-width:900px){.room-cat .room-frame{padding-inline:clamp(24px,5vw,60px)}.room-cat .cat-scene{min-height:70svh}.room-cat .scene-1-2>.cat-three{grid-column:8/13}.room-cat .scene-1-2>figure{grid-column:1/7}}
 @media(max-width:650px){.room-cat .room-frame{padding-inline:22px}.room-cat .room-cover,.room-cat .editorial-split{grid-template-columns:minmax(0,1fr);min-height:0;gap:28px}.room-cat .cat-scene{min-height:0;padding-block:54px;gap:20px}.room-cat .scene-1-2,.room-cat .scene-day>article{display:flex;flex-direction:column;gap:16px}.room-cat .scene-day h3,.room-cat .scene-day p{align-self:auto}.room-cat .scene-1-2>.cat-three{padding-top:0}.room-cat .scene-intro,.room-cat .scene-3-1,.room-cat .scene-3-2,.room-cat .scene-3-3{padding-inline:0}.room-cat .scene-notes{padding-top:0}.room-cat .cat-status{grid-template-columns:1fr;gap:24px;padding-block:0}.room-cat .room-transition{min-height:0}.room-cat .cat-missing>div{min-height:0}.room-cat .room-toc{justify-content:flex-start}}
+
+/* V17 presentation mode and image metadata; IDs and source content retained. */
+.room-cat.cat-display .story-head .section-number,.room-cat.cat-display .room-toc a span{display:none}
+.room-cat.cat-display .story-head h2{font-size:clamp(1.35rem,2.2vw,2.05rem);letter-spacing:.13em}
+.room-cat .cat-image-frame{position:relative;display:block!important;padding:0!important;min-height:0!important;aspect-ratio:auto!important;background:transparent!important;text-align:start!important}
+.room-cat .cat-placeholder{display:grid;place-items:center;aspect-ratio:4/3;background:#e3e5dc;color:var(--muted);font-size:.8rem;letter-spacing:.12em;padding:1rem}
+.room-cat .room-cover .cat-placeholder{aspect-ratio:5/4}
+.room-cat .scene-4-2 .cat-placeholder{aspect-ratio:16/9}
+.room-cat .scene-day-3 .cat-placeholder{background:#d2d8d0}
+.room-cat .cat-image-info{position:absolute;right:12px;bottom:12px;margin:0;padding:0;border:0;z-index:2;max-width:calc(100% - 24px)}
+.room-cat .cat-image-info summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin-left:auto;border:1px solid #899084;border-radius:50%;background:#f8f7f2;color:#343b32;font:italic 400 1rem Georgia,serif}
+.room-cat .cat-image-info summary::-webkit-details-marker{display:none}
+.room-cat .cat-image-info summary:focus-visible,.room-cat .cat-room-sources summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.room-cat .cat-image-meta{position:absolute;right:0;bottom:52px;width:min(290px,70vw);max-width:calc(100vw - 64px);padding:18px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;line-height:1.65;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere}
+.room-cat .cat-image-meta dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0}
+.room-cat .cat-image-meta dd{margin:0}
+.room-cat .cat-image-meta dt{color:var(--muted)}
+.room-cat .cat-image-meta p{margin:0;font-size:.8rem}
+.room-cat .cat-room-sources{margin:clamp(48px,8vw,100px) 0;padding:24px 0;font-size:.9rem}
+.room-cat .cat-room-sources summary{letter-spacing:.12em;font-family:var(--serif);font-size:1.15rem}
+.room-cat .cat-room-sources h3{font-weight:400;font-size:1.1rem;margin:24px 0 12px}
+.room-cat .cat-room-sources li,.room-cat .cat-room-sources p{margin:10px 0;line-height:1.8}
+@media(min-width:901px){.room-cat .cat-vertical{writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.18em;line-height:1.8}.room-cat .cover-copy .cat-vertical{margin:20px 0 24px;max-height:12em}.room-cat .scene-day h3.cat-vertical{justify-self:start;align-self:end;max-height:8em}}
+@media(max-width:900px){.room-cat .cat-vertical{writing-mode:horizontal-tb}}
