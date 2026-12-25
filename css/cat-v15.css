@@ -178,7 +178,7 @@
 .room-cat .feature-pins{position:absolute;inset:0;pointer-events:none}
 .room-cat .feature-pin{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:0;background:transparent;pointer-events:auto;cursor:pointer;color:white;display:grid;place-items:center}
 .room-cat .feature-pin::before{content:"";width:13px;height:13px;border:1px solid white;border-radius:50%;background:#27332b55;box-shadow:0 0 0 3px #ffffff33}
-.room-cat .face-pin{left:78%;top:27%}.room-cat .body-pin{left:43%;top:22%}
+
 .room-cat .feature-pin span{position:absolute;bottom:100%;white-space:nowrap;background:var(--surface);color:var(--ink);padding:5px 9px;font-size:.8rem;opacity:0;pointer-events:none}
 .room-cat .feature-pin:hover span,.room-cat .feature-pin:focus-visible span{opacity:1}
 .room-cat .feature-pin[aria-expanded=true]::before{background:#fff}
@@ -224,6 +224,8 @@
 /* V24: targeted image-edge alignment from restored V22. */
 .room-cat .face-pin{left:66%;top:30%}
 .room-cat .body-pin{left:42%;top:35%}
+.room-cat .ear-pin{left:59%;top:29%}
+.room-cat .ear-pin::before{border-style:dashed}
 
 
 .room-cat .scene-1-2>.feature-reminder{writing-mode:horizontal-tb;inline-size:auto;max-width:28em;font-size:.85rem;line-height:1.85}
@@ -262,3 +264,7 @@
 .room-cat .prey-rodent{grid-column:1/8}.room-cat .prey-bird{grid-column:9/13;align-self:end}.room-cat .prey-reptile{grid-column:5/11}
 .room-cat .scene-3-3 .cat-network{max-width:760px}.room-cat .scene-4-1,.room-cat .scene-4-2{min-height:0;padding-block:clamp(24px,4vw,64px)}.room-cat .scene-4-2{margin-top:0!important;gap:20px}.room-cat .scene-4-2>p,.room-cat .scene-4-2>details{max-width:40em;width:100%;margin:0 auto}.room-cat .cat-ending-section{margin:clamp(40px,8vw,100px) auto;width:100%;max-width:40em}.room-cat .cat-ending-section .room-transition{min-height:0;display:block;margin:0;padding:24px 0;writing-mode:horizontal-tb}.room-cat .cat-image-frame img{max-width:100%;height:auto}.room-cat .feature-pins{z-index:1}.room-cat .feature-details{min-width:0}.room-cat .cat-status article{min-width:0;overflow-wrap:anywhere}
 @media(max-width:650px){.room-cat .prey-gallery{grid-template-columns:1fr 1fr;gap:20px}.room-cat .prey-gallery>figure{grid-column:auto}.room-cat .prey-rodent{grid-column:1/-1!important}.room-cat .cat-status{grid-template-columns:1fr}.room-cat .diet-row{grid-template-columns:3.5em minmax(0,1fr) 3.8em}}
+
+/* V32: retain three identification points and reduce photograph size. */
+.room-cat .scene-1-2>figure{width:85%;max-width:100%;justify-self:center;margin-inline:auto}
+@media(max-width:650px){.room-cat .scene-1-2>figure{width:90%;margin-inline:auto}}
