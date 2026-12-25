@@ -100,3 +100,12 @@
     align-self:flex-start;
   }
 }
+
+/* Larger uncropped covers, rooms 03 and 05 only. */
+@media(min-width:901px){
+ .room-v2:is(.room-risk,.room-future) .v2-cover>.v2-cover-photo{grid-column:4/13}
+ .room-v2:is(.room-risk,.room-future) .v2-cover>.v2-cover-text{grid-column:4/13}
+}
+@media(min-width:651px) and (max-width:900px){
+ .room-v2:is(.room-risk,.room-future) .v2-cover>.v2-cover-photo{grid-column:2/13}
+}
