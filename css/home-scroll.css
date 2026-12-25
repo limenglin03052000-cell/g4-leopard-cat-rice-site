@@ -2,7 +2,7 @@
 .hero{height:auto;overflow:visible;background:var(--paper)}
 .hero-journey{height:268vh;height:268svh;position:relative}
 .hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
-.hero-stage .hero-bg{background:#52634b url("../room-01-images/exhibition-covers-final/home-rice-field.png") center/cover no-repeat;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:-2;overflow:hidden}
+.hero-stage .hero-bg{background:none;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:-2;overflow:hidden}
 .hero-stage .hero-photo{inset:0 0 -35%;animation:none;filter:none;background-position:center;will-change:transform}
 .hero-stage::after{opacity:1;z-index:0}
 .hero-stage .hero-grid{opacity:1;transform:none;will-change:auto}
