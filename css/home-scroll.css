@@ -9,7 +9,7 @@
 .hero-stage .hero-image{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);max-width:none;object-fit:cover;object-position:center;display:block}
 .home-opening-js .hero-stage .hero-image{filter:blur(7px)}
 .hero-stage::after{opacity:1;z-index:1}
-.home-opening-js .hero-stage:not(.home-copy-ready)::after{opacity:0}
+/* Keep shading constant from the first frame. */
 .hero-stage .hero-grid{opacity:1;transform:none;will-change:auto}
 .hero-stage .hero-mark h1,.hero-stage .hero-en,.hero-stage .hero-words,.hero-stage .hero-left,.hero-stage .hero-right,.hero-stage .hero-foot{animation:none}
 .hero-index{background:#e4e5d7;color:#292f2a}
@@ -26,6 +26,11 @@
 @keyframes home-photo-reveal{from{filter:blur(7px)}to{filter:blur(0)}}
 @keyframes home-copy-reveal{from{opacity:0}to{opacity:1}}
 .home-opening-js .hero-stage.home-photo-ready .hero-image{animation:home-photo-reveal 3s ease-out both}
+.hero-stage .hero-image-full{opacity:0;transition:opacity .45s ease;pointer-events:none}
+.hero-stage.home-photo-ready .hero-image-full{opacity:1}
+.home-opening-js .hero-stage .hero-image-full{filter:blur(7px)}
+.home-opening-js .hero-stage.home-photo-ready .hero-image-full{animation:home-photo-reveal 3s ease-out both}
+@media(prefers-reduced-motion:reduce){.hero-stage .hero-image-full{transition:none;filter:none!important;animation:none!important}}
 .home-opening-js .hero-stage:not(.home-copy-ready) :is(.hero-mark h1,.hero-en,.hero-words,.hero-left,.hero-right,.hero-foot){opacity:0}
 .hero-stage .hero-mark h1{font-size:clamp(21.6px,calc(var(--unit)*3.24),58.5px)}
 .home-opening-js .hero-stage.home-copy-ready .hero-mark h1{animation:home-copy-reveal 2.5s .3s both}

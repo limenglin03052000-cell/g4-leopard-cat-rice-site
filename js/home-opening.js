@@ -1,43 +1,34 @@
-/* One visible photograph: inline preview immediately, original after decoding.
-   Independent from scroll position and exhibition content loading. */
+/* Keep the preview painted; reveal a decoded original without replacing its source. */
 (() => {
   "use strict";
   const stage = document.querySelector(".hero-stage");
   const image = stage && stage.querySelector(".hero-image");
   if (!image) return;
-
-  const preview = image.getAttribute("src");
   const revealCopy = () => stage.classList.add("home-copy-ready");
   const revealPhoto = () => stage.classList.add("home-photo-ready");
-
-  // The inline preview does not depend on a network request.
-  if (image.complete && image.naturalWidth) {
-    revealCopy();
-  } else {
-    image.addEventListener("load", revealCopy, { once: true });
-    image.addEventListener("error", revealCopy, { once: true });
+  if (image.complete) revealCopy();
+  else {
+    image.addEventListener("load", revealCopy, {once:true});
+    image.addEventListener("error", revealCopy, {once:true});
   }
-
   const original = new Image();
+  original.className = "hero-image hero-image-full";
+  original.alt = "";
   original.decoding = "async";
   original.fetchPriority = "high";
   original.addEventListener("load", async () => {
     try {
       if (original.decode) await original.decode();
-      // Keep the current preview visible until the identical full image is ready.
-      image.decoding = "async";
-      image.src = original.src;
-      if (image.decode) await image.decode();
+      image.parentNode.appendChild(original);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        revealCopy();
+        revealPhoto();
+      }));
     } catch {
-      image.src = preview;
+      revealCopy();
+      revealPhoto();
     }
-    revealCopy();
-    revealPhoto();
-  }, { once: true });
-  original.addEventListener("error", () => {
-    // No blank or broken cover when the original is temporarily unavailable.
-    revealCopy();
-    revealPhoto();
-  }, { once: true });
+  }, {once:true});
+  original.addEventListener("error", () => {revealCopy(); revealPhoto();}, {once:true});
   original.src = image.dataset.fullSrc;
 })();

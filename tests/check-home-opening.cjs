@@ -3,8 +3,8 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const base = process.env.BASE_URL || "http://127.0.0.1:8000";
 const isPreview = () => document.querySelector(".hero-image").currentSrc.startsWith("data:image/webp;base64,");
-const isFull = () => document.querySelector(".hero-image").naturalWidth === 2048 &&
-  document.querySelector(".hero-image").currentSrc.endsWith("/home-rice-field.png");
+const isFull = () => document.querySelector(".hero-image-full")?.naturalWidth === 2048 &&
+  document.querySelector(".hero-image-full").currentSrc.endsWith("/home-rice-field.png");
 const openingReady = () => document.querySelector(".hero-stage").classList.contains("home-copy-ready");
 const state = () => {
   const stage = document.querySelector(".hero-stage");
