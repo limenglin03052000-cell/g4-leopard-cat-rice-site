@@ -53,7 +53,11 @@ for name in NAMES:
             im.verify()
         assert r['maxDisplayCssPx']<=r['width']*.75,key
         assert r['sourceUrl']==original['source_url'] and r['credit']==original['credit'],key
-        assert len(fig.xpath('.//details/summary[@aria-label]'))==1 and fig.xpath('.//figcaption'),key
+        assert len(fig.xpath('.//details/summary[@aria-label]'))==1,key
+        if key=='01-3-leopard-cat-prey':
+            assert not fig.xpath('.//figcaption') and i.get('alt') and fig.xpath('.//details//p | .//details//dd[contains(.,"石虎叼著鼠類")]'),key
+        else:
+            assert fig.xpath('.//figcaption'),key
         assert r['sourceUrl'] in fig.xpath('.//a/@href'),key
         if (ROOT/r['path']).read_bytes()!=(pack/original['file']).read_bytes():
             assert r['width']>int(original['width']) and r['height']>int(original['height']),key
