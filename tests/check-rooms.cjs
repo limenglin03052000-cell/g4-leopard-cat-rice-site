@@ -12,11 +12,25 @@ const pages=['index','exhibit-intro','exhibit-cat','exhibit-land','exhibit-risk'
   for(const p of pages){
    await page.goto(base+'/'+p+'.html',{waitUntil:'domcontentloaded'});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' overflow '+width);
+   if(['exhibit-cat','exhibit-land','exhibit-risk','exhibit-coexist','exhibit-future'].includes(p)){
+    assert.equal(await page.locator('main details[open]').count(),0,p+' disclosure initially open');
+    const links=await page.locator('main a[href^="http"]:visible').evaluateAll(as=>as.map(a=>({section:a.closest('section')?.id,href:a.href})));
+    assert.ok(links.every(a=>a.section==='s2-1'||a.section==='s4-5'),p+' exposed reference links');
+    for(const summary of await page.locator('main details:not(.cat-image-info):not(.v2-image-info)>summary:visible').all()){
+     const detail=summary.locator('..');
+     await summary.click();
+     assert.equal(await detail.getAttribute('open'),'');
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' extension overflow '+width);
+     await summary.click();
+     assert.equal(await detail.getAttribute('open'),null);
+    }
+   }
    if(p==='exhibit-cat'){await page.locator('#s1-1 .documentary-extension summary').first().click();await page.locator('#s1-3 .scene-3-2 summary').first().click();assert.equal(await page.locator('.diet-row').count(),4);}
    await page.evaluate(()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'));
    await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
    const imageInfo=page.locator('.documentary-photo:visible .v2-image-info summary').first();
-   if(await imageInfo.count()){await imageInfo.click();assert.equal(await imageInfo.locator('..').getAttribute('open'),'');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' information overflow '+width);await imageInfo.click();}
+   if(await imageInfo.count()){await imageInfo.click();assert.equal(await imageInfo.locator('..').getAttribute('open'),'');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' information overflow '+width);await imageInfo.click();assert.equal(await imageInfo.locator('..').getAttribute('open'),null);}
+   if(p==='exhibit-cat'){await page.locator('#s1-1 .documentary-extension summary').first().click();await page.locator('#s1-3 .scene-3-2 summary').first().click(); const oldInfo=page.locator('.prey-gallery .cat-image-info summary').first();await oldInfo.click();assert.equal(await oldInfo.locator('..').getAttribute('open'),'');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' legacy photo info overflow '+width);await oldInfo.click();assert.equal(await oldInfo.locator('..').getAttribute('open'),null);}
    if(p!=='index'){
     await page.locator('#menu-toggle').click();assert.equal(await page.locator('#site-nav').isVisible(),true);
     await page.keyboard.press('Escape');assert.equal(await page.locator('#site-nav').isVisible(),false);

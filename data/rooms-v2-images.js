@@ -431,5 +431,22 @@ window.neighborsRoomV2Images = {
     "maxDisplayCssPx": 958,
     "originalFile": "room-05/05-3-caotun-closing-landscape.jpeg",
     "imageUrl": "https://kmweb.moa.gov.tw/redirect_files.php?id=688210&theme=knowledgebase"
+  },
+  "04-2-friendly-field": {
+    "title": "草生地與田埂",
+    "photographer": "中央社文化+（2019）（未具名之攝影者不另推定）",
+    "sourceUrl": "https://www.cna.com.tw/culture/article/20190615w001",
+    "license": "來源已記錄；使用授權尚未確認",
+    "place": "苗栗友善農作案例",
+    "year": "2019（刊登）",
+    "caption": "苗栗｜稻田周圍的草生植被（一般友善耕作示意）。",
+    "credit": "中央社文化+（2019）",
+    "path": "assets/room-02/02-3-friendly-field.webp",
+    "width": 1000,
+    "height": 563,
+    "maxDisplayCssPx": 240,
+    "originalFile": "room-02/02-3-friendly-field.webp",
+    "imageUrl": "https://imgcdn.cna.com.tw/www/webphotos/cnaweekly/culture/2019/061526522480.jpg",
+    "manifestKey": "02-3-friendly-field"
   }
 };

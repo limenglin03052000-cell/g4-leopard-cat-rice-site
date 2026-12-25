@@ -60,3 +60,26 @@
 }
 html.large-type .room-cat .scene-1-1>.species-intro {flex-direction:column;justify-self:stretch}
 html.large-type .room-cat .species-intro>p {writing-mode:horizontal-tb;inline-size:auto;max-width:100%}
+
+/* Keep collapsed research proportional to its summary, not a full editorial scene. */
+.room-cat details.scene-3-2 {
+  display:block;min-height:0;padding-block:16px;
+}
+.room-cat details.scene-3-2:not([open]) + .cat-scene {
+  margin-top:clamp(40px,7vw,100px);
+}
+.room-cat details.scene-3-2[open] > :not(summary) {
+  margin-top:var(--within-gap,24px);
+}
+/* Native disclosures remain keyboard/touch accessible, including under editorial flex/grid rules. */
+.room-cat details:not([open]) > :not(summary),
+.room-v2 details:not([open]) > :not(summary) {display:none!important}
+.room-source-link a {color:var(--accent);display:inline-block;min-height:44px;padding-block:8px}
+/* Prevent the small prey photographs' metadata panels from extending past the viewport. */
+.room-cat .new-eco-photo .cat-image-frame {container-type:inline-size}
+@container (max-width:310px) {
+  .room-cat .new-eco-photo .cat-image-info[open] {position:static;max-width:100%}
+  .room-cat .new-eco-photo .cat-image-info[open] .cat-image-meta {
+    position:static;width:100%;max-width:100%;box-sizing:border-box
+  }
+}
