@@ -1,0 +1,8 @@
+.room-intro{--surface:#f8f7f2;--ink:#343b32;--muted:#62685e;--accent:#52604b;--line:#d9dbd2}
+.room-intro .cover-copy h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,4vw,4.2rem);letter-spacing:.1em;line-height:1.3}
+.room-intro .room-kicker{font-weight:400;letter-spacing:.15em}
+.room-intro .core-question{font-family:var(--serif);font-weight:400;font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.65;letter-spacing:.13em}
+.room-intro .cover-lead,.room-intro .intro-story p{font-weight:400;font-size:1rem;line-height:1.95;letter-spacing:.035em;max-width:32em}
+.room-intro .cover-photo img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.room-intro .cover-photo figcaption{font-size:.78rem;line-height:1.75;letter-spacing:.045em;color:var(--muted)}
+html.large-type .room-intro .intro-story p,html.large-type .room-intro .cover-lead{font-size:1.25rem}
