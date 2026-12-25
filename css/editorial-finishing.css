@@ -1,0 +1,31 @@
+/* Editorial finishing: room 01 rhythm; interior scenes only. */
+.room-v2 .v2-section .documentary-pair>article{border-top:0;padding-top:0}
+.room-v2 .v2-section .documentary-pair>article>h3{font-family:var(--serif);font-weight:400;letter-spacing:.09em;line-height:1.6}
+.room-v2 .v2-section .documentary-pair>article>p{max-width:32em}
+@media(min-width:901px){
+ .room-v2 :is(#s2-2,#s3-2,#s4-4)>.documentary-pair{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,6vw,90px);margin-block:clamp(48px,8vh,100px)}
+ .room-v2 :is(#s2-2,#s3-2,#s4-4)>.documentary-pair>article:nth-child(2){margin-top:clamp(60px,12vh,150px)}
+ .room-v2 #s2-4>.documentary-pair{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(64px,12vh,150px) var(--column-gap)}
+ .room-v2 #s2-4>.documentary-pair>article:first-child{grid-column:1/9}
+ .room-v2 #s2-4>.documentary-pair>article:nth-child(2){grid-column:5/13;margin-top:0}
+ .room-v2 #s2-4>.documentary-pair>article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:start}
+ .room-v2 #s2-4>.documentary-pair>article>h3{grid-column:2;grid-row:1;writing-mode:vertical-rl;margin:0}
+ .room-v2 #s2-4>.documentary-pair>article>figure{grid-column:1;grid-row:1;margin:0}
+ .room-v2 #s2-4>.documentary-pair>article>p{grid-column:1/-1;justify-self:end}
+ .room-v2 #s3-1>.v2-offset{max-width: min(100%,64rem);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:18px 32px;align-items:start}
+ .room-v2 #s3-1>.v2-offset>h3{grid-column:2;grid-row:1;writing-mode:vertical-rl;justify-self:start;margin:0}
+ .room-v2 #s3-1>.v2-offset>figure{grid-column:1;grid-row:1;margin:0}
+ .room-v2 #s3-1>.v2-offset>p{grid-column:1/-1;justify-self:end}
+ .room-v2 :is(#s3-3,#s4-1,#s5-3){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--column-gap);align-items:start}
+ .room-v2 :is(#s3-3,#s4-1,#s5-3)>*{grid-column:1/-1;min-width:0}
+ .room-v2 :is(#s3-3,#s4-1,#s5-3)>.v2-copy:first-of-type{grid-column:1/6}
+ .room-v2 :is(#s3-3,#s4-1,#s5-3)>.story-head+.v2-copy{grid-column:1/6;grid-row:2}
+ .room-v2 :is(#s3-3,#s4-1,#s5-3)>figure{grid-column:7/13;grid-row:2;margin:0;justify-self:end}
+ .room-v2 :is(#s3-3,#s4-1,#s5-3)>figure+.v2-copy{grid-column:3/10;margin-top:clamp(32px,6vh,72px)}
+ .room-v2 #s4-5>.documentary-pair{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start;gap:clamp(24px,6vw,90px)}
+ .room-v2 #s4-5>.documentary-pair>article:nth-child(2){margin-top:clamp(48px,9vh,110px)}
+ .room-v2 :is(#s2-3,#s4-3) .documentary-switch{margin-top:clamp(32px,6vh,72px)}
+ .room-v2 :is(#s2-3,#s4-3) .documentary-switch .choice-panel>p{margin-left:auto}
+ .room-v2 #s5-5>figure{margin-top:clamp(64px,14vh,160px)}
+}
+@media(max-width:900px){.room-v2 .v2-section .documentary-pair>article{padding-top:0}}
