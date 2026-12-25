@@ -7,12 +7,35 @@
 .hero-stage::after{opacity:1;z-index:0}
 .hero-stage .hero-grid{opacity:1;transform:none;will-change:auto}
 .hero-stage .hero-mark h1,.hero-stage .hero-en,.hero-stage .hero-words,.hero-stage .hero-left,.hero-stage .hero-right,.hero-stage .hero-foot{animation:none}
-.hero-index{background:#f9f8f4;color:#292f2a}
-.hero-index .toc-list a,.hero-index .toc-list a+a,.hero-index .toc-list a:last-child{border-color:#d5d4ca}
+.hero-index{background:#e4e5d7;color:#292f2a}
+.hero-index .toc-list a,.hero-index .toc-list a+a,.hero-index .toc-list a:last-child{border-color:#bfc5b2}
 .hero-index .toc-no,.hero-index .toc-list a>span:last-child,.hero-index .toc-list small{color:#596058}
-.hero-index .toc-list a:hover{background:#eaece4}
+.hero-index .toc-list a:hover{background:#d9dece}
 @media(prefers-reduced-motion:reduce){
  .hero-journey{height:100vh;height:100svh}
  .hero-stage{position:relative}
  .hero-stage .hero-photo{inset:0;transform:none!important;will-change:auto}
+}
+
+/* Opening reveal runs once; scrolling never changes text opacity. */
+@keyframes home-photo-reveal{from{filter:blur(12px)}to{filter:blur(0)}}
+@keyframes home-copy-reveal{from{opacity:0}to{opacity:1}}
+.hero-stage .hero-photo{animation:home-photo-reveal 5s ease-out both}
+.hero-stage .hero-mark h1{font-size:clamp(21.6px,calc(var(--unit)*3.24),58.5px);animation:home-copy-reveal 3s .6s both}
+.hero-stage .hero-en{animation:home-copy-reveal 3s 1.4s both}
+.hero-stage .hero-words{animation:home-copy-reveal 3s 2.2s both}
+.hero-stage .hero-left{animation:home-copy-reveal 3.5s 2.8s both}
+.hero-stage .hero-left h2{font-size:clamp(41.4px,calc(var(--unit)*6.26175),121.9px)}
+.hero-stage .hero-right{animation:home-copy-reveal 3.5s 3.4s both}
+.hero-stage .hero-foot{animation:home-copy-reveal 3s 4.5s both}
+@media(max-width:820px){
+ .hero-stage .hero-mark h1{font-size:clamp(24.3px,5.04vw,39.6px)}
+ .hero-stage .hero-left h2{font-size:clamp(36.8px,8.625vw,67.85px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .hero-stage .hero-mark h1{font-size:21.6px}
+ .hero-stage .hero-left h2{font-size:43.7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-stage .hero-photo,.hero-stage .hero-mark h1,.hero-stage .hero-en,.hero-stage .hero-words,.hero-stage .hero-left,.hero-stage .hero-right,.hero-stage .hero-foot{animation:none!important;opacity:1;filter:none}
 }
