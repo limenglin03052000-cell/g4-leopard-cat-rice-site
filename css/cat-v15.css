@@ -261,9 +261,9 @@
 /* Final editorial ecology and conservation layout. */
 .room-cat .prey-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:32px;width:100%;align-items:start}
 .room-cat .new-eco-photo{margin:0;min-width:0}.room-cat .new-eco-photo img{display:block;width:100%;height:auto}.room-cat .new-eco-photo figcaption{margin-top:8px}
-.room-cat .prey-rodent{grid-column:1/8}.room-cat .prey-bird{grid-column:9/13;align-self:end}.room-cat .prey-reptile{grid-column:5/11}
+.room-cat .prey-rodent{grid-column:1/8}.room-cat .prey-bird{grid-column:9/13;align-self:end}.room-cat .prey-insect{grid-column:2/6;grid-row:2}.room-cat .prey-reptile{grid-column:7/13;grid-row:2}
 .room-cat .scene-3-3 .cat-network{max-width:760px}.room-cat .scene-4-1,.room-cat .scene-4-2{min-height:0;padding-block:clamp(24px,4vw,64px)}.room-cat .scene-4-2{margin-top:0!important;gap:20px}.room-cat .scene-4-2>p,.room-cat .scene-4-2>details{max-width:40em;width:100%;margin:0 auto}.room-cat .cat-ending-section{margin:clamp(40px,8vw,100px) auto;width:100%;max-width:40em}.room-cat .cat-ending-section .room-transition{min-height:0;display:block;margin:0;padding:24px 0;writing-mode:horizontal-tb}.room-cat .cat-image-frame img{max-width:100%;height:auto}.room-cat .feature-pins{z-index:1}.room-cat .feature-details{min-width:0}.room-cat .cat-status article{min-width:0;overflow-wrap:anywhere}
-@media(max-width:650px){.room-cat .prey-gallery{grid-template-columns:1fr 1fr;gap:20px}.room-cat .prey-gallery>figure{grid-column:auto}.room-cat .prey-rodent{grid-column:1/-1!important}.room-cat .cat-status{grid-template-columns:1fr}.room-cat .diet-row{grid-template-columns:3.5em minmax(0,1fr) 3.8em}}
+@media(max-width:650px){.room-cat .prey-gallery{grid-template-columns:1fr 1fr;gap:20px}.room-cat .prey-gallery>figure{grid-column:auto;grid-row:auto}.room-cat .prey-rodent{grid-column:1/-1!important}.room-cat .cat-status{grid-template-columns:1fr}.room-cat .diet-row{grid-template-columns:3.5em minmax(0,1fr) 3.8em}}
 
 /* V32: retain three identification points and reduce photograph size. */
 .room-cat .scene-1-2>figure{width:85%;max-width:100%;justify-self:center;margin-inline:auto}
