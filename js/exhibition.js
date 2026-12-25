@@ -28,11 +28,10 @@
   if(!hero)return;
   const journey=$(".hero-journey"), stage=$(".hero-stage");
   const photo=$(".hero-photo");
-  photo.addEventListener("animationend",()=>photo.classList.add("camera-ready"),{once:true});
   let pending=false;
   function updateOpening(){
     pending=false;
-    const rect=hero.getBoundingClientRect();
+    const rect=journey.getBoundingClientRect();
     const opening=rect.bottom>header.offsetHeight;
     document.documentElement.classList.toggle("opening-active",opening&&!reduced.matches);
     header.classList.toggle("solid",!opening);
@@ -40,11 +39,7 @@
     const height=stage.offsetHeight;
     const range=Math.max(1,journey.offsetHeight-height);
     const p=reduced.matches?0:Math.max(0,Math.min(1,-rect.top/range));
-    const fade=Math.max(0,Math.min(1,(p-.65)/.30));
     photo.style.transform="translate3d(0,"+(-p*height*.35)+"px,0)";
-    stage.style.setProperty("--copy-opacity",String(1-fade));
-    const hidden=fade>=1;
-    stage.inert=hidden;
   }
   function scheduleOpening(){if(!pending){pending=true;requestAnimationFrame(updateOpening);}}
   window.addEventListener("scroll",scheduleOpening,{passive:true});
