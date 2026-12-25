@@ -1,7 +1,0 @@
-undefined
-/* VFinal-18: text-only compositions must not reserve missing media space. */
-.room-v2 .v2-cover:not(:has(>.v2-photo:not([hidden]))){min-height:0;padding-bottom:clamp(65px,10vw,145px)}
-.room-v2 .v2-split:not(:has(.v2-photo:not([hidden]))) {grid-template-columns:minmax(0,1fr);gap:24px}
-.room-v2 .v2-side:empty{display:none}
-.room-v2 .v2-paired:not(:has(.v2-photo:not([hidden]))) {align-items:start}
-@media(max-width:650px){.room-v2{--scene-gap:72px}.room-v2 .v2-cover{padding-bottom:65px}.room-v2 .v2-section{min-width:0}}

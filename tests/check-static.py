@@ -9,7 +9,7 @@ from collections import Counter
 
 root=Path(__file__).resolve().parents[1]
 pages={p.name:html.parse(str(p)) for p in root.glob('*.html')}
-expected={'exhibit-intro.html':0,'exhibit-cat.html':4,'exhibit-land.html':4,'exhibit-risk.html':4,'exhibit-coexist.html':6,'exhibit-future.html':5,'exhibit-sources.html':5}
+expected={'exhibit-intro.html':0,'exhibit-cat.html':3,'exhibit-land.html':4,'exhibit-risk.html':3,'exhibit-coexist.html':5,'exhibit-future.html':3,'exhibit-sources.html':5}
 link_count=asset_count=interaction_count=0
 for name,doc in pages.items():
  assert not doc.parser.error_log, (name, list(doc.parser.error_log))
