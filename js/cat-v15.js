@@ -6,3 +6,5 @@ document.querySelectorAll(".cat-local-image[data-src]").forEach(img=>{
  img.addEventListener("error",()=>{img.hidden=true;if(placeholder)placeholder.hidden=false;},{once:true});
  img.src=img.dataset.src;
 });
+
+;(()=>{const root=document.querySelector('#s1-1 .feature-details');if(!root)return;const buttons=[...document.querySelectorAll('#s1-1 [data-feature]')];const panels=[...root.querySelectorAll('article[id^="feature-"]')];const select=key=>{buttons.forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.feature===key)));panels.forEach(p=>p.hidden=p.id!=='feature-'+key)};buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.feature)));root.querySelector('.feature-switch').hidden=false;const img=document.querySelector('[data-image-slot="cat-3"] img');const pins=document.querySelector('.feature-pins');const show=()=>{if(img.naturalWidth>0&&!img.hidden)pins.hidden=false};img.addEventListener('load',()=>requestAnimationFrame(show));new MutationObserver(show).observe(img,{attributes:true,attributeFilter:['hidden']});show();select('face')})();
