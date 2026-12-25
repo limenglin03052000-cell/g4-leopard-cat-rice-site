@@ -246,3 +246,11 @@
 .room-cat #s1-2 .scene-day-3 p{grid-column:5/11;justify-self:end;text-align:left}
 }
 @media(max-width:900px){.room-cat .scene-1-1>.species-label{grid-column:1/-1}.room-cat .scene-1-2>.feature-reminder{grid-column:1/-1}}
+
+/* V25: external scene spacing only; preserve V24 internal geometry. */
+.room-cat .story-block + .story-block{margin-top:clamp(100px,22vh,260px)}
+.room-cat .cat-scene + .cat-scene{margin-top:clamp(72px,16vh,190px)}
+.room-cat .room-toc + .story-block{margin-top:clamp(80px,18vh,220px)}
+.room-cat .story-block + .cat-room-sources{margin-top:clamp(100px,20vh,240px)}
+.room-cat .room-transition + .room-pagination{margin-top:clamp(80px,18vh,220px)}
+@media(max-width:650px){.room-cat .story-block + .story-block{margin-top:100px}.room-cat .cat-scene + .cat-scene{margin-top:64px}.room-cat .room-toc + .story-block{margin-top:80px}.room-cat .room-transition + .room-pagination{margin-top:80px}}
