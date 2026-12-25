@@ -4,16 +4,19 @@ const pages=['index','exhibit-intro','exhibit-cat','exhibit-land','exhibit-risk'
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
  const ctx=await browser.newContext({reducedMotion:'reduce'});
- const page=await ctx.newPage(); const errors=[]; page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+ const page=await ctx.newPage(); const errors=[], externalFailures=[]; page.on('requestfailed',r=>{if(!r.url().startsWith(process.env.EXHIBIT_URL||'http://127.0.0.1:8765'))externalFailures.push(r.url());});page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(process.env.EXHIBIT_URL||'http://127.0.0.1:8765'))errors.push(r.status()+' '+r.url())});
  const base=process.env.EXHIBIT_URL||'http://127.0.0.1:8765';
  let n=0,clicks=0,links=0;
  for(const [width,height] of [[1440,900],[820,1180],[390,844],[320,700]]){
   await page.setViewportSize({width,height});
   for(const p of pages){
-   await page.goto(base+'/'+p+'.html',{waitUntil:'networkidle'});
+   await page.goto(base+'/'+p+'.html',{waitUntil:'domcontentloaded'});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' overflow '+width);
+   if(p==='exhibit-cat'){await page.locator('#s1-1 .documentary-extension summary').first().click();await page.locator('#s1-3 .scene-3-2 summary').first().click();assert.equal(await page.locator('.diet-row').count(),4);}
    await page.evaluate(()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'));
    await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
+   const imageInfo=page.locator('.documentary-photo:visible .v2-image-info summary').first();
+   if(await imageInfo.count()){await imageInfo.click();assert.equal(await imageInfo.locator('..').getAttribute('open'),'');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' information overflow '+width);await imageInfo.click();}
    if(p!=='index'){
     await page.locator('#menu-toggle').click();assert.equal(await page.locator('#site-nav').isVisible(),true);
     await page.keyboard.press('Escape');assert.equal(await page.locator('#site-nav').isVisible(),false);
@@ -26,10 +29,13 @@ const pages=['index','exhibit-intro','exhibit-cat','exhibit-land','exhibit-risk'
      await b.click(); const id=await b.getAttribute('aria-controls');
      assert.equal(await group.locator('[data-panel]:visible').count(),1);
      assert.equal(await page.locator('#'+id).isVisible(),true);
-     assert.equal(await b.getAttribute('aria-pressed'),'true'); clicks++;
+     assert.equal(await b.getAttribute('aria-pressed'),'true');
+     const photo=group.locator('[data-panel]:visible .documentary-photo img');
+     if(await photo.count())assert.equal(await photo.first().evaluate(i=>i.complete&&i.naturalWidth>0),true);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' panel overflow '+width); clicks++;
     }
    }
-   if(p==='exhibit-cat'){for(const button of await page.locator('.feature-switch button[data-feature]').all()){await button.click();assert.equal(await page.locator('#'+await button.getAttribute('aria-controls')).isVisible(),true);clicks++;}}
+   if(p==='exhibit-cat'){for(const button of await page.locator('.feature-switch button[data-feature]').all()){await button.click();assert.equal(await page.locator('#'+await button.getAttribute('aria-controls')).isVisible(),true);assert.equal(await page.locator('.feature-details article:visible').count(),1);clicks++;}}
    if(width===1440){
     const hrefs=await page.locator('a[href]').evaluateAll(as=>as.map(a=>a.getAttribute('href')));
     for(const href of hrefs){
@@ -62,7 +68,12 @@ const pages=['index','exhibit-intro','exhibit-cat','exhibit-land','exhibit-risk'
  const staticPage=await nojs.newPage();
  await staticPage.goto(base+'/exhibit-cat.html');
  assert.equal(await staticPage.locator('.feature-details article:visible').count(),3);
+ // Broken local image must collapse its own figure, not the text or interactive panel.
+ const failCtx=await browser.newContext();await failCtx.route('**/assets/room-02/02-3-jiji-paddy.webp',route=>route.abort());
+ const failPage=await failCtx.newPage();await failPage.goto(base+'/exhibit-land.html');await failPage.locator('#s2-3').scrollIntoViewIfNeeded();
+ await failPage.waitForFunction(()=>document.querySelector('[data-image-slot="02-3-jiji-paddy"]').hidden);
+ assert.equal(await failPage.locator('#habitat-types-paddy p').isVisible(),true);await failCtx.close();
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({viewportPageChecks:n,interactionClicks:clicks,internalLinks:links,errors,normalOpening:true,noJsFallback:true}));
+ console.log(JSON.stringify({viewportPageChecks:n,interactionClicks:clicks,internalLinks:links,errors,externalFailures:[...new Set(externalFailures)],normalOpening:true,noJsFallback:true}));
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

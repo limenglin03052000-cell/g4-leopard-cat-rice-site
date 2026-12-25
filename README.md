@@ -36,8 +36,8 @@ Mỗi trang có `story-block` với ID cố định theo số mục kịch bản
 
 - Xác nhận tên chính thức học phần, giảng viên, phân công nhóm, thông tin nông trại và các nguồn.
 - Chứng nhận hiện hành, chi phí, sản lượng, doanh thu, trợ cấp và dữ liệu giám sát riêng của 鹿光米農場 vẫn là 待查證. Số liệu Nam Đầu được ghi rõ thời điểm và phạm vi, không suy diễn hiệu quả nông trại.
-- Thay ảnh minh họa bằng ảnh có quyền sử dụng của nông trường, người sản xuất, 鴨間稻, 日曬米, sản phẩm và hoạt động 食農教育. Có liên kết đến nguồn ảnh thực địa chính thức, không sao chép khi chưa xác nhận quyền.
-- Bản đồ trong trang 02 là sơ đồ địa lý khái niệm, không phải lớp GIS/địa giới chính xác; có liên kết đến bản đồ phân bố của cơ quan chức năng.
+- Ảnh đã được bố trí theo manifest VFinal-18. Nguồn, điểm chụp và trạng thái quyền sử dụng ghi trong nút i và 關於本展; cần xác nhận quyền trước khi công bố công khai.
+- Trang 02 giữ bản đồ ba cấp V35: bản sao bản đồ phân bố lịch sử chính thức và hai lớp địa lý OpenStreetMap. Vị trí 鹿光米農場 không phải điểm quan sát石虎.
 - Chưa công bố lên Pages hoặc thay đổi main.
 
 ## Kiểm thử
@@ -58,3 +58,7 @@ EXHIBIT_URL=http://127.0.0.1:8000 node tests/check-rooms.cjs
 Tùy chọn `CHROMIUM_PATH` nếu Chromium không do Playwright cài. Bài kiểm tra bao phủ desktop, iPad, điện thoại, menu, chế độ chữ lớn, liên kết và các nút tương tác. Lưu ý: môi trường tạo V14 không có Chromium thực thi, nên chưa chạy được bộ kiểm thử trình duyệt này. Đã chạy kiểm thử cấu trúc và fixture JavaScript.
 
 Website không gửi dữ liệu tương tác ra ngoài. Chế độ chữ lớn lưu trong trình duyệt; các nội dung tương tác vẫn hiển thị khi tắt JavaScript. Trang mở màn tiếp tục tôn trọng thiết lập giảm chuyển động.
+
+## VFinal-18｜最終修訂
+
+Xem [影像與驗收紀錄](docs/vfinal18-revision.md) để đối chiếu các ảnh đã dùng, bản gốc thay thế, ảnh bỏ qua và giới hạn kiểm thử. Ảnh mới nằm trong assets/room-01…room-05; nguồn và kích thước trong data/rooms-v2-images.js, bố cục ảnh trong css/documentary.css. Giữ 18 chương, ID và điều hướng.
