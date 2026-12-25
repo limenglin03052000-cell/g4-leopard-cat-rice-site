@@ -74,3 +74,14 @@
 .room-cat .cat-room-sources li,.room-cat .cat-room-sources p{margin:10px 0;line-height:1.8}
 @media(min-width:901px){.room-cat .cat-vertical{writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.18em;line-height:1.8}.room-cat .cover-copy .cat-vertical{margin:20px 0 24px;max-height:12em}.room-cat .scene-day h3.cat-vertical{justify-self:start;align-self:end;max-height:8em}}
 @media(max-width:900px){.room-cat .cat-vertical{writing-mode:horizontal-tb}}
+
+/* V18: small provenance glyph, unchanged 44px hit area, native photo proportions. */
+.room-cat .cat-image-info summary{position:relative;border:0;background:transparent;color:var(--ink);font-size:0}
+.room-cat .cat-image-info summary::after{content:"i";display:grid;place-items:center;width:21px;height:21px;border:1px solid #899084;border-radius:50%;background:#f8f7f2e8;color:#343b32;font:italic 400 12px Georgia,serif}
+.room-cat .cat-image-info{right:5px;bottom:5px}
+.room-cat .cat-image-meta{font-size:.82rem;line-height:1.7}
+.room-cat .cat-missing figcaption,.room-cat .cat-diet figcaption,.room-cat .cat-network figcaption,.room-cat .diagram-note{font-size:.78rem;letter-spacing:.045em;line-height:1.8}
+.room-cat .cat-room-sources{font-size:.85rem;letter-spacing:.025em}
+.room-cat .cat-image-frame img.cat-local-image{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.room-cat .cat-image-frame img.cat-local-image[hidden]{display:none!important}
+.room-cat .cat-image-frame .cat-placeholder[hidden]{display:none!important}
