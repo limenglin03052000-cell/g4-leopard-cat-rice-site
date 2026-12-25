@@ -57,7 +57,7 @@ for name in NAMES:
         if key=='01-3-leopard-cat-prey':
             assert not fig.xpath('.//figcaption') and i.get('alt') and fig.xpath('.//details//p | .//details//dd[contains(.,"石虎叼著鼠類")]'),key
         else:
-            assert fig.xpath('.//figcaption'),key
+            assert i.get('alt') and fig.xpath('.//details//dl | .//details//p'),key
         assert r['sourceUrl'] in fig.xpath('.//a/@href'),key
         if (ROOT/r['path']).read_bytes()!=(pack/original['file']).read_bytes():
             assert r['width']>int(original['width']) and r['height']>int(original['height']),key
@@ -72,7 +72,9 @@ assert len(cat.xpath('//*[@class="diet-row"]'))==4 and cat.xpath('//*[@class="ca
 assert len(cat.xpath('//*[@class="feature-switch"]/button[@data-feature]'))==3
 land=html.parse(str(ROOT/'exhibit-land.html'))
 assert len(land.xpath('//*[@data-interactive="land-scale"]//iframe'))==2
-assert land.xpath('//*[@id="land-scale-local"]//figcaption[contains(.,"地圖標記為農場，不是石虎出沒點")]')
+assert land.xpath('//*[@id="land-scale-local"]//iframe[contains(@title,"並非石虎監測位置")]')
+assert land.xpath('//*[@id="s2-1"]/details//p[contains(.,"不是生態監測資料")]')
+assert not land.xpath('//figcaption[contains(.,"若地圖無法顯示") or contains(.,"地理底圖：")]')
 assert land.xpath('//*[@id="s2-1"]/details//p[contains(text(),"不是生態監測資料")]')
 assert '南投草屯' in registry['05-3-caotun-closing-landscape']['caption']
 print(f'{len(seen)} new documentary figures: bytes/dimensions/sources/widths and 4 interaction groups verified.')
