@@ -68,7 +68,8 @@ assert len(cat.xpath('//*[@class="diet-row"]'))==4 and cat.xpath('//*[@class="ca
 assert len(cat.xpath('//*[@class="feature-switch"]/button[@data-feature]'))==3
 land=html.parse(str(ROOT/'exhibit-land.html'))
 assert len(land.xpath('//*[@data-interactive="land-scale"]//iframe'))==2
-assert land.xpath('//*[@id="land-scale-local"]//*[contains(text(),"完全不代表石虎目擊或監測紀錄")]')
+assert land.xpath('//*[@id="land-scale-local"]//figcaption[contains(.,"地圖標記為農場，不是石虎出沒點")]')
+assert land.xpath('//*[@id="s2-1"]/details//p[contains(text(),"不是生態監測資料")]')
 assert '南投草屯' in registry['05-3-caotun-closing-landscape']['caption']
 print(f'{len(seen)} new documentary figures: bytes/dimensions/sources/widths and 4 interaction groups verified.')
 
