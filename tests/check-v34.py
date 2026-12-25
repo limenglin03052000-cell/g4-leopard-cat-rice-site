@@ -21,7 +21,7 @@ for n, count, doc in zip(NAMES, COUNTS, docs.values()):
     for f in doc.xpath('//*[@data-image-slot]'):
         assert 'hidden' in f.attrib and f.get('data-image-path').startswith(f'assets/room-0{room}/')
         slots.append(f.get('data-image-slot'))
-assert len(slots)==len(set(slots))==24
+assert len(slots)==len(set(slots))==21
 source = html.parse(str(ROOT/'exhibit-sources.html'))
 for i in range(1, 15):
     assert source.xpath(f'//*[@id="S{i:02}"]')
@@ -29,7 +29,7 @@ future=docs['future']
 assert future.xpath('//section[@id="s5-1"]//table//td/text()') == ['125,306','134,532','3,488','5,408','35.93','24.88']
 assert all(x in future.xpath('//section[@id="s5-2"]')[0].text_content() for x in ['20,000','10,000','3,000','60,000'])
 assert all(x in docs['coexist'].xpath('//section[@id="s4-6"]')[0].text_content() for x in ['55','99.70','2026 年 8 月 12 日'])
-print('V34: 19 subtopics, 24 unique media slots, 14 sources, supplied figures checked.')
+print('V34: 19 subtopics, 21 unique media slots, 14 sources, supplied figures checked.')
 if '--browser' in sys.argv:
     from playwright.sync_api import sync_playwright
     base=os.environ.get('EXHIBIT_URL','http://127.0.0.1:8765')

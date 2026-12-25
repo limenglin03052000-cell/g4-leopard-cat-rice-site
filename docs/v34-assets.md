@@ -9,9 +9,6 @@
 | 槽位 ID | 預定檔案 | 比例 | 素材 |
 |---|---|---|---|
 | 02-cover | `assets/room-02/cover.webp` | 16/9 | 同一片土地入口紀實照片 |
-| 02-map-taiwan | `assets/room-02/map-taiwan.webp` | 4/3 | 臺灣行政底圖與公開分布資料 |
-| 02-map-nantou | `assets/room-02/map-nantou.webp` | 4/3 | 南投行政底圖與公開分布資料 |
-| 02-map-local | `assets/room-02/map-local.webp` | 4/3 | 集集・鹿谷行政底圖與公開分布資料 |
 | 02-ruitian-landscape | `assets/room-02/ruitian-landscape.webp` | 3/2 | 瑞田稻田、河谷地景 |
 | 02-habitat-landscape | `assets/room-02/habitat-landscape.webp` | 16/9 | 淺山地景剖面或代表性生境圖 |
 | 02-farm-work | `assets/room-02/farm-work.webp` | 4/3 | 農民實際耕作 |
@@ -56,3 +53,11 @@ window.neighborsRoomV2Images = {
 - 3.1 棲地連通為概念示意，不是現地工程或追蹤路徑。4.3 農法切換為文字解說；4.4 為流程。
 - 5.1 三項數據均常駐表格，詳細條圖可切換；5.2 為中央方案示例，不是農場收益。5.4 可選題不加分、不記錄個資。
 - S01–S14 依使用者稿件整理；外部連結未逐一重新驗證。仍需核對現行個別驗證、個案成本收益與補助、石虎監測、活動與銷售資訊、地方受理範圍及圖像授權。未確認項目未納入正式展文。
+
+## V35｜2.1 三尺度地圖更新
+
+- 臺灣層：直接嵌入林業保育署 2012–2021 年石虎分布紀錄官方原圖（非重繪）。官方網站資料開放宣告：https://www.forest.gov.tw/opendata ，圖下附出處與原始連結。
+- 南投層：OpenStreetMap 行政地理底圖，文字標示 2014–2016 歷史調查中的集集、中寮；鹿谷僅為農場所在行政區，未放石虎點位。
+- 瑞田層：OpenStreetMap 底圖、唯一標記是交通部觀光署公開的鹿光米農場位置 23.811278,120.80800；瑞田村水系參照鹿谷鄉公所。標記不是石虎監測點。
+- OSM 資料 © OpenStreetMap contributors（ODbL），每張嵌入圖下附來源。兩個底圖依賴外部網路載入，若網路阻擋，側邊文字與來源仍完整。
+- 原先三個未授權地圖圖片槽已由真實底圖／官方原圖取代；其餘圖槽總數由 24 改為 21。
