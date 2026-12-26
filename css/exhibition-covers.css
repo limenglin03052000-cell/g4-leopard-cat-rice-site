@@ -122,3 +122,15 @@
  .room-v2.room-land .v2-cover>.v2-cover-photo{grid-column:3/5;grid-row:1;width:100%;max-width:none;--photo-max:none;justify-self:stretch;margin:0}
  .room-v2.room-land .v2-cover>.v2-cover-text{grid-column:3;grid-row:2;width:100%;max-width:none;padding:0;margin:0;justify-self:start;align-self:start}
 }
+
+/* Room 03: room 02 proportions, right-aligned caption block. */
+.room-risk .risk-cover-break{display:none}
+@media(min-width:901px){
+ .room-v2.room-risk .v2-cover{width:100vw;max-width:none;box-sizing:border-box;margin-inline:calc(50% - 50vw);padding-inline:0;grid-template-columns:32% 7% 27% 25% 9%;column-gap:0;row-gap:.9vw;align-items:start;grid-template-rows:auto auto}
+ .room-v2.room-risk .v2-cover>.cover-copy{grid-column:1;grid-row:1 / 3;justify-self:center;align-self:start;padding:0;margin:0;transform:none;text-align:center;padding-top:5.5vw}
+ .room-v2.room-risk .v2-cover>.cover-copy h1{margin-inline:auto}
+ .room-v2.room-risk .v2-cover>.v2-cover-photo{grid-column:3/5;grid-row:1;width:100%;max-width:none;--photo-max:none;justify-self:stretch;margin:0}
+ .room-v2.room-risk .v2-cover>.v2-cover-text{grid-column:4;grid-row:2;width:100%;max-width:none;padding:0;margin:0;justify-self:end;align-self:start;text-align:left}
+ .room-v2.room-risk .v2-cover>.v2-cover-text p{text-wrap:wrap;text-align:left}
+ .room-risk .risk-cover-break{display:revert}
+}
