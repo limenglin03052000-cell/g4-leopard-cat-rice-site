@@ -1,98 +1,257 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>行動 餐桌上的選擇題｜飯碗裡的石虎足跡</title>
-  <meta name="description" content="第四組線上策展：從集集的稻田出發，認識石虎米與友善農作，在餐桌上做一道守護石虎的選擇題。">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <nav class="nav" aria-label="主選單">
-      <a class="logo" href="index.html"><span class="paw" aria-hidden="true"></span> 飯碗裡的石虎足跡</a>
-      <ul>
-        <li><a href="index.html">首頁</a></li>
-        <li><a href="home.html">序曲 石虎的家</a></li>
-        <li><a href="crisis.html">轉折 田埂邊的危機</a></li>
-        <li><a href="together.html">共好 一口好米</a></li>
-        <li><a href="action.html" aria-current="page">行動 餐桌選擇題</a></li>
-        <li><a href="about.html">關於本展</a></li>
-        <li><a href="sources.html">參考資料與授權</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <!-- 負責人：文彤茵 -->
-    <section class="hero">
-      <span class="chapter-no">行動</span>
-      <h1>餐桌上的選擇題</h1>
-      <p class="lead">買每一包米，都可以是一次選擇。</p>
-      <div class="paw-trail" aria-hidden="true"><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span></div>
-    </section>
-
-    <section>
-      <h2>做做看：三道生活選擇題</h2>
-      <div class="choice">
-        <h3>第 1 題：去超市買米，你會選？</h3>
-        <div class="choice-opts" role="group" aria-label="去超市買米，你會選？">
-          <button type="button" class="best" aria-pressed="false" data-feed="好選擇！你的錢會回到守護石虎的農友手上。">有「友善石虎農作」標章的米</button>
-          <button type="button" class="meh" aria-pressed="false" data-feed="價格很重要。下次可以看看包裝上有沒有友善標章喔。">最便宜的那包</button>
-          <button type="button" class="meh" aria-pressed="false" data-feed="可以試試看包裝上的標章，選擇就有了意義。">隨便拿一包</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>餐桌上的選擇題｜飯碗裡的石虎足跡</title>
+    <meta
+      name="description"
+      content="從集集的田埂回到家，一包米、一條牽繩、一次減速，都能改變石虎的生活。"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/main.js"></script>
+  </head>
+  <body class="action">
+    <a class="skip" href="#read">跳到正文</a>
+    <header>
+      <a class="brand" href="index.html">
+        <svg
+          viewBox="0 0 40 40"
+          width="35"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <ellipse cx="14" cy="9" rx="4" ry="6" />
+          <ellipse cx="25" cy="9" rx="4" ry="6" />
+          <ellipse
+            cx="5"
+            cy="17"
+            rx="3.8"
+            ry="5.6"
+            transform="rotate(-25 5 17)"
+          />
+          <ellipse
+            cx="34"
+            cy="17"
+            rx="3.8"
+            ry="5.6"
+            transform="rotate(25 34 17)"
+          />
+          <path
+            d="M20 17C14 17 12 23 8 27S6 39 15 36Q20 34 25 36C34 39 36 31 32 27S26 17 20 17"
+          /></svg
+        >集集永續誌
+      </a>
+      <a href="about.html">關於本展</a>
+      <button id="open" aria-haspopup="dialog">展覽目錄 <i></i></button>
+    </header>
+    <main>
+      <div class="hero">
+        <img src="images/rice.webp" alt="" />
+        <div class="effect" aria-hidden="true"></div>
+        <div class="intro">
+          <small>04　行動</small>
+          <h1>餐桌上的選擇題</h1>
+          <p>
+            從集集的田埂回到家，一包米、一條牽繩、一次減速，都能改變石虎的生活。
+          </p>
+          <a class="btn" href="#read">試試三道選擇題　↓</a>
         </div>
-        <p class="choice-feed" aria-live="polite"></p>
       </div>
-      <div class="choice">
-        <h3>第 2 題：家裡的狗想出門玩，你會？</h3>
-        <div class="choice-opts" role="group" aria-label="家裡的狗想出門玩，你會？">
-          <button type="button" class="meh" aria-pressed="false" data-feed="在淺山，自由跑的狗可能追咬石虎；集集就發生過小石虎被狗咬死的案例。">打開門讓牠自己跑</button>
-          <button type="button" class="best" aria-pressed="false" data-feed="好選擇！不放養犬貓，就是保護石虎。">牽繩帶牠散步</button>
-        </div>
-        <p class="choice-feed" aria-live="polite"></p>
+      <article id="read">
+        <section>
+          <small>01　／　生活測驗</small>
+          <h2>三次選擇，三枚腳印</h2>
+          <div class="choice">
+            <h3>第 1 題：去超市買米，你會選？</h3>
+            <div
+              class="choice-opts"
+              role="group"
+              aria-label="去超市買米，你會選？"
+            >
+              <button
+                type="button"
+                class="best"
+                aria-pressed="false"
+                data-feed="好選擇！選購有標章的農產，可以支持友善耕作。"
+              >
+                有「友善石虎農作」標章的米
+              </button>
+              <button
+                type="button"
+                class="meh"
+                aria-pressed="false"
+                data-feed="價格很重要。下次可以看看包裝上有沒有友善標章喔。"
+              >
+                最便宜的那包
+              </button>
+              <button
+                type="button"
+                class="meh"
+                aria-pressed="false"
+                data-feed="可以試試看包裝上的標章，選擇就有了意義。"
+              >
+                隨便拿一包
+              </button>
+            </div>
+            <p class="choice-feed" aria-live="polite"></p>
+          </div>
+          <div class="choice">
+            <h3>第 2 題：家裡的狗想出門玩，你會？</h3>
+            <div
+              class="choice-opts"
+              role="group"
+              aria-label="家裡的狗想出門玩，你會？"
+            >
+              <button
+                type="button"
+                class="meh"
+                aria-pressed="false"
+                data-feed="在淺山，自由跑的狗可能追咬石虎；帶牠出門時記得繫好牽繩。"
+              >
+                打開門讓牠自己跑
+              </button>
+              <button
+                type="button"
+                class="best"
+                aria-pressed="false"
+                data-feed="好選擇！不放養犬貓，就是保護石虎。"
+              >
+                牽繩帶牠散步
+              </button>
+            </div>
+            <p class="choice-feed" aria-live="polite"></p>
+          </div>
+          <div class="choice">
+            <h3>第 3 題：晚上開車經過淺山道路，你會？</h3>
+            <div
+              class="choice-opts"
+              role="group"
+              aria-label="晚上開車經過淺山道路，你會？"
+            >
+              <button
+                type="button"
+                class="meh"
+                aria-pressed="false"
+                data-feed="石虎常在晚上過馬路，路殺是牠們的大威脅。"
+              >
+                照常開，趕路要緊
+              </button>
+              <button
+                type="button"
+                class="best"
+                aria-pressed="false"
+                data-feed="好選擇！慢一點，可能就救了一隻石虎。"
+              >
+                放慢速度，注意路邊動物
+              </button>
+            </div>
+            <p class="choice-feed" aria-live="polite"></p>
+          </div>
+          <p class="score" id="choice-score" aria-live="polite"></p>
+          <button id="retry">再玩一次 ↻</button>
+        </section>
+        <section>
+          <small>02　／　集集散步</small>
+          <h2>從米飯走到山蕉</h2>
+          <p>
+            到集集的集元果觀光工廠，看看山蕉如何變成日常點心。這裡曾參與友善石虎青蕉粉與蕉皮粉的烘焙合作。到訪時，可以問問今天有哪些點心使用友善原料。
+          </p>
+          <p>南投縣集集鎮富山里大坪巷 38 號</p>
+          <a
+            href="https://www.sunmoonlake.gov.tw/attractions/Attractions?a=20&id=107"
+            >查詢開放時間與交通 ↗</a
+          >
+          <details>
+            <summary>在市集或餐館，怎麼開口問？</summary>
+            <p>
+              「這碗飯的米來自哪裡？」接著問「農友怎麼防鼠？有沒有保留田邊的草？」如果有友善標章，找找包裝上的生產者和產地，下次就知道去哪裡支持。
+            </p>
+          </details>
+        </section>
+        <section>
+          <small>03　／　承諾牆</small>
+          <h2>留下你的石虎腳印</h2>
+          <form class="panel" id="paw-form">
+            <p><strong>選一個你做得到的承諾：</strong></p>
+            <label class="pledge-option"
+              ><input
+                type="radio"
+                name="pledge"
+                value="我會選購有友善石虎標章的米"
+              />
+              我會選購有友善石虎標章的米</label
+            >
+            <label class="pledge-option"
+              ><input
+                type="radio"
+                name="pledge"
+                value="我會牽好家裡的狗，不讓牠在淺山亂跑"
+              />
+              我會牽好家裡的狗，不讓牠在淺山亂跑</label
+            >
+            <label class="pledge-option"
+              ><input
+                type="radio"
+                name="pledge"
+                value="晚上經過淺山，我會放慢車速"
+              />
+              晚上經過淺山，我會放慢車速</label
+            >
+            <label class="pledge-option"
+              ><input
+                type="radio"
+                name="pledge"
+                value="我會把石虎的故事分享給一位朋友"
+              />
+              我會把石虎的故事分享給一位朋友</label
+            >
+            <label class="pledge-option"
+              ><input
+                type="radio"
+                name="pledge"
+                value="到集集旅遊時，我會支持在地友善店家"
+              />
+              到集集旅遊時，我會支持在地友善店家</label
+            >
+            <label for="paw-name">你的暱稱（可不填）</label>
+            <input
+              id="paw-name"
+              type="text"
+              maxlength="20"
+              placeholder="例如：愛吃飯的小明"
+            />
+            <p>
+              <button class="btn" type="submit">蓋上腳印</button>
+              <span id="paw-msg" aria-live="polite"></span>
+            </p>
+            <p class="note">
+              腳印只存在你自己的瀏覽器。暱稱請避開真實姓名或聯絡方式。
+            </p>
+          </form>
+          <ul class="wall" id="paw-wall" aria-label="石虎腳印承諾牆"></ul>
+          <button id="undo" hidden>撤回最近一枚腳印</button>
+        </section>
+      </article>
+      <div class="end">
+        <a href="together.html">← 一口好米，一隻石虎</a
+        ><a class="next-chapter" href="about.html">關於本展 →</a>
       </div>
-      <div class="choice">
-        <h3>第 3 題：晚上開車經過淺山道路，你會？</h3>
-        <div class="choice-opts" role="group" aria-label="晚上開車經過淺山道路，你會？">
-          <button type="button" class="meh" aria-pressed="false" data-feed="石虎常在晚上過馬路，路殺是牠們的大威脅。">照常開，趕路要緊</button>
-          <button type="button" class="best" aria-pressed="false" data-feed="好選擇！慢一點，可能就救了一隻石虎。">放慢速度，注意路邊動物</button>
-        </div>
-        <p class="choice-feed" aria-live="polite"></p>
-      </div>
-      <p class="score" id="choice-score" aria-live="polite"></p>
-    </section>
-
-    <section>
-      <h2>留下你的石虎腳印</h2>
-      <form class="panel" id="paw-form">
-        <p><strong>選一個你做得到的承諾：</strong></p>
-        <label class="pledge-option"><input type="radio" name="pledge" value="我會選購有友善石虎標章的米"> 我會選購有友善石虎標章的米</label>
-        <label class="pledge-option"><input type="radio" name="pledge" value="我會牽好家裡的狗，不讓牠在淺山亂跑"> 我會牽好家裡的狗，不讓牠在淺山亂跑</label>
-        <label class="pledge-option"><input type="radio" name="pledge" value="晚上經過淺山，我會放慢車速"> 晚上經過淺山，我會放慢車速</label>
-        <label class="pledge-option"><input type="radio" name="pledge" value="我會把石虎的故事分享給一位朋友"> 我會把石虎的故事分享給一位朋友</label>
-        <label class="pledge-option"><input type="radio" name="pledge" value="到集集旅遊時，我會支持在地友善店家"> 到集集旅遊時，我會支持在地友善店家</label>
-        <label for="paw-name">你的暱稱（可不填）</label>
-        <input id="paw-name" type="text" maxlength="20" placeholder="例如：愛吃飯的小明">
-        <p><button class="btn" type="submit">蓋上腳印</button> <span id="paw-msg" aria-live="polite"></span></p>
-        <p class="note">腳印只存在你自己的瀏覽器。想讓所有觀眾都看得到，可改用 Google 表單嵌入（見 README）。</p>
-      </form>
-      <ul class="wall" id="paw-wall" aria-label="石虎腳印承諾牆"></ul>
-    </section>
-
-    <section>
-      <div class="verify"><strong>關於「買每一包米，都是在認養一塊石虎的棲地」：</strong>這是提案中的比喻。目前沒有「一包米等於多少棲地」的換算依據，網站上請當作比喻，不要寫成計算結果。</div>
-    </section>
-
-    <section class="todo">
-      <h2>在集集，可以去哪裡支持？</h2>
-      <p>請整理集集的友善店家、農夫市集、使用在地食材的餐館：名稱、地址、怎麼支持。列出前請先取得店家同意。</p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>數位人文地方策展專題實作｜第四組　文彤茵、孫浩恩、林廷紘、黎孟林</p>
-    <p>本網站部分文字由 AI 協助草擬，經組員查證與改寫；詳見 <a href="sources.html">參考資料與授權</a></p>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
+    </main>
+    <footer>
+      <a href="index.html">集集永續誌</a><a href="about.html">關於本展</a
+      ><a href="sources.html">資料與授權</a><a href="#">回頂端 ↑</a>
+    </footer>
+    <dialog aria-label="展覽目錄">
+      <button id="close" aria-label="關閉目錄">×</button>
+      <nav>
+        <a href="index.html">00　飯碗裡的石虎足跡</a
+        ><a href="home.html">01　石虎的家在哪裡？</a
+        ><a href="crisis.html">02　田埂邊的危機</a
+        ><a href="together.html">03　一口好米，一隻石虎</a
+        ><a href="action.html" aria-current="page">04　餐桌上的選擇題</a
+        ><a href="about.html">關於本展</a><a href="sources.html">資料與授權</a>
+      </nav>
+    </dialog>
+  </body>
 </html>

@@ -1,83 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>關於本展｜飯碗裡的石虎足跡</title>
-  <meta name="description" content="第四組線上策展：從集集的稻田出發，認識石虎米與友善農作，在餐桌上做一道守護石虎的選擇題。">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <nav class="nav" aria-label="主選單">
-      <a class="logo" href="index.html"><span class="paw" aria-hidden="true"></span> 飯碗裡的石虎足跡</a>
-      <ul>
-        <li><a href="index.html">首頁</a></li>
-        <li><a href="home.html">序曲 石虎的家</a></li>
-        <li><a href="crisis.html">轉折 田埂邊的危機</a></li>
-        <li><a href="together.html">共好 一口好米</a></li>
-        <li><a href="action.html">行動 餐桌選擇題</a></li>
-        <li><a href="about.html" aria-current="page">關於本展</a></li>
-        <li><a href="sources.html">參考資料與授權</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <!-- 負責人：林廷紘 -->
-    <section class="hero">
-      <span class="chapter-no">關於本展</span>
-      <h1>策展理念與團隊</h1>
-      <p class="lead">探討「人與自然如何共存」。</p>
-    </section>
-    <section>
-      <h2>動機與目的</h2>
-      <p>臺灣瀕臨絕種的保育類動物「石虎」主要棲息於苗栗、臺中及南投，而集集鎮正是石虎的重要活動範圍。然而，農藥使用、棲地破碎化與流浪動物干擾，使得石虎生存面臨嚴峻威脅。</p>
-      <p>本展覽透過「石虎米」的故事，讓觀者了解：消費者的每一次米食選擇，都能成為支持生態保育、守護石虎之家的力量。</p>
-    </section>
-    <section>
-      <h2>寫給誰看？</h2>
-      <ul class="facts">
-        <li><strong>大眾消費者與都會族群</strong>認識生態保育與綠色消費，了解餐桌上的食物從哪裡來</li>
-        <li><strong>親子家庭與教育工作者</strong>透過石虎故事與互動，推廣生命教育與環境保護</li>
-        <li><strong>返鄉青年與在地農民</strong>探討傳統農業轉型為生態農業的可能</li>
-      </ul>
-    </section>
-    <section>
-      <h2>和其他農業展有什麼不同？</h2>
-      <p>多數農業展覽偏向產地直銷或推廣有機概念；本展更深入探討「石虎保育與地方經濟的雙贏循環」，強調集集在地人文與生態的緊密連結。</p>
-      <div class="todo"><p>提案的實體亮點是「紅外線感應播放集集山區環境音與石虎叫聲」。線上版本目前以自動相機互動代替；若取得授權錄音（例如向研究單位申請），可以加在「序曲」頁。</p></div>
-    </section>
-    <section>
-      <h2>對應的永續發展目標（SDGs）</h2>
-      <table>
-        <thead><tr><th>目標</th><th>內容</th><th>本展的連結</th></tr></thead>
-        <tbody>
-          <tr><td>SDG 12</td><td>責任消費與生產</td><td>推廣友善環境的農產消費，減少化學藥劑對土地的負擔</td></tr>
-          <tr><td>SDG 15</td><td>保育陸域生態</td><td>維護生物多樣性，保護石虎等野生動物的自然棲地</td></tr>
-          <tr><td>2.4（建議新增）</td><td>永續糧食生產</td><td>友善耕作、草生栽培</td></tr>
-        </tbody>
-      </table>
-    </section>
-    <section>
-      <h2>策展團隊</h2>
-      <div class="chapters">
-        <div class="panel"><h3>文彤茵（組長）</h3><p>首頁、行動</p><div class="todo"><p>2–3 句自我介紹</p></div></div>
-        <div class="panel"><h3>孫浩恩</h3><p>序曲、參考資料</p><div class="todo"><p>2–3 句自我介紹</p></div></div>
-        <div class="panel"><h3>林廷紘</h3><p>轉折、關於本展</p><div class="todo"><p>2–3 句自我介紹</p></div></div>
-        <div class="panel"><h3>黎孟林</h3><p>共好</p><div class="todo"><p>2–3 句自我介紹</p></div></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>關於本展｜飯碗裡的石虎足跡</title>
+    <meta
+      name="description"
+      content="從一碗飯出發，第四組把南投集集的淺山、農田和日常選擇放在同一張地圖上。"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/main.js"></script>
+  </head>
+  <body class="about">
+    <a class="skip" href="#read">跳到正文</a>
+    <header>
+      <a class="brand" href="index.html">
+        <svg
+          viewBox="0 0 40 40"
+          width="35"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <ellipse cx="14" cy="9" rx="4" ry="6" />
+          <ellipse cx="25" cy="9" rx="4" ry="6" />
+          <ellipse
+            cx="5"
+            cy="17"
+            rx="3.8"
+            ry="5.6"
+            transform="rotate(-25 5 17)"
+          />
+          <ellipse
+            cx="34"
+            cy="17"
+            rx="3.8"
+            ry="5.6"
+            transform="rotate(25 34 17)"
+          />
+          <path
+            d="M20 17C14 17 12 23 8 27S6 39 15 36Q20 34 25 36C34 39 36 31 32 27S26 17 20 17"
+          /></svg
+        >集集永續誌
+      </a>
+      <a href="about.html">關於本展</a>
+      <button id="open" aria-haspopup="dialog">展覽目錄 <i></i></button>
+    </header>
+    <main>
+      <div class="hero">
+        <img src="images/dawn.webp" alt="" />
+        <div class="effect" aria-hidden="true"></div>
+        <div class="intro">
+          <small>展覽手記</small>
+          <h1>關於本展</h1>
+          <p>
+            從一碗飯出發，第四組把南投集集的淺山、農田和日常選擇放在同一張地圖上。
+          </p>
+          <a class="btn" href="#read">認識策展團隊　↓</a>
+        </div>
       </div>
-    </section>
-    <section>
-      <h2>AI 使用聲明</h2>
-      <p>本網站的版面與部分文字初稿由 GitHub Copilot 等 AI 工具協助產生，所有內容皆經組員查證、改寫與確認。AI 協作紀錄見 repo 中的 PROMPTS.md。</p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>數位人文地方策展專題實作｜第四組　文彤茵、孫浩恩、林廷紘、黎孟林</p>
-    <p>本網站部分文字由 AI 協助草擬，經組員查證與改寫；詳見 <a href="sources.html">參考資料與授權</a></p>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
+      <article id="read">
+        <section>
+          <small>01　／　策展理念</small>
+          <h2>吃一碗飯，會遇見誰？</h2>
+          <p>
+            一端是餐桌，一端是集集淺山。中間有在田埂上割草的農友、有巡守的居民，也有等天黑才現身的石虎。這場展覽邀請你從牠們各自的角度，重新看一次熟悉的農田。
+          </p>
+          <p>
+            和孩子一起看展時，可以輪流選一個角色。農友要保住收成，石虎需要藏身處，買米的人也有預算。三個願望有沒有機會一起實現？
+          </p>
+        </section>
+        <section>
+          <small>02　／　永續目標</small>
+          <h2>同一塊田，三個提問</h2>
+          <details>
+            <summary>SDG 2.4　永續糧食生產</summary>
+            <p>誰來分擔人工除草的成本？</p>
+            <a href="together.html">前往互動章節 →</a>
+          </details>
+          <details>
+            <summary>SDG 12　責任消費與生產</summary>
+            <p>一包米的標章能告訴你什麼？</p>
+            <a href="action.html">前往互動章節 →</a>
+          </details>
+          <details>
+            <summary>SDG 15　陸域生態</summary>
+            <p>田埂上的草叢，如何連起動物的家？</p>
+            <a href="crisis.html">前往互動章節 →</a>
+          </details>
+        </section>
+        <section>
+          <small>03　／　數位人文地方策展專題實作</small>
+          <h2>第四組策展團隊</h2>
+          <ul class="team">
+            <li>文彤茵（組長）｜首頁與行動</li>
+            <li>孫浩恩｜序曲與資料整理</li>
+            <li>林廷紘｜轉折與展覽介紹</li>
+            <li>黎孟林｜共好與農作故事</li>
+          </ul>
+          <p>
+            本展以公開調查與新聞報導整理地方故事。AI
+            工具協助程式、文字與情境插畫製作。插畫呈現想像場景，實景照片另列拍攝地與授權。
+          </p>
+          <a href="sources.html">查閱出處與授權 →</a>
+        </section>
+      </article>
+      <div class="end">
+        <a href="action.html">← 餐桌上的選擇題</a
+        ><a class="next-chapter" href="sources.html">資料與授權 →</a>
+      </div>
+    </main>
+    <footer>
+      <a href="index.html">集集永續誌</a><a href="about.html">關於本展</a
+      ><a href="sources.html">資料與授權</a><a href="#">回頂端 ↑</a>
+    </footer>
+    <dialog aria-label="展覽目錄">
+      <button id="close" aria-label="關閉目錄">×</button>
+      <nav>
+        <a href="index.html">00　飯碗裡的石虎足跡</a
+        ><a href="home.html">01　石虎的家在哪裡？</a
+        ><a href="crisis.html">02　田埂邊的危機</a
+        ><a href="together.html">03　一口好米，一隻石虎</a
+        ><a href="action.html">04　餐桌上的選擇題</a
+        ><a href="about.html" aria-current="page">關於本展</a
+        ><a href="sources.html">資料與授權</a>
+      </nav>
+    </dialog>
+  </body>
 </html>

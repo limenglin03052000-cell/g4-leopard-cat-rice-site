@@ -1,96 +1,186 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>序曲 石虎的家在哪裡｜飯碗裡的石虎足跡</title>
-  <meta name="description" content="第四組線上策展：從集集的稻田出發，認識石虎米與友善農作，在餐桌上做一道守護石虎的選擇題。">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <nav class="nav" aria-label="主選單">
-      <a class="logo" href="index.html"><span class="paw" aria-hidden="true"></span> 飯碗裡的石虎足跡</a>
-      <ul>
-        <li><a href="index.html">首頁</a></li>
-        <li><a href="home.html" aria-current="page">序曲 石虎的家</a></li>
-        <li><a href="crisis.html">轉折 田埂邊的危機</a></li>
-        <li><a href="together.html">共好 一口好米</a></li>
-        <li><a href="action.html">行動 餐桌選擇題</a></li>
-        <li><a href="about.html">關於本展</a></li>
-        <li><a href="sources.html">參考資料與授權</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <!-- 負責人：孫浩恩 -->
-    <section class="hero">
-      <span class="chapter-no">序曲</span>
-      <h1>石虎的家在哪裡？</h1>
-      <p class="lead">晚上的淺山，草叢沙沙作響。那個一閃而過的身影，可能是一隻石虎。</p>
-      <div class="paw-trail" aria-hidden="true"><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span></div>
-    </section>
-
-    <section>
-      <h2>認識石虎</h2>
-      <div class="split">
-      <figure>
-        <img src="images/leopard-cat-specimen.jpg" alt="石虎標本側身照，可見身上斑點與粗長尾巴" loading="lazy">
-        <figcaption>石虎標本。攝影：氏子，CC BY-SA 4.0</figcaption>
-      </figure>
-        <ul class="facts">
-          <li><strong>身分</strong>臺灣第一級瀕臨絕種保育類野生動物（2008 年公告）</li>
-          <li><strong>體型</strong>和家貓差不多：體長約 55–65 公分，體重約 3–6 公斤</li>
-          <li><strong>住在哪</strong>苗栗、臺中、南投的淺山，和農田、聚落交錯</li>
-          <li><strong>吃什麼</strong>夜行性，主要吃老鼠，是淺山的頂級消費者</li>
-          <li><strong>還有多少</strong>推估從不到 500 隻到近千隻，各研究不同</li>
-        </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>石虎的家在哪裡？｜飯碗裡的石虎足跡</title>
+    <meta
+      name="description"
+      content="入夜後，集集的田埂換了主人。先看一眼牠的臉，再跟著腳印去找牠走過的路。"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/main.js"></script>
+  </head>
+  <body class="home">
+    <a class="skip" href="#read">跳到正文</a>
+    <header>
+      <a class="brand" href="index.html">
+        <svg
+          viewBox="0 0 40 40"
+          width="35"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <ellipse cx="14" cy="9" rx="4" ry="6" />
+          <ellipse cx="25" cy="9" rx="4" ry="6" />
+          <ellipse
+            cx="5"
+            cy="17"
+            rx="3.8"
+            ry="5.6"
+            transform="rotate(-25 5 17)"
+          />
+          <ellipse
+            cx="34"
+            cy="17"
+            rx="3.8"
+            ry="5.6"
+            transform="rotate(25 34 17)"
+          />
+          <path
+            d="M20 17C14 17 12 23 8 27S6 39 15 36Q20 34 25 36C34 39 36 31 32 27S26 17 20 17"
+          /></svg
+        >集集永續誌
+      </a>
+      <a href="about.html">關於本展</a>
+      <button id="open" aria-haspopup="dialog">展覽目錄 <i></i></button>
+    </header>
+    <main>
+      <div class="hero">
+        <img src="images/night.webp" alt="" />
+        <div class="effect" aria-hidden="true"></div>
+        <div class="intro">
+          <small>01　序曲</small>
+          <h1>石虎的家在哪裡？</h1>
+          <p>
+            入夜後，集集的田埂換了主人。先看一眼牠的臉，再跟著腳印去找牠走過的路。
+          </p>
+          <a class="btn" href="#read">辨認石虎　↓</a>
+        </div>
       </div>
-    </section>
-
-    <section>
-      <h2>你認得出石虎嗎？</h2>
-      <div class="spot">
-      <figure>
-        <img src="images/leopard-cat-zoo.jpg" alt="趴在岩石上的豹貓正面，可見額頭白線與身上斑點" loading="lazy">
-        <figcaption>豹貓（石虎與牠同種），攝於日本天王寺動物園。攝影：Kuribo，CC BY-SA 3.0</figcaption>
-      </figure>
-        <div>
-          <p>石虎常被誤認成家貓。點下面的按鈕，對照左邊的照片找特徵：</p>
-          <div class="spot-list" role="group" aria-label="石虎的辨識特徵">
-          <button type="button" aria-pressed="false" data-title="耳朵背面" data-answer="石虎耳背是黑底、中間一塊白斑，家貓沒有。">看看<b>耳朵背面</b></button>
-          <button type="button" aria-pressed="false" data-title="額頭" data-answer="石虎兩眼內側有兩條白線往額頭延伸。">看看<b>額頭</b></button>
-          <button type="button" aria-pressed="false" data-title="身上的花紋" data-answer="石虎身上是一塊一塊的斑點，不是虎斑貓那種條紋。">看看<b>身上的花紋</b></button>
-          <button type="button" aria-pressed="false" data-title="尾巴" data-answer="石虎尾巴粗長，上面有環狀斑紋。">看看<b>尾巴</b></button>
+      <article id="read">
+        <section>
+          <small>01　／　觀察</small>
+          <h2>牠和家貓有什麼不同？</h2>
+          <div class="split">
+            <div>
+              <div class="portrait">
+                <figure>
+                  <img
+                    src="images/leopard-cat-zoo.jpg"
+                    loading="lazy"
+                    alt="豹貓蹲在岩石上，尾巴繞過前腳"
+                  />
+                  <figcaption>
+                    天王寺動物園的豹貓 · Kuribo · CC BY-SA 3.0
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <div>
+              <p>
+                石虎也叫豹貓。照片裡的牠把尾巴繞到腳邊。選一個部位，看看要留意哪些線索。
+              </p>
+              <div class="spot-list">
+                <button
+                  aria-pressed="false"
+                  data-title="耳朵"
+                  data-answer="耳背黑色，中央有一塊白斑。這張正面照只能看到耳緣，從背後看才清楚。"
+                >
+                  耳朵</button
+                ><button
+                  aria-pressed="false"
+                  data-title="額頭"
+                  data-answer="仔細看眼睛上方，有兩道淺色縱紋往額頭延伸。"
+                >
+                  額頭</button
+                ><button
+                  aria-pressed="false"
+                  data-title="斑點"
+                  data-answer="背部和身體兩側散布深色斑點，和常見虎斑家貓的長條紋不同。"
+                >
+                  斑點</button
+                ><button
+                  aria-pressed="false"
+                  data-title="尾巴"
+                  data-answer="前腳旁那一截尾巴，可以看見一道道深色半環紋。"
+                >
+                  尾巴
+                </button>
+              </div>
+              <p id="spot-answer" aria-live="polite">
+                點選上方部位，尋找照片中的線索。
+              </p>
+              <small id="found">已觀察 0 / 4</small>
+            </div>
           </div>
-          <div class="spot-answer" id="spot-answer" aria-live="polite">點一個特徵看看。</div>
-        </div>
+        </section>
+        <section>
+          <small>02　／　棲地</small>
+          <h2>集集的另一條路</h2>
+          <div class="split">
+            <div>
+              <p>
+                車站、街道和田埂，是人們認路的方式。對石虎而言，河岸的草叢、林地邊緣和相連的農地，可能是一條從躲藏處通往獵場的路。
+              </p>
+              <p>
+                石虎是臺灣瀕臨絕種的原生貓科動物，主要分布在中部淺山，常在夜裡捕捉鼠類。
+              </p>
+            </div>
+            <div>
+              <figure>
+                <img
+                  src="images/jiji-station-front.jpg"
+                  loading="lazy"
+                  alt="集集車站木造站房"
+                />
+                <figcaption>南投集集 · Takoradee · CC BY 2.5</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section>
+          <small>03　／　調查筆記</small>
+          <h2>兩種看見石虎的方式</h2>
+          <details open>
+            <summary>林間相機留下的身影</summary>
+            <p>
+              南投石虎調查在集集設置了多處自動相機。有些樣點拍到石虎，有些相機運作數千小時也沒拍到。單次空白的畫面，不能證明牠從沒來過。
+            </p>
+          </details>
+          <details>
+            <summary>急救站留下的紀錄</summary>
+            <p>
+              同一份報告收錄了集集在 2013 年與 2014
+              年的石虎路殺紀錄。把這些紀錄和相機影像放在一起，就能理解保留一條安全通道有多重要。
+            </p>
+          </details>
+          <p>
+            <a href="https://www.forest.gov.tw/file/72047"
+              >林業保育署典藏｜南投石虎調查與集集紀錄（PDF） ↗</a
+            >
+          </p>
+        </section>
+      </article>
+      <div class="end">
+        <a href="index.html">← 展覽首頁</a
+        ><a class="next-chapter" href="crisis.html">田埂邊的危機 →</a>
       </div>
-    </section>
-
-    <section>
-      <h2>石虎與集集</h2>
-      <div class="split">
-        <div>
-          <p>南投縣中寮鄉是石虎的分布熱區之一，集集鎮就在旁邊。</p>
-          <p>2020 年，集集鎮加入了南投的「友善石虎農地」與「社區巡守」試辦，讓農田和社區一起守護石虎。</p>
-          <p>集集依山傍水，有水圳和農村生活的節奏，居民和野生動物一直是鄰居。</p>
-        </div>
-      <figure>
-        <img src="images/jiji-station-front.jpg" alt="集集車站木造站房與站牌" loading="lazy">
-        <figcaption>集集車站。攝影：Takoradee，CC BY 2.5</figcaption>
-      </figure>
-      </div>
-      <div class="todo"><p>請訪談集集鎮民或農友：你看過石虎嗎？在哪裡？什麼時候？寫成 2–3 則「石虎目擊小故事」（不要寫出精確地點，保護石虎）。</p></div>
-    </section>
-    <div class="next-chapter"><a href="crisis.html">下一章：轉折 田埂邊的危機 →</a></div>
-  </main>
-
-  <footer class="site-footer">
-    <p>數位人文地方策展專題實作｜第四組　文彤茵、孫浩恩、林廷紘、黎孟林</p>
-    <p>本網站部分文字由 AI 協助草擬，經組員查證與改寫；詳見 <a href="sources.html">參考資料與授權</a></p>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
+    </main>
+    <footer>
+      <a href="index.html">集集永續誌</a><a href="about.html">關於本展</a
+      ><a href="sources.html">資料與授權</a><a href="#">回頂端 ↑</a>
+    </footer>
+    <dialog aria-label="展覽目錄">
+      <button id="close" aria-label="關閉目錄">×</button>
+      <nav>
+        <a href="index.html">00　飯碗裡的石虎足跡</a
+        ><a href="home.html" aria-current="page">01　石虎的家在哪裡？</a
+        ><a href="crisis.html">02　田埂邊的危機</a
+        ><a href="together.html">03　一口好米，一隻石虎</a
+        ><a href="action.html">04　餐桌上的選擇題</a
+        ><a href="about.html">關於本展</a><a href="sources.html">資料與授權</a>
+      </nav>
+    </dialog>
+  </body>
 </html>

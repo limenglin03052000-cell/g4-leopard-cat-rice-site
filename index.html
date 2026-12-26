@@ -1,67 +1,248 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>首頁｜飯碗裡的石虎足跡</title>
-  <meta name="description" content="第四組線上策展：從集集的稻田出發，認識石虎米與友善農作，在餐桌上做一道守護石虎的選擇題。">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <nav class="nav" aria-label="主選單">
-      <a class="logo" href="index.html"><span class="paw" aria-hidden="true"></span> 飯碗裡的石虎足跡</a>
-      <ul>
-        <li><a href="index.html" aria-current="page">首頁</a></li>
-        <li><a href="home.html">序曲 石虎的家</a></li>
-        <li><a href="crisis.html">轉折 田埂邊的危機</a></li>
-        <li><a href="together.html">共好 一口好米</a></li>
-        <li><a href="action.html">行動 餐桌選擇題</a></li>
-        <li><a href="about.html">關於本展</a></li>
-        <li><a href="sources.html">參考資料與授權</a></li>
-      </ul>
-    </nav>
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>飯碗裡的石虎足跡｜集集永續誌</title>
+    <meta
+      name="description"
+      content="跟著石虎穿過南投集集的田埂，從永續農業到餐桌，探索人與淺山動物共享的土地。"
+    />
+    <link rel="stylesheet" href="css/story.css" />
+    <script defer src="js/story.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#cover">
+        <svg
+          viewBox="0 0 40 40"
+          width="35"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <ellipse cx="14" cy="9" rx="4" ry="6" />
+          <ellipse cx="25" cy="9" rx="4" ry="6" />
+          <ellipse
+            cx="5"
+            cy="17"
+            rx="3.8"
+            ry="5.6"
+            transform="rotate(-25 5 17)"
+          />
+          <ellipse
+            cx="34"
+            cy="17"
+            rx="3.8"
+            ry="5.6"
+            transform="rotate(25 34 17)"
+          />
+          <path
+            d="M20 17C14 17 12 23 8 27S6 39 15 36Q20 34 25 36C34 39 36 31 32 27S26 17 20 17"
+          /></svg
+        >集集永續誌
+      </a>
+      <a href="about.html">關於本展</a>
+      <button id="open" aria-haspopup="dialog">展覽目錄 <i></i></button>
+    </header>
+    <main>
+      <div class="stage">
+        <div class="art" aria-hidden="true">
+          <img src="images/night.webp" alt="" fetchpriority="high" />
+          <img src="images/road.webp" alt="" />
+          <img src="images/dawn.webp" alt="" />
+          <img src="images/rice.webp" alt="" />
+        </div>
+        <div class="lights" aria-hidden="true"></div>
 
-  <main>
-    <!-- 負責人：文彤茵（組長） -->
-    <section class="hero">
-      <div class="hero-image">
-        <img src="images/paddy-taiwan-hualien.jpg" alt="山腳下一片金黃的稻田，遠方有山">
-        <span class="credit">示意照片（攝於花蓮）：Fred Hsu，CC BY-SA 3.0</span>
+        <div class="moth" aria-hidden="true"><i></i><i></i></div>
+        <svg class="grain" viewBox="0 0 220 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="kernel" x2="1" y2="1">
+              <stop stop-color="#fff4be" />
+              <stop offset=".5" stop-color="#ecae45" />
+              <stop offset="1" stop-color="#a86217" />
+            </linearGradient>
+            <g id="seed">
+              <path
+                d="M0 0Q-10 11 0 19Q9 9 0 0"
+                fill="url(#kernel)"
+                stroke="#714318"
+                stroke-width=".7"
+              />
+              <path
+                d="M0 3Q-3 11 0 17L1 23"
+                fill="none"
+                stroke="#ffdf8c"
+                stroke-width=".8"
+              />
+            </g>
+            <g id="ear">
+              <path
+                d="M0 297Q30 -54 179 123"
+                stroke="#daa342"
+                stroke-width="2"
+                fill="none"
+              />
+              <g
+                transform="translate(63.37760000000001 74.73119999999997) rotate(-92)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(69.76300400000001 70.14364799999998) rotate(-88)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(76.42353600000001 66.77683199999998) rotate(-84)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g transform="translate(83.359196 64.630752) rotate(-80)">
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(90.569984 63.705408000000006) rotate(-76)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g transform="translate(98.05590000000002 64.0008) rotate(-72)">
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(105.81694399999999 65.51692800000001) rotate(-68)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(113.853116 68.25379200000003) rotate(-64)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(122.16441600000002 72.21139199999999) rotate(-60)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(130.75084400000003 77.38972799999999) rotate(-56)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(139.61240000000004 83.78880000000004) rotate(-52)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(148.74908399999998 91.40860800000002) rotate(-48)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(158.160896 100.24915200000004) rotate(-44)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(167.84783600000003 110.31043199999999) rotate(-40)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(177.809904 121.59244799999999) rotate(-36)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+            </g>
+          </defs>
+          <use href="#ear" />
+          <use href="#ear" transform="translate(10 80) scale(.76) rotate(12)" />
+        </svg>
+        <section>
+          <div class="label">南投集集　·　線上特展</div>
+          <h1>飯碗裡的<br /><span>石虎足跡</span></h1>
+          <p>在集集，我們共同種下的風景。</p>
+        </section>
+        <section inert>
+          <div class="label">01　序曲　／　淺山棲地</div>
+          <h2>石虎的家在哪裡？</h2>
+          <p>
+            夜色落在集集的山腳下。白天農友走過的田埂，到了晚上，可能就是石虎穿梭林間、尋找獵物的小徑。
+          </p>
+          <a href="home.html">看圖認識石虎</a>
+        </section>
+        <section inert>
+          <div class="label">02　轉折　／　棲地保育</div>
+          <h2>田埂邊的危機</h2>
+          <p>
+            一條公路，切開了石虎覓食的路。就算平安穿過車陣，田裡一隻吃過老鼠藥的田鼠，也可能讓牠中毒。
+          </p>
+          <a href="crisis.html">追蹤老鼠藥的影響</a>
+        </section>
+        <section inert>
+          <div class="label">03　共好　／　永續農業</div>
+          <h2>一口好米，<br />一隻石虎</h2>
+          <p>
+            留下田埂的草叢，讓石虎有地方藏身。停用老鼠藥，減少牠誤食毒餌的風險。農友的用心，誰來一起分擔？
+          </p>
+          <a href="together.html">試算友善農作給付</a>
+        </section>
+        <section inert>
+          <div class="label">04　行動　／　責任消費</div>
+          <h2>餐桌上的選擇題</h2>
+          <p>
+            下一次買米，看看包裝上的產地與友善農作標章，問問農友怎麼防治鼠害。你選的這碗飯，也能支持保護石虎的耕作方式。
+          </p>
+          <a href="action.html">開始三道生活選擇題</a>
+        </section>
       </div>
-      <p class="eyebrow">數位人文地方策展專題實作｜第四組</p>
-      <h1>飯碗裡的石虎足跡</h1>
-      <p class="lead">在集集，我們共同種下的風景。</p>
-      <div class="paw-trail" aria-hidden="true"><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span></div>
-      <a class="button" href="home.html">跟著腳印走</a>
-    </section>
-
-    <section>
-      <h2>你今天吃的那碗飯，和一隻石虎有什麼關係？</h2>
-      <p>石虎是臺灣瀕臨絕種的野生貓科動物，主要住在苗栗、臺中、南投的淺山，牠們的家和我們的農田常常重疊在一起。</p>
-      <p>這個展覽分成四章：從石虎的家出發，看見田埂邊的危機，認識「石虎米」怎麼讓稻田變安全，最後回到你的餐桌，做一道選擇題。</p>
-    </section>
-
-    <section>
-      <h2>四個章節</h2>
-      <div class="chapters">
-        <a class="chapter-card" href="home.html"><img src="images/leopard-cat-zoo.jpg" alt="趴在岩石上的豹貓"><div><span class="chapter-no">序曲</span><h3>石虎的家在哪裡？</h3><p>認識石虎，看看牠和集集的關係。</p></div></a>
-        <a class="chapter-card" href="crisis.html"><img src="images/rice-harvested-field.jpg" alt="收割後留下稻樁的田地"><div><span class="chapter-no">轉折</span><h3>田埂邊的危機</h3><p>老鼠藥、路殺、流浪犬貓……</p></div></a>
-        <a class="chapter-card" href="together.html"><img src="images/farmer-straw-hat.jpg" alt="戴斗笠的農人在水田插秧"><div><span class="chapter-no">共好</span><h3>一口好米，一隻石虎</h3><p>石虎米怎麼讓稻田變安全？</p></div></a>
-        <a class="chapter-card" href="action.html"><img src="images/brown-rice-cup.jpg" alt="盤子裡盛著一份米飯"><div><span class="chapter-no">行動</span><h3>餐桌上的選擇題</h3><p>你的選擇，就是石虎的腳印。</p></div></a>
+      <div class="stops" aria-hidden="true">
+        <div id="cover"></div>
+        <div id="habitat"></div>
+        <div id="risk"></div>
+        <div id="farm"></div>
+        <div id="choice"></div>
       </div>
-    </section>
-
-    <section class="todo">
-      <p>組長請在這裡放一張<strong>實地走訪集集稻田時拍的照片</strong>，並寫一句「我們在田埂邊看見了什麼」。完成後刪除這個虛線框。</p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>數位人文地方策展專題實作｜第四組　文彤茵、孫浩恩、林廷紘、黎孟林</p>
-    <p>本網站部分文字由 AI 協助草擬，經組員查證與改寫；詳見 <a href="sources.html">參考資料與授權</a></p>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
+    </main>
+    <footer>
+      <div class="count">
+        <output>00</output>
+        <div><b></b></div>
+        04
+      </div>
+      <button id="scroll"><i></i><span>向下捲動探索</span></button>
+      <div class="arrows">
+        <button aria-label="上一幕">↑</button
+        ><button aria-label="下一幕">↓</button>
+      </div>
+    </footer>
+    <dialog aria-label="展覽目錄">
+      <button id="close" aria-label="關閉目錄">×</button>
+      <nav>
+        <a href="#cover">00　飯碗裡的石虎足跡</a>
+        <a href="#habitat">01　石虎的家在哪裡？</a>
+        <a href="#risk">02　田埂邊的危機</a>
+        <a href="#farm">03　一口好米，一隻石虎</a>
+        <a href="#choice">04　餐桌上的選擇題</a>
+      </nav>
+      <a href="about.html">關於本展</a>　　
+      <a href="sources.html">參考資料與授權</a>
+    </dialog>
+  </body>
 </html>
