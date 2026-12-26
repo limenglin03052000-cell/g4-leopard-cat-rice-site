@@ -152,3 +152,14 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
  .room-coexist #s4-1 .v2-copy p{max-width:none;text-wrap:wrap}
 }
 @media(max-width:900px){.room-coexist #s4-1 .coexist-founders-photo{margin-top:32px}}
+
+/* Room 04 / 4.3: one centered reading and interaction axis. */
+.room-v2.room-coexist #s4-3{display:block;box-sizing:border-box;width:min(100%,64vw);max-width:none;margin-inline:auto}
+.room-v2.room-coexist #s4-3>.story-head,.room-v2.room-coexist #s4-3>.v2-copy{width:100%;max-width:none;margin-inline:0;text-align:left}
+.room-v2.room-coexist #s4-3>.v2-interaction{width:100%;max-width:none;margin:clamp(32px,6vh,72px) 0 0}
+.room-v2.room-coexist #s4-3 .choice-panel>figure{margin-inline:0;max-width:100%;justify-self:start}
+.room-v2.room-coexist #s4-3 .choice-panel>figure img{height:auto;max-width:100%;object-fit:contain}
+.room-v2.room-coexist #s4-3>.v2-copy>p,.room-v2.room-coexist #s4-3 .choice-panel>p{max-width:100%;text-wrap:pretty}
+.room-coexist #s4-3 .method-reading-break{display:none}
+@media(min-width:901px){html:not(.large-type) .room-coexist #s4-3 .method-reading-break{display:revert}}
+@media(max-width:900px){.room-v2.room-coexist #s4-3{width:100%}}
