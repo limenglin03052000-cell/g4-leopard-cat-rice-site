@@ -163,3 +163,23 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
 .room-coexist #s4-3 .method-reading-break{display:none}
 @media(min-width:901px){html:not(.large-type) .room-coexist #s4-3 .method-reading-break{display:revert}}
 @media(max-width:900px){.room-v2.room-coexist #s4-3{width:100%}}
+
+/* Room 04: independent production, product and education scenes. */
+.room-v2.room-coexist #s4-4,.room-v2.room-coexist #s4-5{display:block}
+.room-coexist #s4-4 .coexist-process-intro,.room-coexist #s4-5>.story-head,.room-coexist #s4-5>.v2-copy{width:min(100%,64vw);max-width:none;margin-inline:auto}
+.room-coexist #s4-4 .coexist-process-intro>.story-head,.room-coexist #s4-4 .coexist-process-intro>.v2-copy{width:100%;max-width:none;margin-inline:0}
+.room-coexist #s4-4 .coexist-drying-pair,.room-coexist #s4-4 .coexist-product,.room-coexist #s4-5 .coexist-experience{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:start;width:min(100%,76vw);margin:clamp(48px,9vh,110px) auto 0}
+.room-coexist #s4-4 .coexist-drying-pair article{min-width:0}
+.room-coexist #s4-4 .coexist-drying-pair article h3{margin:0 0 12px}
+.room-coexist #s4-4 .coexist-drying-pair figure,.room-coexist #s4-4 .coexist-product figure,.room-coexist #s4-5 .coexist-experience figure{width:100%;margin:0;justify-self:start}
+.room-coexist #s4-4 .coexist-drying-pair article p{margin:14px 0 0}
+.room-coexist #s4-4 .coexist-product{align-items:center;margin-top:clamp(90px,18vh,220px)}
+.room-coexist #s4-4 .coexist-product>.v2-copy,.room-coexist #s4-5 .coexist-experience .v2-copy{width:100%;max-width:none;margin:0}
+.room-coexist #s4-5 .coexist-experience{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}
+.room-coexist #s4-5 .coexist-experience .v2-copy{margin-top:14px}
+.room-coexist #s4-5 .coexist-activities .v2-bullets{margin:0 0 24px;padding-inline-start:1.2em}
+.room-v2.room-coexist .room-transition{box-sizing:border-box;width:min(100%,64vw);max-width:none;margin:0 auto 40vh;padding:clamp(64px,15vh,180px) 0 0;text-align:left}
+.room-coexist .coexist-next-line{display:block;margin-top:1.5em}
+.room-coexist .coexist-final-break{display:none}
+@media(min-width:901px){html:not(.large-type) .room-coexist .coexist-final-break{display:revert}}
+@media(max-width:900px){.room-coexist #s4-4 .coexist-process-intro,.room-coexist #s4-5>.story-head,.room-coexist #s4-5>.v2-copy,.room-v2.room-coexist .room-transition{width:100%}.room-coexist #s4-4 .coexist-drying-pair,.room-coexist #s4-4 .coexist-product,.room-coexist #s4-5 .coexist-experience{width:100%;grid-template-columns:minmax(0,1fr)}}
