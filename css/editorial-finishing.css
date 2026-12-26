@@ -66,3 +66,11 @@
  .room-v2 .v2-section>figure+.v2-copy{margin-top:14px}
 }
 html.large-type .room-v2 #s2-4>.documentary-pair>article>h3{position:static;writing-mode:horizontal-tb;white-space:normal}
+
+/* Room 02 / 2.1: separate reading scene before the existing interactive map. */
+.room-land #s2-1 .land-map-intro{box-sizing:border-box;width:43vw;max-width:100%;min-height:calc(100svh - var(--top,60px));margin-inline:auto;padding-block:48px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:left}
+.room-land #s2-1 .land-map-intro>.story-head{margin:0 0 24px;justify-content:flex-start;text-align:left}
+.room-land #s2-1 .land-map-intro>.v2-copy{width:100%;max-width:none;margin:0}
+.room-land #s2-1 .land-map-intro>.v2-copy p{max-width:none}
+.room-land #s2-1>.v35-scale-map{padding-top:clamp(32px,7vh,90px)}
+@media(max-width:900px){.room-land #s2-1 .land-map-intro{width:min(100%,36rem);padding-block:36px}}
