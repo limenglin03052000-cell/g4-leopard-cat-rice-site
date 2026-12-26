@@ -230,3 +230,20 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
 @media(min-width:901px){
  .room-v2.room-coexist .room-transition{width:min(100%,46vw);margin-inline:auto;padding-block:48px calc(48px + 30svh)}
 }
+
+/* Room 05, section 5.2: three independent reading scenes. */
+.room-future #s5-3{display:block;grid-template-columns:none}
+.room-future #s5-3 .future-rice-break{display:none}
+.room-future #s5-3 .future-rice-intro,.room-future #s5-3 .future-rice-questions,.room-future #s5-3 .future-rice-end{box-sizing:border-box;min-width:0}
+.room-future #s5-3 .future-rice-intro .v2-copy,.room-future #s5-3 .future-rice-questions .v2-copy,.room-future #s5-3 .future-rice-end .v2-copy{width:100%;max-width:none;margin:0}
+.room-future #s5-3 .future-rice-intro .story-head{margin:0 0 24px;text-align:left;justify-content:flex-start}
+.room-future #s5-3 .future-rice-intro>figure{width:100%;max-width:450px;margin:0;justify-self:start;align-self:center}
+.room-future #s5-3 .future-rice-questions .v2-bullets{margin:24px 0 0;padding-inline-start:1.2em}
+.room-future #s5-3 .future-rice-questions .v2-bullets li{margin-block:1em}
+.room-future #s5-3 .future-rice-end>p{margin-top:32px}
+@media(min-width:901px){
+.room-future #s5-3 .future-rice-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8vw;align-items:center;width:76vw;max-width:100%;margin:auto;min-height:100svh;padding-block:12vh}
+.room-future #s5-3 .future-rice-questions,.room-future #s5-3 .future-rice-end{display:flex;flex-direction:column;justify-content:center;width:min(40vw,100%);margin-inline:auto;min-height:100svh;padding-block:18vh;text-align:left}
+.room-future #s5-3 .future-rice-break{display:revert}
+}
+@media(max-width:900px){.room-future #s5-3 .future-rice-intro>figure{margin-top:32px}.room-future #s5-3 .future-rice-questions,.room-future #s5-3 .future-rice-end{padding-block:18vh}}
