@@ -1,0 +1,85 @@
+/* VFinal-18 documentary figures, scoped to exhibition rooms; no homepage rules. */
+.documentary-photo {
+  box-sizing:border-box; width:100%; max-width:min(100%,var(--photo-max,720px));
+  min-width:0; margin:clamp(22px,4vw,54px) 0; align-self:start;
+}
+.room-v2 .documentary-photo,.room-cat .documentary-photo {max-width:min(100%,var(--photo-max,720px))}
+.documentary-photo.photo-right {margin-left:auto}
+.documentary-photo.photo-center {margin-inline:auto}
+.documentary-photo .v2-photo-frame {position:relative;min-width:0}
+.documentary-photo .v2-photo-frame img {display:block;width:100%;height:auto;max-width:100%;object-fit:contain;aspect-ratio:auto}
+.documentary-photo figcaption {margin:9px 0 0;font-size:.8rem;line-height:1.75;color:var(--muted,#62685e);overflow-wrap:anywhere}
+.documentary-photo .v2-image-info {position:absolute;bottom:0;right:0;max-width:100%;z-index:3;margin:0;padding:0;border:0}
+.documentary-photo .v2-image-info summary {display:grid;place-items:center;width:44px;height:44px;min-height:44px;list-style:none;cursor:pointer;margin-left:auto;padding:0;font-size:0;border:0;background:transparent}
+.documentary-photo .v2-image-info summary::-webkit-details-marker {display:none}
+.documentary-photo .v2-image-info summary::after {content:"i";display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;width:15px;height:15px;background:#20292166;color:white;font:italic 400 11px Georgia,serif;text-shadow:0 1px 2px #222}
+.documentary-photo .v2-image-info[open] summary::after,.documentary-photo .v2-image-info summary:focus-visible::after,.documentary-photo .v2-image-info summary:hover::after {background:#f8f7f2;color:#343b32;text-shadow:none;border-color:#899084}
+.documentary-photo .v2-image-info summary:focus-visible {outline:2px solid #52604b;outline-offset:-3px}
+.documentary-photo .v2-image-meta {position:absolute;right:0;bottom:44px;width:min(310px,calc(100vw - 40px));max-width:calc(100vw - 40px);max-height:min(55vh,360px);overflow:auto;padding:16px;background:var(--surface,#f8f7f2);color:var(--ink,#343b32);border:1px solid var(--line,#d9dbd2);font:400 .85rem/1.7 var(--sans,system-ui);overflow-wrap:anywhere}
+.documentary-photo .v2-image-meta dl {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:6px 10px;margin:10px 0 0}
+.documentary-photo .v2-image-meta dt,.documentary-photo .v2-image-meta dd {font-size:.85rem;line-height:1.6;margin:0;letter-spacing:0}
+.documentary-photo[hidden] {display:none!important}
+.room-v2 .documentary-pair {align-items:start;gap:clamp(24px,6vw,90px);margin:var(--within-gap) 0}
+.room-v2 .documentary-pair .documentary-photo {margin-block:16px 20px}
+.room-v2 .documentary-pair article:has(>figure.documentary-photo[hidden]):not(:has(>p,>h3)) {display:none}
+.room-v2 .documentary-pair:has(>article:empty),.room-v2 .documentary-pair:has(>article:has(>figure[hidden]):not(:has(>p,>h3))) {grid-template-columns:minmax(0,1fr)}
+.room-v2 .documentary-switch .choice-panel {padding-left:0}
+.room-v2 .documentary-switch .choice-panel h3 {margin:0 0 12px}
+.room-v2 .documentary-switch .choice-panel .documentary-photo {margin-block:12px 24px}
+.room-v2 .documentary-switch .choice-panel p {max-width:42em}
+.room-v2 .v2-copy+.v2-copy {margin-top:var(--within-gap)}
+.room-v2 .v2-comparison .documentary-photo {margin:20px 0 0}
+.room-v2 .v2-comparison .documentary-photo figcaption {font-size:.76rem}
+.room-v2 #s2-1 .v35-map-visual.documentary-photo img {aspect-ratio:auto;background:transparent}
+.room-v2 #s2-1 .v35-map-scene:has(>.documentary-photo[hidden]) {grid-template-columns:minmax(0,1fr)}
+.room-cat .documentary-extension {padding-block:clamp(24px,4vw,56px);min-height:0}
+.room-cat .documentary-extension .v2-disclosure {max-width:44em;width:100%;margin:auto}
+.room-cat .documentary-photo .v2-photo-frame img {max-width:100%;height:auto}
+.room-cat .cat-scene .documentary-photo {margin:24px 0}
+.room-cat .documentary-extension .documentary-photo {margin:20px 0}
+.room-cat .species-intro p+p {margin-top:.8em}
+.room-cat .cat-scene .documentary-photo figcaption {max-width:none}
+@media(max-width:650px){
+ .room-v2 .documentary-pair {gap:38px;margin-block:28px}
+ .room-v2 .documentary-pair>*:nth-child(2){margin-top:0}
+ .room-v2 .v2-comparison .documentary-photo {max-width:min(150px,var(--photo-max))}
+ .documentary-photo .v2-image-meta {width:min(285px,calc(100vw - 44px))}
+ .room-v2 .v2-methods {margin-left:0}
+ .room-cat .documentary-extension {padding-block:20px 40px}
+}
+/* Narrow photo metadata reflows below the thumbnail instead of spilling offscreen. */
+.documentary-photo {container-type:inline-size}
+@container (max-width:310px) {
+ .documentary-photo .v2-image-info[open] {position:static;max-width:100%}
+ .documentary-photo .v2-image-info[open] .v2-image-meta {position:static;width:100%;max-width:100%;max-height:none}
+ .documentary-photo .v2-image-info[open] .v2-image-meta dl {grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:901px) and (max-width:1100px) {
+ .room-cat .scene-1-1>.species-intro {flex-direction:column;justify-self:stretch}
+ .room-cat .species-intro>p {writing-mode:horizontal-tb;inline-size:auto;max-width:100%}
+}
+html.large-type .room-cat .scene-1-1>.species-intro {flex-direction:column;justify-self:stretch}
+html.large-type .room-cat .species-intro>p {writing-mode:horizontal-tb;inline-size:auto;max-width:100%}
+
+/* Keep collapsed research proportional to its summary, not a full editorial scene. */
+.room-cat details.scene-3-2 {
+  display:block;min-height:0;padding-block:16px;
+}
+.room-cat details.scene-3-2:not([open]) + .cat-scene {
+  margin-top:clamp(40px,7vw,100px);
+}
+.room-cat details.scene-3-2[open] > :not(summary) {
+  margin-top:var(--within-gap,24px);
+}
+/* Native disclosures remain keyboard/touch accessible, including under editorial flex/grid rules. */
+.room-cat details:not([open]) > :not(summary),
+.room-v2 details:not([open]) > :not(summary) {display:none!important}
+.room-source-link a {color:var(--accent);display:inline-block;min-height:44px;padding-block:8px}
+/* Prevent the small prey photographs' metadata panels from extending past the viewport. */
+.room-cat .new-eco-photo .cat-image-frame {container-type:inline-size}
+@container (max-width:310px) {
+  .room-cat .new-eco-photo .cat-image-info[open] {position:static;max-width:100%}
+  .room-cat .new-eco-photo .cat-image-info[open] .cat-image-meta {
+    position:static;width:100%;max-width:100%;box-sizing:border-box
+  }
+}

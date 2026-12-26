@@ -1,67 +1,205 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>首頁｜飯碗裡的石虎足跡</title>
-  <meta name="description" content="第四組線上策展：從集集的稻田出發，認識石虎米與友善農作，在餐桌上做一道守護石虎的選擇題。">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#031b2d">
+<title>土地上的鄰居｜石虎、人與農業的共存之路</title>
+<meta name="description" content="從石虎出發，沿著南投的淺山、田野與農村，探索人與農業如何共享土地。">
+<script>document.documentElement.classList.add("home-opening-js");</script>
+<link rel="preload" as="image" href="images/night.webp">
+<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/index-links.css?v=14">
+<link rel="stylesheet" href="css/site-navigation.css?v=2">
+<link rel="stylesheet" href="css/exhibition-covers.css?v=1">
+<link rel="stylesheet" href="css/home-scroll.css?v=6">
+<noscript><style>.hero-stage .hero-photo{background:url("room-01-images/exhibition-covers-final/home-rice-field.png") center/cover no-repeat}.hero-stage .hero-image{display:none}</style></noscript>
+<script src="js/home-opening.js?v=2" defer></script>
+<script src="data/content.js" defer></script><script src="js/exhibition.js?v=09" defer></script>
+<link rel="stylesheet" href="css/exhibition-footer.css?v=1">
+<link rel="stylesheet" href="css/soundscape.css?v=1">
+<script src="js/soundscape.js?v=1" defer></script>
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/scroll-edition.css">
+<script src="js/scroll-edition.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav" aria-label="主選單">
-      <a class="logo" href="index.html"><span class="paw" aria-hidden="true"></span> 飯碗裡的石虎足跡</a>
-      <ul>
-        <li><a href="index.html" aria-current="page">首頁</a></li>
-        <li><a href="home.html">序曲 石虎的家</a></li>
-        <li><a href="crisis.html">轉折 田埂邊的危機</a></li>
-        <li><a href="together.html">共好 一口好米</a></li>
-        <li><a href="action.html">行動 餐桌選擇題</a></li>
-        <li><a href="about.html">關於本展</a></li>
-        <li><a href="sources.html">參考資料與授權</a></li>
-      </ul>
-    </nav>
-  </header>
+<a class="skip" href="#exhibition-index">跳至展覽內容</a>
+<header class="topbar"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">石</span><span>土地上的鄰居</span></a><div class="top-actions"><button id="font-size" aria-pressed="false" aria-label="切換大字閱讀模式">Aa <span>大字</span></button><button id="menu-toggle" aria-expanded="false" aria-controls="site-nav">目錄 <span class="menu-icon" aria-hidden="true">≡</span></button></div></header>
+<nav id="site-nav" class="nav-drawer" aria-label="展覽目錄" hidden>
+<a href="exhibit-intro.html">展覽序言</a><a href="exhibit-cat.html">01　認識石虎</a><a href="exhibit-land.html">02　同一片土地</a><a href="exhibit-risk.html">03　生存的難題</a><a href="exhibit-coexist.html">04　田間的共存</a><a href="exhibit-future.html">05　未來的選擇</a><a href="exhibit-sources.html">關於本展</a>
+</nav>
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-journey"><div class="hero-stage"><div class="stage"><div class="art" aria-hidden="true">
+          <img src="images/night.webp" alt="" fetchpriority="high" />
+          <div class="hero-bg" aria-hidden="true"><div class="hero-photo"><img class="hero-image" src="data:image/webp;base64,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" data-full-src="room-01-images/exhibition-covers-final/home-rice-field.png" width="2048" height="1536" alt="稻田景觀" decoding="sync" fetchpriority="high"></div></div>
+<img src="images/road.webp" alt="" />
+          <img src="images/dawn.webp" alt="" />
+          <img src="images/rice.webp" alt="" />
+        </div>
+        <div class="lights" aria-hidden="true"></div>
 
-  <main>
-    <!-- 負責人：文彤茵（組長） -->
-    <section class="hero">
-      <div class="hero-image">
-        <img src="images/paddy-taiwan-hualien.jpg" alt="山腳下一片金黃的稻田，遠方有山">
-        <span class="credit">示意照片（攝於花蓮）：Fred Hsu，CC BY-SA 3.0</span>
+        <div class="moth" aria-hidden="true"><i></i><i></i></div>
+        <svg class="grain" viewBox="0 0 220 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="kernel" x2="1" y2="1">
+              <stop stop-color="#fff4be" />
+              <stop offset=".5" stop-color="#ecae45" />
+              <stop offset="1" stop-color="#a86217" />
+            </linearGradient>
+            <g id="seed">
+              <path
+                d="M0 0Q-10 11 0 19Q9 9 0 0"
+                fill="url(#kernel)"
+                stroke="#714318"
+                stroke-width=".7"
+              />
+              <path
+                d="M0 3Q-3 11 0 17L1 23"
+                fill="none"
+                stroke="#ffdf8c"
+                stroke-width=".8"
+              />
+            </g>
+            <g id="ear">
+              <path
+                d="M0 297Q30 -54 179 123"
+                stroke="#daa342"
+                stroke-width="2"
+                fill="none"
+              />
+              <g
+                transform="translate(63.37760000000001 74.73119999999997) rotate(-92)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(69.76300400000001 70.14364799999998) rotate(-88)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(76.42353600000001 66.77683199999998) rotate(-84)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g transform="translate(83.359196 64.630752) rotate(-80)">
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(90.569984 63.705408000000006) rotate(-76)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g transform="translate(98.05590000000002 64.0008) rotate(-72)">
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(105.81694399999999 65.51692800000001) rotate(-68)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(113.853116 68.25379200000003) rotate(-64)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(122.16441600000002 72.21139199999999) rotate(-60)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(130.75084400000003 77.38972799999999) rotate(-56)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(139.61240000000004 83.78880000000004) rotate(-52)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(148.74908399999998 91.40860800000002) rotate(-48)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(158.160896 100.24915200000004) rotate(-44)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(167.84783600000003 110.31043199999999) rotate(-40)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+              <g
+                transform="translate(177.809904 121.59244799999999) rotate(-36)"
+              >
+                <use href="#seed" transform="rotate(-20)" />
+                <use href="#seed" transform="rotate(28)" />
+              </g>
+            </g>
+          </defs>
+          <use href="#ear" />
+          <use href="#ear" transform="translate(10 80) scale(.76) rotate(12)" />
+        </svg>
+        <section class="front"><div class="label">石虎　·　LEOPARD CAT</div><h1 id="hero-title">土地上的<br><span>鄰居</span></h1><p>石虎、人與農業的共存之路</p><a href="exhibit-intro.html">展覽序言</a></section><section inert><div class="label">01　／　看見另一位鄰居</div><h2>認識石虎</h2><p>從一張有些熟悉的臉孔開始，認識這隻生活在臺灣山林與田野之間的野生貓。</p><a href="exhibit-cat.html">進入第一展區</a></section>
+<section inert><div class="label">02　／　從臺灣走近南投</div><h2>同一片土地</h2><p>石虎生活的地方，不只有森林。
+在臺灣的淺山，丘陵、溪流、草地與農田相互交錯。這裡既是野生動物覓食與藏身的地方，也是人們耕作、生活的土地。沿著這樣的地景，我們走進南投。</p><a href="exhibit-land.html">進入第二展區</a></section>
+<section inert><div class="label">03　／　棲地與生計的交會</div><h2>生存的難題</h2><p>同一片土地，有石虎尋找食物的路，也有農民賴以生活的田。道路、開發與農事管理改變了原有環境，如何讓動物安全生活，又讓農民守住收成？</p><a href="exhibit-risk.html">進入第三展區</a></section>
+<section inert><div class="label">04　／　鹿光米農場的實踐</div><h2>田間的共存</h2><p>一粒米的故事，從一片土地開始。
+在南投鹿谷瑞田，鹿光米農場種稻、曬穀，也帶領訪客走進田間。讓我們從這片稻田出發，看看在種稻的同時，如何為其他生命留下空間。</p><a href="exhibit-coexist.html">進入第四展區</a></section>
+<section inert><div class="label">05　／　如何一起生活</div><h2>未來的選擇</h2><p>如何讓友善耕作一年一年地延續？
+每一季收成，都關係著農民的勞動與生計。一片友善農地能否延續，不只取決於農民，也需要市場、政策與消費者的支持。</p><a href="exhibit-future.html">進入第五展區</a></section><div class="journey-controls">
+      <div class="count">
+        <output>00</output>
+        <div><b></b></div>
+        05
       </div>
-      <p class="eyebrow">數位人文地方策展專題實作｜第四組</p>
-      <h1>飯碗裡的石虎足跡</h1>
-      <p class="lead">在集集，我們共同種下的風景。</p>
-      <div class="paw-trail" aria-hidden="true"><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span><span class="paw"></span></div>
-      <a class="button" href="home.html">跟著腳印走</a>
-    </section>
-
-    <section>
-      <h2>你今天吃的那碗飯，和一隻石虎有什麼關係？</h2>
-      <p>石虎是臺灣瀕臨絕種的野生貓科動物，主要住在苗栗、臺中、南投的淺山，牠們的家和我們的農田常常重疊在一起。</p>
-      <p>這個展覽分成四章：從石虎的家出發，看見田埂邊的危機，認識「石虎米」怎麼讓稻田變安全，最後回到你的餐桌，做一道選擇題。</p>
-    </section>
-
-    <section>
-      <h2>四個章節</h2>
-      <div class="chapters">
-        <a class="chapter-card" href="home.html"><img src="images/leopard-cat-zoo.jpg" alt="趴在岩石上的豹貓"><div><span class="chapter-no">序曲</span><h3>石虎的家在哪裡？</h3><p>認識石虎，看看牠和集集的關係。</p></div></a>
-        <a class="chapter-card" href="crisis.html"><img src="images/rice-harvested-field.jpg" alt="收割後留下稻樁的田地"><div><span class="chapter-no">轉折</span><h3>田埂邊的危機</h3><p>老鼠藥、路殺、流浪犬貓……</p></div></a>
-        <a class="chapter-card" href="together.html"><img src="images/farmer-straw-hat.jpg" alt="戴斗笠的農人在水田插秧"><div><span class="chapter-no">共好</span><h3>一口好米，一隻石虎</h3><p>石虎米怎麼讓稻田變安全？</p></div></a>
-        <a class="chapter-card" href="action.html"><img src="images/brown-rice-cup.jpg" alt="盤子裡盛著一份米飯"><div><span class="chapter-no">行動</span><h3>餐桌上的選擇題</h3><p>你的選擇，就是石虎的腳印。</p></div></a>
+      <button id="scroll"><i></i><span>向下捲動探索</span></button>
+      <div class="arrows">
+        <button aria-label="上一幕">↑</button
+        ><button aria-label="下一幕">↓</button>
       </div>
-    </section>
-
-    <section class="todo">
-      <p>組長請在這裡放一張<strong>實地走訪集集稻田時拍的照片</strong>，並寫一句「我們在田埂邊看見了什麼」。完成後刪除這個虛線框。</p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>數位人文地方策展專題實作｜第四組　文彤茵、孫浩恩、林廷紘、黎孟林</p>
-    <p>本網站部分文字由 AI 協助草擬，經組員查證與改寫；詳見 <a href="sources.html">參考資料與授權</a></p>
-  </footer>
-  <script src="js/main.js"></script>
-</body>
-</html>
+    </div></div></div></div>
+<div class="hero-index" id="exhibition-index"><div class="hero-index-inner"><div class="index-quote">我們耕作的土地，也是牠們的家園</div><p class="index-words">淺山　／　田野　／　棲地　／　共存</p><div class="section-inner toc" aria-label="展覽五個展區"><p class="eyebrow">2026 · TAIWAN　／　展覽目錄　INDEX</p><div class="toc-list">
+<a href="exhibit-cat.html"><span class="toc-no">01</span><span><strong>認識石虎</strong><small>看見另一位鄰居</small></span><span>↗</span></a>
+<a href="exhibit-land.html"><span class="toc-no">02</span><span><strong>同一片土地</strong><small>從臺灣走近南投</small></span><span>↗</span></a>
+<a href="exhibit-risk.html"><span class="toc-no">03</span><span><strong>生存的難題</strong><small>棲地與生計的交會</small></span><span>↗</span></a>
+<a href="exhibit-coexist.html"><span class="toc-no">04</span><span><strong>田間的共存</strong><small>鹿光米農場的實踐</small></span><span>↗</span></a>
+<a href="exhibit-future.html"><span class="toc-no">05</span><span><strong>未來的選擇</strong><small>如何一起生活</small></span><span>↗</span></a>
+</div><div class="index-secondary"><a href="exhibit-intro.html">展覽序言</a><a href="exhibit-sources.html">策展理念 ／ 團隊</a></div></div></div></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-institution">
+      <img class="site-footer-emblem" src="assets/providence-university-emblem.png" alt="" width="44" height="44" loading="lazy" decoding="async">
+      <div class="site-footer-school">
+        <p>靜宜大學｜中國文學系</p>
+        <p>2026・數位人文地方策展專題實作</p>
+      </div>
+    </div>
+    <div class="site-footer-bottom">
+      <span>土地上的鄰居</span>
+      <nav class="site-footer-links" aria-label="頁尾導覽"><a href="exhibit-sources.html">關於本展 <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </div>
+</footer>
+</body></html>

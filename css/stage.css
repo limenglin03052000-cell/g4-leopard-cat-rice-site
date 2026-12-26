@@ -1,0 +1,654 @@
+.stage,
+.stage .art,
+.stage .art > *,
+.stage .lights,
+.stage .art:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.stage .art > * {
+  object-fit: cover;
+  object-position: 70% 50%;
+  transform-origin: 71% 45%;
+}
+.stage .art > *:not(:first-child),
+.stage section:not(:first-of-type) {
+  opacity: 0;
+}
+.stage .art:after {
+  content: "";
+  background:
+    linear-gradient(#00142680, transparent 19%, transparent 75%, #001426cf),
+    linear-gradient(90deg, #00112455, transparent 60%);
+}
+.stage section {
+  position: absolute;
+  left: 10.5%;
+  top: 48%;
+  width: 42%;
+  translate: 0 -50%;
+  text-shadow: 0 2px 16px #001329;
+}
+.stage .label {
+  font-size: clamp(13px, 1.05vw, 19px);
+  letter-spacing: 0.23em;
+  font-weight: 600;
+}
+.stage .label:before {
+  content: "";
+  width: 3.5em;
+  height: 1px;
+  background: currentColor;
+  margin-right: 1.35em;
+}
+.stage h1,
+.stage h2 {
+  font: 700 min(7.25vw, 12.4vh)/1.23 var(--serif);
+  letter-spacing: 0.1em;
+  margin: 0.25em 0 0.32em -0.03em;
+}
+.stage h2 {
+  font-size: min(4.45vw, 9vh);
+  margin: 0.55em 0;
+  letter-spacing: 0.055em;
+}
+.stage p {
+  font-size: clamp(16px, 1.32vw, 24px);
+  line-height: 1.95;
+  letter-spacing: 0.08em;
+  margin: 0;
+  max-width: 22em;
+  text-wrap: pretty;
+}
+.stage section:first-of-type p {
+  letter-spacing: 0.2em;
+}
+.stage section a {
+  display: inline-block;
+  margin-top: 3.5vh;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gold);
+  color: var(--gold);
+}
+.stage section a:after {
+  content: "⟶";
+  margin-left: 18px;
+}
+.stage .journey-controls {
+  bottom: 4vh;
+  justify-content: space-between;
+}
+.stage .count {
+  gap: 16px;
+  letter-spacing: 0.12em;
+  font: 16px Georgia;
+}
+.stage .count div {
+  width: 8vw;
+  height: 1px;
+  background: #ffffff70;
+}
+.stage b {
+  display: block;
+  background: var(--gold);
+  height: 2px;
+  transform-origin: left;
+}
+.stage #scroll {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  gap: 12px;
+}
+.stage #scroll span {
+  letter-spacing: 0.22em;
+  font-size: 13px;
+  color: inherit;
+}
+.stage #scroll i {
+  width: 16px;
+  height: 26px;
+  border: 1.5px solid;
+  border-radius: 12px;
+}
+.stage #scroll i:before {
+  content: "";
+  display: block;
+  margin: 5px auto;
+  background: currentColor;
+  width: 2px;
+  height: 6px;
+  animation: down 1.7s infinite;
+}
+@keyframes down {
+  to {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+.stage .arrows {
+  gap: 12px;
+}
+.stage .arrows button {
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font: 22px Arial;
+  background: #00132645;
+}
+.stage .lights i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 100%;
+  background: #fffad7;
+  box-shadow:
+    0 0 5px 2px #ffca43,
+    0 0 16px 5px #ffbd2480;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    opacity: 0;
+    transform: translate(-15px, 20px);
+  }
+  to {
+    opacity: 0.94;
+    transform: translate(15px, -35px);
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .stage .art:after {
+    background: linear-gradient(
+      #00142688,
+      transparent 23%,
+      #00132618 36%,
+      #001a30ed 71%,
+      #03192a
+    );
+  }
+  .stage .art > * {
+    height: 80%;
+    object-position: 79% 50%;
+  }
+  .stage .art > *:first-child {
+    object-position: 74% 50%;
+  }
+  .stage section {
+    left: 7%;
+    width: 86%;
+    top: auto;
+    bottom: 15%;
+    translate: 0;
+  }
+  .stage h1 {
+    font-size: min(13vw, 8vh);
+    line-height: 1.15;
+  }
+  .stage h2 {
+    font-size: min(9vw, 6vh);
+  }
+  .stage p {
+    font-size: clamp(14px, 3.8vw, 18px);
+    line-height: 1.7;
+  }
+  .stage section:first-of-type p {
+    letter-spacing: 0.09em;
+  }
+  .stage section a {
+    margin-top: 1.5vh;
+  }
+  .stage .count {
+    display: none;
+  }
+  .stage #scroll {
+    position: static;
+    translate: none;
+  }
+  .stage .journey-controls {
+    bottom: 3vh;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .stage section {
+    width: 52%;
+    left: 6%;
+    top: 51%;
+  }
+  .stage h2 {
+    font-size: 7vh;
+    margin: 0.25em 0;
+  }
+  .stage p,
+  .stage .label,
+  .stage section a {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .stage section a {
+    margin-top: 4px;
+    padding: 4px 0;
+  }
+  .stage .arrows button {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage *:before {
+    animation: none !important;
+  }
+  .stage .lights {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .stage .art > *:last-child {
+    object-position: 93% 50%;
+  }
+}
+
+/* The paper and bottom spindle travel together while the text stays at full size. */
+.stage section:not(:first-of-type) {
+  width: 44%;
+  left: 6%;
+  top: 50%;
+  color: #162e32;
+  text-shadow: none;
+  --rod: clamp(13px, 1.35vw, 25px);
+  --fold: 0%;
+}
+.stage .copy {
+  position: relative;
+}
+.stage section:not(:first-of-type) .copy {
+  padding: min(5vh, 4vw) 3.4vw;
+}
+.stage .paper {
+  position: absolute;
+  inset: 0 0 var(--fold);
+  background:
+    linear-gradient(
+      180deg,
+      #77512080,
+      transparent 8%,
+      transparent 90%,
+      #9a653684
+    ),
+    repeating-linear-gradient(88deg, #79471309 0 1px, transparent 1px 4px),
+    linear-gradient(95deg, #d6b681, #f9ebc9 8%, #f5e4bc 83%, #d7b781);
+  box-shadow: 0 12px 35px #00111b75;
+}
+.stage .paper:before {
+  content: "";
+  position: absolute;
+  inset: 0 2%;
+  border-inline: 4px double #916b36aa;
+}
+.stage .paper:after,
+.stage .roller {
+  content: "";
+  position: absolute;
+  left: -3.5%;
+  width: 107%;
+  height: var(--rod);
+  border-radius: 4px;
+  background:
+    linear-gradient(#190f08a8, #ffffff40 25%, transparent 47%, #25110bbb 93%),
+    linear-gradient(
+      90deg,
+      #542716 1%,
+      #ebbb63 1% 2.5%,
+      #5e3516 2.5% 3.5%,
+      transparent 3.5% 96.5%,
+      #5e3516 96.5% 97.5%,
+      #ebbb63 97.5% 99%,
+      #542716 99%
+    ),
+    repeating-linear-gradient(#ae7f42, #eed6a4 6px, #c09552 13px) 0 var(--turn);
+  box-shadow: 0 3px 5px #27120466;
+}
+.stage .paper:after {
+  top: calc(var(--rod) * -0.7);
+}
+.stage .roller {
+  bottom: calc(var(--rod) * -0.7);
+}
+.stage h1 em,
+.stage h2 em {
+  display: inline-block;
+  font-style: normal;
+}
+.stage .copy h2 {
+  font-size: min(3.95vw, 7.8vh);
+  margin: 0.42em 0;
+}
+.stage section:not(:first-of-type) .label,
+.stage section a {
+  color: #884422;
+}
+.stage section a {
+  border-color: currentColor;
+  margin-top: 1.7vh;
+  font-weight: bold;
+}
+.stage section a:hover {
+  color: #ad4816;
+}
+.stage .grain {
+  position: absolute;
+  bottom: -9vh;
+  left: -2vw;
+  width: min(19vw, 30vh);
+  transform-origin: 5% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px #04182388);
+}
+.stage .moth {
+  position: absolute;
+  top: 62%;
+  left: 48%;
+  display: flex;
+  filter: drop-shadow(0 0 6px #ffd664);
+  pointer-events: none;
+}
+.stage .moth i {
+  width: 13px;
+  height: 19px;
+  background: #ffdf93;
+  border-radius: 0 95% 0 95%;
+  transform-origin: 100% 100%;
+  animation: flutter 0.45s ease-in-out infinite alternate;
+}
+.stage .moth i + i {
+  border-radius: 95% 0 95% 0;
+  transform-origin: 0 100%;
+}
+@keyframes flutter {
+  to {
+    transform: scaleX(0.25) skewY(12deg);
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .stage section:not(:first-of-type) {
+    width: 86%;
+    left: 7%;
+    top: auto;
+    bottom: 14%;
+  }
+  .stage section:not(:first-of-type) .copy {
+    padding: 3vh 6vw;
+  }
+  .stage .copy h2 {
+    font-size: min(8vw, 5vh);
+  }
+  .stage .copy h2 br {
+    display: none;
+  }
+  .stage .moth {
+    left: 28%;
+    top: 43%;
+  }
+  .stage .grain {
+    width: 30vw;
+    bottom: -5vh;
+    left: auto;
+    right: 0;
+    scale: -1 1;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .stage section:not(:first-of-type) {
+    width: 55%;
+    left: 4%;
+  }
+  .stage section:not(:first-of-type) .copy {
+    padding: 3vh 3vw;
+  }
+  .stage .copy h2 br {
+    display: none;
+  }
+  .stage .copy h2 {
+    font-size: 6vh;
+  }
+  .stage section a {
+    margin-top: 0;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .stage .copy h2:has(br) {
+    font-size: min(7.35vw, 5vh);
+  }
+}
+
+.hero {
+  height: auto;
+  overflow: visible;
+  background: #031b2d;
+  color: #fff7e5;
+}
+.hero .hero-journey {
+  height: 600vh;
+  height: 600svh;
+}
+.hero .hero-stage {
+  position: sticky;
+  top: 0;
+  background: #031b2d;
+}
+.hero .hero-stage:after {
+  display: none;
+}
+.stage {
+  --gold: #ffcf79;
+  --serif: Title, "Songti TC", "PMingLiU", serif;
+}
+.stage .art > .hero-bg {
+  z-index: auto;
+}
+.stage .hero-bg .hero-photo {
+  position: absolute;
+  inset: 0;
+}
+.stage .hero-bg .hero-photo img {
+  object-position: 50% 50%;
+}
+.stage .art:after {
+  z-index: 1;
+}
+.stage button,
+.stage a {
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+.stage button {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+.stage button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.stage .front span,
+.stage .front .label,
+.stage output,
+.stage button:enabled:hover,
+.stage .front a {
+  color: var(--gold);
+}
+.stage .journey-controls,
+.stage .count,
+.stage .arrows,
+.stage #scroll,
+.stage .label {
+  display: flex;
+  align-items: center;
+}
+.stage .journey-controls {
+  position: absolute;
+  left: 4.6vw;
+  right: 4.6vw;
+  text-shadow: 0 1px 6px #001123;
+}
+.stage .front a {
+  margin-top: 1.4vh;
+  font-size: 0.95rem;
+}
+.stage .front h1 {
+  font-size: min(6.8vw, 11vh);
+}
+.stage .front h1 span {
+  letter-spacing: 0.17em;
+}
+.stage .front {
+  top: 49%;
+}
+.stage .front .copy {
+  animation: arrive 1.4s both;
+}
+.stage .paper {
+  background-color: #f7e6c3;
+}
+.stage section:not(.front) p {
+  font-size: clamp(15px, 1.22vw, 22px);
+  line-height: 1.8;
+}
+.stage .copy h2 {
+  margin: 0.32em 0;
+}
+.stage .lights,
+.stage .moth {
+  pointer-events: none;
+}
+.stage .count {
+  font-variant-numeric: tabular-nums;
+}
+.stage .count b {
+  background: var(--gold);
+}
+.hero-index {
+  background: linear-gradient(100deg, #efdcb5, #fff2d7, #ecd7b0);
+  padding-block: 10vh;
+  color: #112f39;
+}
+.hero-index .toc {
+  margin-top: 2rem;
+}
+.index-quote,
+.index-words {
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+.index-quote {
+  font: 700 clamp(20px, 2.8vw, 46px) var(--serif);
+  text-wrap: balance;
+  padding: 0 5vw;
+}
+.index-words {
+  margin: 1.2em 0;
+  color: #774420;
+  font-size: 0.9rem;
+}
+.hero-index .toc-list a:hover {
+  background: #dfc394;
+}
+.hero-index .toc-list .toc-no,
+.hero-index .toc-list small {
+  color: #71421c;
+}
+.large-type .stage section p {
+  font-size: 1.13rem;
+}
+@media (max-aspect-ratio: 6/5) {
+  .stage .front {
+    top: auto;
+    bottom: 13%;
+  }
+  .stage .front h1 {
+    font-size: min(12vw, 7.5svh);
+  }
+  .stage .front a {
+    margin-top: 0;
+  }
+  .stage section:not(.front) p {
+    font-size: 0.93rem;
+    line-height: 1.68;
+  }
+  .stage .label {
+    font-size: 12px;
+    letter-spacing: 0.09em;
+  }
+  .stage .journey-controls .count {
+    display: none;
+  }
+  .stage section:not(.front) .copy {
+    padding: 2.6vh 6vw;
+  }
+  .stage .front p {
+    font-size: clamp(14px, 3.9vw, 20px);
+  }
+  .large-type .stage section:not(.front) p {
+    font-size: 0.95rem;
+  }
+}
+@media (max-height: 550px) {
+  .stage section:not(.front) p,
+  .stage .front p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .stage .label {
+    font-size: 11px;
+  }
+  .stage section a {
+    margin-top: 0;
+    padding: 3px 0;
+    font-size: 13px;
+  }
+  .stage section:not(.front) {
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;
+  }
+  .stage .front h1 {
+    font-size: 10vh;
+    margin: 0.1em 0;
+  }
+  .stage .copy h2 {
+    font-size: 6vh;
+  }
+  .stage .front {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .stage .journey-controls {
+    bottom: 2vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .lights,
+  .stage .moth,
+  .stage .grain {
+    display: none;
+  }
+}
+html:not(.home-opening-js) .hero .hero-journey {
+  height: 100svh;
+}
+html:not(.home-opening-js) .journey-controls {
+  display: none;
+}
+
+.stage .art {
+  isolation: isolate;
+}
+.stage .front .copy {
+  animation-duration: 0.75s;
+}

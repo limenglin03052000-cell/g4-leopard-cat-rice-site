@@ -1,0 +1,40 @@
+.room-intro{--surface:#f8f7f2;--ink:#343b32;--muted:#62685e;--accent:#52604b;--line:#d9dbd2}
+.room-intro .cover-copy h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,4vw,4.2rem);letter-spacing:.1em;line-height:1.3}
+.room-intro .room-kicker{font-weight:400;letter-spacing:.15em}
+.room-intro .core-question{font-family:var(--serif);font-weight:400;font-size:clamp(1.15rem,1.5vw,1.55rem);line-height:1.65;letter-spacing:.13em}
+.room-intro .cover-lead,.room-intro .intro-story p{font-weight:400;font-size:1rem;line-height:1.95;letter-spacing:.035em;max-width:32em}
+.room-intro .cover-photo img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.room-intro .cover-photo figcaption{font-size:.78rem;line-height:1.75;letter-spacing:.045em;color:var(--muted)}
+html.large-type .room-intro .intro-story p,html.large-type .room-intro .cover-lead{font-size:1.25rem}
+
+/* Intro only: vertical title beside the photograph; caption aligned to its left edge. */
+.room-intro .room-cover{grid-template-columns:minmax(0,1fr) auto minmax(0,2.5fr);column-gap:clamp(16px,3vw,48px);row-gap:20px;align-items:start;padding-block:clamp(65px,12vh,150px) clamp(60px,12vh,140px)}
+.room-intro .cover-copy{grid-column:2;grid-row:1;justify-self:end}
+.room-intro .cover-copy h1{writing-mode:vertical-rl;margin:0;white-space:nowrap;line-height:1.2}
+.room-intro .cover-photo{grid-column:3;grid-row:1;margin:0;min-width:0}
+.room-intro .intro-cover-caption{grid-column:3;grid-row:2;text-align:left}
+.room-intro .intro-cover-caption p{margin:0}
+.room-intro .intro-cover-caption .cover-lead{margin-top:8px}
+.room-intro .intro-story{min-height:75svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4rem;margin:clamp(70px,16vh,180px) auto clamp(90px,20vh,220px);padding-block:32px}
+.room-intro .intro-story p{width:100%;max-width:32em;margin:0;text-align:justify}
+.room-intro .narrative-route{margin-top:clamp(45px,10vh,120px)}
+@media(max-width:700px){
+ .room-intro .room-cover{grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:16px;padding-block:55px 65px}
+ .room-intro .cover-copy{grid-column:1}
+ .room-intro .cover-copy h1{font-size:clamp(1.25rem,4.5vw,2rem);white-space:normal}
+ .room-intro .cover-photo,.room-intro .intro-cover-caption{grid-column:2}
+ .room-intro .intro-cover-caption .core-question{font-size:1rem;letter-spacing:.03em}
+ .room-intro .intro-story{min-height:65svh;margin-block:65px 100px}
+}
+
+/* Approved desktop composition, measured against the viewport.
+   Title center 8%, image starts at 40%, ends at 96%.
+   Title spans both rows so its height cannot push the caption down. */
+@media(min-width:701px){
+ .room-intro .room-cover{width:100vw;max-width:none;margin-inline:calc(50% - 50vw);box-sizing:border-box;padding-inline:0;grid-template-columns:16% 24% 56% 4%;column-gap:0;row-gap:1.4vw;grid-template-rows:auto auto;align-content:start}
+ .room-intro .cover-copy{grid-column:1;grid-row:1 / 3;justify-self:center;align-self:start}
+ .room-intro .cover-photo{grid-column:3;grid-row:1;align-self:start;position:relative}
+ .room-intro .cover-photo figcaption{position:absolute;right:0;bottom:0;margin:0;background:var(--surface);padding:0 5px}
+ .room-intro .cover-photo figcaption details[open]{max-width:100%;padding:4px 8px}
+ .room-intro .intro-cover-caption{grid-column:3;grid-row:2;align-self:start}
+}

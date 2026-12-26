@@ -1,0 +1,641 @@
+@font-face {
+  font-family: Title;
+  src: url(title.ttf);
+  font-weight: 700;
+  font-display: swap;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+:root,
+body.editorial {
+  --surface: #fbefd4;
+  --ink: #16303b;
+  --muted: #53584e;
+  --line: #bda67c;
+  --accent: #81451f;
+  --accent-soft: #f2ddb2;
+  --warm: #f0dfbe;
+  --gold: #ffcf79;
+  --paper: #fff1d3;
+  --dark: #031b2d;
+  --green: #765027;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+body.editorial {
+  background: #031b2d;
+}
+body .topbar,
+body.editorial .topbar {
+  color: #fff3da;
+  background: #031b2dec;
+  border-bottom: 1px solid #ffcf793d;
+  backdrop-filter: blur(10px);
+}
+body .topbar:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #ffcf79;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+body .topbar .brand-mark {
+  color: #ffcf79;
+  border-color: currentColor;
+  background: transparent;
+}
+body .topbar :is(button:hover, button[aria-pressed="true"], a:hover) {
+  color: #ffcf79;
+}
+body .nav-drawer {
+  background: #ffefce;
+  color: #142d38;
+  border-top: 4px solid #c09552;
+  max-height: calc(100dvh - var(--top) - 20px);
+  overflow: auto;
+}
+body .nav-drawer a:hover {
+  color: #834718;
+}
+.editorial #main {
+  background: #031b2d;
+  color: var(--ink);
+}
+.editorial .room-frame {
+  --edge: clamp(26px, 6.4vw, 120px);
+  padding-inline: var(--edge);
+}
+body.editorial #main .room-frame .room-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 54fr);
+  grid-template-rows: auto auto;
+  gap: 1.6rem 5vw;
+  align-content: center;
+  align-items: center;
+  min-height: 80svh;
+  padding: clamp(55px, 9vh, 130px) 0;
+  margin: 0;
+  color: #fff0d3;
+  background: none;
+  border: 0;
+}
+body.editorial #main .room-cover > .cover-copy {
+  max-width: 100%;
+  min-width: 0;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  justify-self: start;
+  display: block;
+  margin: 0;
+  padding: 0;
+  transform: translateY(calc(-42px * var(--travel, 0)));
+}
+body.editorial #main .room-cover .cover-copy h1 {
+  white-space: normal;
+  writing-mode: horizontal-tb;
+  font:
+    700 clamp(38px, 4.7vw, 90px)/1.35 Title,
+    var(--serif);
+  color: #ffcf79;
+  letter-spacing: 0.085em;
+  margin: 0;
+  text-wrap: balance;
+}
+.cover-copy h1 span {
+  display: inline-block;
+  animation: arrive 0.75s both;
+}
+body.editorial #main .room-cover .cover-copy .v2-english {
+  writing-mode: horizontal-tb;
+  color: #ecd3a0;
+  font: 14px/1.7 Georgia;
+  letter-spacing: 0.14em;
+  margin: 14px 0 0;
+}
+body.editorial #main .room-frame .room-cover > figure {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  transform: translateY(calc(-18px * var(--travel, 0)));
+}
+body.editorial #main .room-cover > figure > div:first-child {
+  background: transparent;
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+}
+body.editorial #main .room-cover > figure img {
+  width: 100%;
+  height: auto;
+  max-height: 65svh;
+  object-fit: contain;
+  display: block;
+  box-shadow: 0 10px 35px #0004;
+}
+body.editorial #main .room-cover > div:last-child {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  justify-self: start;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  max-width: 29em;
+  text-align: left;
+  color: #ffefd5;
+  animation: arrive 1s both;
+}
+body.editorial #main .room-cover > div:last-child p {
+  color: inherit;
+  font-size: clamp(1rem, 1.28vw, 1.35rem);
+  line-height: 1.95;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5em;
+}
+body.editorial #main .room-cover > div:last-child br {
+  display: none;
+}
+body.editorial .room-toc {
+  border-color: #ffcf7966;
+  margin-bottom: 3rem;
+}
+body.editorial .room-toc a,
+body.editorial .room-pagination a {
+  color: #ffefd5;
+}
+body.editorial .room-toc a span,
+body.editorial .room-pagination a:hover {
+  color: #ffcf79;
+}
+.editorial .room-frame :is(.story-block, .intro-story) {
+  position: relative;
+  isolation: isolate;
+  margin: clamp(64px, 11vh, 140px) auto;
+  padding-block: clamp(32px, 6vw, 85px);
+  border: 0;
+  --rolled: 0px;
+  clip-path: inset(-24px -4.5vw calc(var(--rolled) - 8px));
+}
+.editorial .room-frame :is(.story-block, .intro-story):before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -3.4vw var(--rolled);
+  background: linear-gradient(
+    90deg,
+    #dbba82,
+    #f8e9c6 4%,
+    #fff4dc 55%,
+    #f7e4bd 96%,
+    #debc83
+  );
+  border-inline: 6px double #a67c43;
+  box-shadow: 0 16px 44px #0003;
+}
+.editorial .room-frame :is(.story-block, .intro-story):after {
+  content: "";
+  position: absolute;
+  inset: -8px -4.1vw calc(var(--rolled) - 8px);
+  pointer-events: none;
+  z-index: 1;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(
+    to bottom,
+    black 0 16px,
+    transparent 16px calc(100% - 16px),
+    black calc(100% - 16px)
+  );
+  background-image: linear-gradient(
+    90deg,
+    #593317 1%,
+    #e8b555 1% 2%,
+    #58301a 2% 3%,
+    #dfbb80 3% 97%,
+    #58301a 97% 98%,
+    #e8b555 98% 99%,
+    #593317 99%
+  );
+  box-shadow:
+    inset 0 5px 6px #5c3517,
+    inset 0 -5px 6px #5c3517;
+}
+.editorial .room-frame .story-head h2 {
+  color: #183744;
+}
+.editorial .room-frame .section-number {
+  color: #84451d;
+}
+.editorial .room-pagination {
+  border-color: #e2c79666;
+}
+body .site-footer {
+  background: #051e30;
+  color: #fff2d9;
+  border-color: #ffcf793d;
+}
+body .site-footer :is(p, a, span) {
+  color: inherit;
+}
+@media (max-width: 850px) {
+  body.editorial #main .room-frame .room-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    min-height: auto;
+    gap: 24px;
+    padding: 42px 0;
+  }
+  body.editorial #main .room-cover > .cover-copy {
+    align-self: start;
+    transform: none;
+  }
+  body.editorial #main .room-cover .cover-copy h1 {
+    font-size: clamp(30px, 8vw, 54px);
+  }
+  body.editorial #main .room-cover > figure img {
+    max-height: 47svh;
+  }
+  body.editorial #main .room-cover > div:last-child {
+    max-width: none;
+  }
+  .editorial .room-frame :is(.story-block, .intro-story):before {
+    border-width: 2px;
+  }
+}
+@media (max-width: 410px) {
+  body .topbar .brand,
+  body.editorial .topbar .brand {
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+  body .topbar .top-actions button {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial .room-frame :is(.story-block, .intro-story) {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+body.editorial #main .room-frame .room-cover {
+  width: 100%;
+  max-width: 100%;
+}
+body.editorial #main .room-frame > .room-transition,
+.editorial #main .narrative-route a {
+  color: #ffdc95;
+}
+.editorial #main .narrative-route a span {
+  color: #ffedc9;
+}
+.editorial #main .narrative-route a:hover {
+  background: #194259;
+}
+
+.editorial
+  #main
+  :is(.land-transition-scene, .risk-finale, .cat-scene:not(.story-block *))
+  .room-transition,
+.editorial #main .risk-finale .v2-quote,
+body.editorial #main .room-cover .about-cover-lead p,
+.editorial #main .room-transition:not(.story-block *) {
+  color: #ffdfab;
+}
+body.editorial #main .room-cover .cover-copy .v2-english {
+  text-align: left;
+}
+body.editorial #main .room-cover .cover-copy h1 {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The chapter opener moves on separate planes. Keep each photograph and
+   its information button together, with the full frame visible at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  body.editorial #main .room-cover > figure {
+    transform: translateY(calc(38px * var(--travel, 0)))
+      scale(calc(1 + 0.075 * var(--travel, 0)));
+    transform-origin: center;
+  }
+  body.editorial #main .room-cover > .cover-copy {
+    translate: 0 calc(-26px * var(--travel, 0));
+  }
+  body.editorial #main .room-cover > div:last-child {
+    translate: 0 calc(-34px * var(--travel, 0));
+  }
+}
+
+/* The browser samples each element's own position, so reading pauses and
+   direction changes do not restart a timed entrance. */
+@keyframes field-photo {
+  from {
+    opacity: 0.12;
+    scale: 0.92;
+    translate: 0 min(3vh, 20px);
+    clip-path: inset(0 0 44% 0);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    clip-path: inset(0);
+  }
+}
+@keyframes field-heading {
+  from {
+    opacity: 0;
+    translate: 0 1.45em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes field-reading {
+  from {
+    opacity: 0.08;
+    translate: 0 min(2rem, 22px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .editorial:not(.room-sources)
+      #main
+      :is(.story-block, .intro-story)
+      :where(figure:not(:has(iframe)) img, h2, h3, p, blockquote, dl):not(
+        details *,
+        figure p,
+        figure dl,
+        button *,
+        dl p
+      ) {
+      animation: field-reading linear both;
+      animation-timeline: view(block);
+      animation-range: cover 0% cover 29%;
+    }
+    .editorial:not(.room-sources)
+      #main
+      .story-block
+      :is(h2, h3):not(details *) {
+      animation-name: field-heading;
+      animation-range: cover 0% cover 25%;
+    }
+    .editorial:not(.room-sources)
+      #main
+      .story-block
+      figure:not(:has(iframe))
+      img:not(details *) {
+      animation-name: var(--picture-motion, field-photo);
+      animation-range: cover 0% cover var(--finish, 39%);
+    }
+    .editorial #main .story-block :focus-within:is(figure, dl, p) img,
+    .editorial #main .story-block :is(dl, p):focus-within {
+      animation: none !important;
+    }
+  }
+}
+
+/* Full-bleed compositions in the photographic edition now use the paper
+   as their containing block. Keep captions and image controls in frame. */
+.room-cat #main #s1-1 .editorial-split > figure,
+.room-cat #main #s1-2 .scene-day figure {
+  margin-inline: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.room-cat #main #s1-2 .scene-day > article {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: 0;
+}
+.editorial
+  #main
+  .story-block
+  :is(figure, figure img, figure iframe, figure svg) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.editorial #main .story-block figure img {
+  object-fit: contain;
+}
+.editorial #main .story-block figure:has(details[open]) {
+  z-index: 3;
+  position: relative;
+}
+.editorial #main .story-block:focus-within {
+  --rolled: 0px !important;
+}
+
+/* Motion is driven by the viewport, never by a timer when scrolling stops. */
+@keyframes lift-detail {
+  from {
+    opacity: 0.12;
+    translate: 0 18px;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes chart-fill {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes unfold-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.35;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+@keyframes field-sweep {
+  from {
+    opacity: 0.2;
+    scale: 0.94;
+    clip-path: inset(0 80% 0 0);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes field-rise {
+  from {
+    opacity: 0.18;
+    translate: 0 25px;
+    rotate: -1.4deg;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+@keyframes field-iris {
+  from {
+    opacity: 0.3;
+    clip-path: circle(16% at center);
+  }
+  to {
+    opacity: 1;
+    clip-path: circle(72% at center);
+  }
+}
+@keyframes spread-halves {
+  from {
+    opacity: 0.15;
+    clip-path: inset(0 45% 0 45%);
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    scale: 1;
+  }
+}
+@keyframes closing-line {
+  from {
+    opacity: 0.06;
+    translate: 0 5vh;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .room-cat {
+      --picture-motion: field-iris;
+    }
+    .room-land {
+      --picture-motion: field-sweep;
+    }
+    .room-risk {
+      --picture-motion: spread-halves;
+    }
+    .room-coexist {
+      --picture-motion: field-rise;
+    }
+    .room-future {
+      --picture-motion: field-photo;
+    }
+    .editorial #main .story-block .section-number,
+    .editorial
+      #main
+      .story-block
+      :is(
+        .v2-roles > div,
+        .v2-bullets > li,
+        .v2-process > li,
+        .v2-comparison > div,
+        .species-profile > dl > div,
+        .feature-switch button,
+        .choice-controls button
+      ),
+    .editorial #main .story-block :is(.cat-network, .v2-diagram) svg,
+    .editorial #main .story-block .diet-fill,
+    .editorial
+      #main
+      :is(.room-transition, .v2-closing, .risk-finale .v2-quote) {
+      animation: lift-detail linear both;
+      animation-timeline: view(block);
+      animation-range: cover 0% cover var(--finish, 31%);
+    }
+    .editorial #main .story-block .diet-fill {
+      animation-name: chart-fill;
+      transform-origin: left;
+    }
+    .editorial #main .story-block :is(.cat-network, .v2-diagram) svg {
+      animation-name: unfold-line;
+      --finish: 43%;
+    }
+    .editorial #main .story-block .section-number {
+      display: inline-block;
+      animation-name: lift-detail;
+      --finish: 22%;
+    }
+    .editorial
+      #main
+      :is(.room-transition, .v2-closing, .risk-finale .v2-quote) {
+      animation-name: closing-line;
+      --finish: 42%;
+    }
+    .editorial
+      #main
+      :is(
+        .v2-roles,
+        .v2-bullets,
+        .v2-process,
+        .v2-comparison,
+        .prey-gallery,
+        .documentary-pair,
+        .choice-controls,
+        .feature-switch
+      )
+      > :nth-child(2) {
+      --finish: 36%;
+    }
+    .editorial
+      #main
+      :is(
+        .v2-roles,
+        .v2-bullets,
+        .v2-process,
+        .v2-comparison,
+        .prey-gallery,
+        .choice-controls,
+        .feature-switch
+      )
+      > :nth-child(n + 3) {
+      --finish: 41%;
+    }
+    .editorial
+      #main
+      :is(.v2-roles, .v2-bullets, .v2-process, .prey-gallery)
+      > :nth-child(n + 4) {
+      --finish: 46%;
+    }
+    .editorial #main .story-block button:focus-visible {
+      animation: none;
+    }
+  }
+}
