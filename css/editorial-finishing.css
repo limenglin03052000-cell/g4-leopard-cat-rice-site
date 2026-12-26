@@ -207,3 +207,12 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
  .room-v2.room-coexist #s4-3 .method-copy{grid-column:2;min-width:0}
 }
 .room-v2.room-coexist #s4-3 .choice-panel[hidden]{display:none!important}
+
+/* 4.3: reserve the tallest tab's natural height, including on mobile. */
+.room-v2.room-coexist #s4-3 .choice-panels{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.room-v2.room-coexist #s4-3 .choice-panels>.choice-panel{grid-area:1/1;min-width:0;margin:0}
+.room-v2.room-coexist #s4-3 .choice-panels>.choice-panel[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+.room-v2.room-coexist #s4-3{min-height:100svh;box-sizing:border-box;padding-bottom:clamp(100px,25svh,320px)}
+@media(min-width:901px){
+ .room-v2.room-coexist #s4-3 .choice-panels>.choice-panel[hidden]{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:5vw;row-gap:12px;align-items:center}
+}
