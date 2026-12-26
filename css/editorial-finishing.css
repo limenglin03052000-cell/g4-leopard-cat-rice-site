@@ -82,3 +82,21 @@ html.large-type .room-v2 #s2-4>.documentary-pair>article>h3{position:static;writ
 /* Room 02 / 2.2: semantic desktop line breaks, natural mobile wrapping. */
 .room-land #s2-2 .land-reading-break{display:none}
 @media(min-width:901px){.room-land #s2-2 .land-reading-break{display:revert}.room-land #s2-2>.v2-copy p{text-wrap:wrap}}
+
+/* Room 02 finale: compact staggered images, then two independent reading scenes. */
+.room-land #s2-4>.documentary-pair+.v2-copy,.room-land .land-transition-scene{box-sizing:border-box;width:min(100%,36rem);margin:0 auto;min-height:70svh;padding-block:48px;display:flex;flex-direction:column;justify-content:center;text-align:left}
+.room-land #s2-4>.documentary-pair+.v2-copy p{width:100%;max-width:none;text-align:left;text-wrap:pretty}
+.room-land .land-transition-scene>.room-transition{width:100%;max-width:none;margin:0;padding:0;text-align:left}
+.room-land .land-transition-scene{margin-bottom:40vh}
+.room-land .land-transition-scene .land-reading-break{display:none}
+@media(min-width:901px){
+ .room-land #s2-4>.documentary-pair{width:84%;margin:clamp(48px,8vh,96px) auto 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(56px,7vw,110px);row-gap:0;align-items:start}
+ .room-land #s2-4>.documentary-pair>article:first-child,.room-land #s2-4>.documentary-pair>article:nth-child(2){grid-column:auto;width:100%;max-width:none;justify-self:stretch;grid-row:1}
+ .room-land #s2-4>.documentary-pair>article:nth-child(2){margin-top:12vh}
+ .room-land #s2-4>.documentary-pair>article>h3,.room-land #s2-4>.documentary-pair>article:nth-child(2)>h3{inset:auto;right:calc(100% + 14px);top:0}
+ .room-land #s2-4>.documentary-pair>article>figure{width:100%;max-width:none}
+ .room-land #s2-4>.documentary-pair>article>figure figcaption,.room-land #s2-4>.documentary-pair>article>p{text-align:left;margin-inline:0;max-width:100%}
+ .room-land #s2-4>.documentary-pair+.v2-copy,.room-land .land-transition-scene{width:35vw;max-width:none}
+ .room-land .land-transition-scene .land-reading-break{display:revert}
+}
+html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;writing-mode:horizontal-tb;white-space:normal}
