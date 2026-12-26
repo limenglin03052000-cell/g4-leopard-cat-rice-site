@@ -119,3 +119,18 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
  .room-risk #s3-1 .risk-reading-break{display:revert}
  .room-risk #s3-1>.v2-interaction{box-sizing:border-box;width:66vw;max-width:100%;margin:clamp(40px,8vh,96px) auto 0}
 }
+
+/* Room 03 / 3.3: photo caption below image, unified closing scene. */
+.room-risk #s3-3 .risk-reading-break,.room-risk .risk-finale .risk-reading-break{display:none}
+.room-risk .risk-finale{box-sizing:border-box;width:min(100%,42rem);margin:0 auto 40vh;padding-block:48px;min-height:75svh;display:flex;flex-direction:column;justify-content:center;gap:10vh;text-align:left}
+.room-risk .risk-finale>.v2-quote,.room-risk .risk-finale>.room-transition{font-size:clamp(1.5rem,2.8vw,2.6rem);font-family:var(--serif);font-weight:400;line-height:1.8;letter-spacing:.07em;color:var(--accent);margin:0;padding:0;width:100%;max-width:none;text-align:left}
+@media(min-width:901px){
+ .room-v2.room-risk #s3-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6vw;row-gap:0;align-items:start}
+ .room-v2.room-risk #s3-3>.story-head{grid-column:1;grid-row:1}
+ .room-v2.room-risk #s3-3>.story-head+.v2-copy{grid-column:1;grid-row:2}
+ .room-v2.room-risk #s3-3>figure{grid-column:2;grid-row:1 / 3;width:min(100%,30vw);max-width:none;justify-self:start;margin:0}
+ .room-v2.room-risk #s3-3>figure+.v2-copy{grid-column:2;grid-row:3;width:min(100%,30vw);max-width:none;margin:14px 0 0;justify-self:start}
+ .room-risk #s3-3>.v2-copy p{max-width:none;text-wrap:wrap}
+ .room-risk #s3-3 .risk-reading-break,.room-risk .risk-finale .risk-reading-break{display:revert}
+ .room-risk .risk-finale{width:max(46vw,19em);font-size:clamp(1.5rem,2.8vw,2.6rem);max-width:100%}
+}
