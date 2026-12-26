@@ -50,6 +50,19 @@ async function checkAudio(page) {
           { timeout: 2500 },
         );
         await page.waitForTimeout(350);
+        if (i === 1) {
+          // Stopping and starting near a boundary must not re-fold the current sheet.
+          const sheet = page.locator(".stage section:not([inert])");
+          const before = await sheet.evaluate((el) => el.outerHTML);
+          for (const offset of [1.3, 1.51, 1.48]) {
+            await page.evaluate(
+              (y) => scrollTo({ top: y * innerHeight, behavior: "instant" }),
+              offset,
+            );
+            await page.waitForTimeout(150);
+            assert.equal(await sheet.evaluate((el) => el.outerHTML), before);
+          }
+        }
         const bounds = await page.evaluate(() => {
           const copy = document
             .querySelector(".stage section:not([inert])")

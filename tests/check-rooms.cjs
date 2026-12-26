@@ -28,6 +28,25 @@ const pages=['index','exhibit-intro','exhibit-cat','exhibit-land','exhibit-risk'
    if(p==='exhibit-cat'){await page.locator('#s1-1 .documentary-extension summary').first().click();await page.locator('#s1-3 .scene-3-2 summary').first().click();assert.equal(await page.locator('.diet-row').count(),4);}
    await page.evaluate(()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'));
    await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
+   // The parchment extends beyond the text column. Check real media
+   // bounds so a viewport-wide image cannot escape the paper unnoticed.
+   const spills = await page.evaluate(() => {
+    const errors = [];
+    for (const sheet of document.querySelectorAll('.story-block')) {
+     const box = sheet.getBoundingClientRect();
+     const gutter = Math.abs(parseFloat(getComputedStyle(sheet, '::before').left));
+     for (const media of sheet.querySelectorAll('img,svg,iframe')) {
+      const r = media.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if (r.left < box.left-gutter+2 || r.right > box.right+gutter-2 ||
+          r.top < box.top+8 || r.bottom > box.bottom-8) {
+       errors.push([sheet.id, media.getAttribute('src') || media.tagName]);
+      }
+     }
+    }
+    return errors;
+   });
+   assert.deepEqual(spills, [], p+' media outside scroll at '+width);
    const imageInfo=page.locator('.documentary-photo:visible .v2-image-info summary').first();
    if(await imageInfo.count()){await imageInfo.click();assert.equal(await imageInfo.locator('..').getAttribute('open'),'');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' information overflow '+width);await imageInfo.click();assert.equal(await imageInfo.locator('..').getAttribute('open'),null);}
    if(p==='exhibit-cat'){await page.locator('#s1-1 .documentary-extension summary').first().click();await page.locator('#s1-3 .scene-3-2 summary').first().click(); const oldInfo=page.locator('.prey-gallery .cat-image-info summary').first();await oldInfo.click();assert.equal(await oldInfo.locator('..').getAttribute('open'),'');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,p+' legacy photo info overflow '+width);await oldInfo.click();assert.equal(await oldInfo.locator('..').getAttribute('open'),null);}

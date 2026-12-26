@@ -96,38 +96,29 @@
       body.style.opacity = 1 - ease((distance - 0.14) / 0.25);
     }
 
-    // Let a partially turned page settle without changing the user's scroll position.
-
-    let timer, frame, position, target, previousTime;
-    function paint(t) {
-      chapters.forEach((chapter, i) => reveal(chapter, i, t));
-    }
-    function animate(now) {
-      const delta = Math.min(50, now - previousTime);
-      previousTime = now;
-      position += (target - position) * (1 - Math.exp(-delta / 72));
-      if (Math.abs(target - position) < 0.002) {
-        position = target;
-        frame = null;
-      } else frame = requestAnimationFrame(animate);
-      paint(position);
-    }
-    function moveToPage(value) {
-      target = value;
-      if (
-        position === undefined ||
-        motion.matches ||
-        Math.abs(target - position) > 1.1
-      ) {
-        cancelAnimationFrame(frame);
-        frame = null;
-        position = target;
-        paint(position);
-      } else if (!frame) {
-        previousTime = performance.now();
-        frame = requestAnimationFrame(animate);
+    // Only a chapter change turns the scroll. The background still follows
+    // continuous wheel/touch input, including pauses within a chapter.
+    let frame;
+    function turnPage(from, to) {
+      cancelAnimationFrame(frame);
+      for (const [i, chapter] of chapters.entries()) {
+        if (i !== from && i !== to) reveal(chapter, i, to);
       }
+      if (from < 0 || motion.matches || from === to) {
+        chapters.forEach((chapter, i) => reveal(chapter, i, to));
+        return;
+      }
+      const start = performance.now();
+      const direction = Math.sign(to - from);
+      function turn(now) {
+        const progress = clamp((now - start) / 540);
+        reveal(chapters[from], from, from + direction * progress);
+        reveal(chapters[to], to, to - direction * (1 - progress));
+        if (progress < 1) frame = requestAnimationFrame(turn);
+      }
+      turn(start);
     }
+
     function render() {
       const progress =
         last *
@@ -135,7 +126,11 @@
           -journey.getBoundingClientRect().top /
             Math.max(1, journey.offsetHeight - stage.offsetHeight),
         );
-      const active = Math.round(progress);
+      // A small dead band keeps trackpad jitter from reversing a turn.
+      const active =
+        current >= 0 && Math.abs(progress - current) < 0.56
+          ? current
+          : Math.round(progress);
       const t = motion.matches ? active : progress;
       images.forEach((image, i) => {
         // The cover and first chapter share one continuous camera move.
@@ -146,9 +141,6 @@
           "scale(" + (motion.matches ? 1 : 1 + zoom) + ")";
       });
 
-      clearTimeout(timer);
-      moveToPage(t);
-      if (t !== active) timer = setTimeout(() => moveToPage(active), 230);
       const travel = motion.matches ? 0 : t;
       $(".grain").style.transform =
         "translateY(" +
@@ -169,6 +161,7 @@
       $(".count b").style.transform =
         "scaleX(" + (progress + 1) / scenes.length + ")";
       if (active === current) return;
+      turnPage(current, active);
       current = active;
       $("output").textContent = "0" + active;
       prev.disabled = !active;
@@ -210,7 +203,10 @@
     });
     addEventListener("scroll", render, { passive: true });
     addEventListener("resize", render);
-    motion.addEventListener("change", render);
+    motion.addEventListener("change", () => {
+      if (motion.matches) turnPage(current, current);
+      render();
+    });
     render();
 
     return;
@@ -250,21 +246,32 @@
     const distance = motion.matches ? 0 : Math.min(1, scrollY / h);
     const tops = Array.from(active, (section) => [
       section,
-      section.getBoundingClientRect().top,
+      section.getBoundingClientRect(),
     ]);
     bar.style.setProperty("--progress", progress);
     cover.style.setProperty("--travel", distance);
-    for (const [section, top] of tops) {
-      const fold = motion.matches
-        ? 0
-        : Math.max(0, Math.min(1, (top / h - 0.62) / 0.38));
-      section.style.setProperty("--fold", fold);
+    for (const [section, bounds] of tops) {
+      // Roll out the first screen of paper, then let long sections flow
+      // normally. Keep the layout height (and all anchor positions) fixed.
+      const entered = Math.max(0, h - bounds.top);
+      const open =
+        motion.matches ||
+        entered >= 0.72 * h ||
+        section.matches(":focus-within")
+          ? bounds.height
+          : Math.min(
+              bounds.height,
+              22 + entered * (0.48 + (0.96 * entered) / h),
+            );
+      section.style.setProperty("--rolled", bounds.height - open + "px");
     }
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
   }
   rolls.forEach((el) => observer.observe(el));
+  document.addEventListener("focusin", schedule);
+  document.addEventListener("focusout", schedule);
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", schedule);
   motion.addEventListener("change", schedule);
