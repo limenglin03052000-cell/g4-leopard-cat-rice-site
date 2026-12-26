@@ -194,3 +194,16 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
 
 /* Room 04 / 4.1: separate the life reading scene from the next section. */
 @media(min-width:901px){.room-v2.room-coexist #s4-1>.coexist-life{min-height:100svh;margin-bottom:20svh}}
+
+/* 4.3: image and reading copy side by side, without changing tab behavior. */
+.room-v2.room-coexist #s4-3 .choice-panel>figure img{width:100%;max-height:none;height:auto}
+.room-v2.room-coexist #s4-3 .method-copy p{max-width:none;text-wrap:pretty}
+.room-v2.room-coexist #s4-3 .method-copy .method-reading-break{display:none}
+@media(min-width:901px){
+ .room-v2.room-coexist #s4-3{width:min(100%,76vw)}
+ .room-v2.room-coexist #s4-3 .choice-panel:not([hidden]){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:5vw;row-gap:12px;align-items:center}
+ .room-v2.room-coexist #s4-3 .choice-panel>h3{grid-column:1/-1;margin:0}
+ .room-v2.room-coexist #s4-3 .choice-panel>figure{grid-column:1;width:100%;max-width:var(--photo-max,100%);margin:0;justify-self:start}
+ .room-v2.room-coexist #s4-3 .method-copy{grid-column:2;min-width:0}
+}
+.room-v2.room-coexist #s4-3 .choice-panel[hidden]{display:none!important}
