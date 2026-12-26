@@ -108,3 +108,14 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
  .room-land #s2-4>.v2-copy .land-reading-break{display:revert}
  .room-land .land-transition-scene>.room-transition{width:max(100%,17em);max-width:calc(60vw - 24px);flex-shrink:0;text-wrap:wrap}
 }
+
+/* Room 03 / 3.1: right reading scene, centered habitat interaction. */
+.room-risk #s3-1 .risk-reading-break{display:none}
+.room-risk #s3-1 .risk-habitat-intro>.v2-copy{width:100%;max-width:none;margin:0}
+.room-risk #s3-1 .risk-habitat-intro>.story-head{margin:0 0 24px;text-align:left;justify-content:flex-start}
+@media(min-width:901px){
+ .room-risk #s3-1 .risk-habitat-intro{box-sizing:border-box;width:33vw;max-width:100%;margin-inline:auto 9%;min-height:65svh;padding-block:48px;display:flex;flex-direction:column;justify-content:center;text-align:left}
+ .room-risk #s3-1 .risk-habitat-intro>.v2-copy p{max-width:none;line-height:2.1;text-wrap:wrap}
+ .room-risk #s3-1 .risk-reading-break{display:revert}
+ .room-risk #s3-1>.v2-interaction{box-sizing:border-box;width:66vw;max-width:100%;margin:clamp(40px,8vh,96px) auto 0}
+}
