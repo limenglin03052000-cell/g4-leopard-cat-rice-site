@@ -74,3 +74,7 @@ html.large-type .room-v2 #s2-4>.documentary-pair>article>h3{position:static;writ
 .room-land #s2-1 .land-map-intro>.v2-copy p{max-width:none;line-height:2.1;text-wrap:pretty}
 .room-land #s2-1>.v35-scale-map{padding-top:clamp(32px,7vh,90px)}
 @media(max-width:900px){.room-land #s2-1 .land-map-intro{width:min(100%,36rem);padding-block:36px}}
+
+/* Semantic line breaks only in the room 02 reading scene. */
+.room-land #s2-1 .land-reading-break{display:none}
+@media(min-width:901px){.room-land #s2-1 .land-reading-break{display:revert}.room-land #s2-1 .land-map-intro>.v2-copy p{text-wrap:wrap}}
