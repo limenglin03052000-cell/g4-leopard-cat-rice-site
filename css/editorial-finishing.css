@@ -100,3 +100,11 @@ html.large-type .room-v2 #s2-4>.documentary-pair>article>h3{position:static;writ
  .room-land .land-transition-scene .land-reading-break{display:revert}
 }
 html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;writing-mode:horizontal-tb;white-space:normal}
+
+/* Room 02 finale: preserve the shared left axis, size lines in font units. */
+.room-land #s2-4>.v2-copy .land-reading-break{display:none}
+@media(min-width:901px){
+ .room-land #s2-4>.documentary-pair+.v2-copy p{width:max(100%,25em);max-width:calc(60vw - 24px);text-wrap:wrap}
+ .room-land #s2-4>.v2-copy .land-reading-break{display:revert}
+ .room-land .land-transition-scene>.room-transition{width:max(100%,17em);max-width:calc(60vw - 24px);flex-shrink:0;text-wrap:wrap}
+}
