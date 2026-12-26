@@ -216,3 +216,12 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
 @media(min-width:901px){
  .room-v2.room-coexist #s4-3 .choice-panels>.choice-panel[hidden]{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:5vw;row-gap:12px;align-items:center}
 }
+
+/* Separate the product and closing reading scenes in room 04. */
+@media(min-width:901px){
+ .room-v2.room-coexist #s4-4 .coexist-product{min-height:100svh;margin-top:clamp(100px,25svh,300px);align-items:center;grid-template-rows:auto;align-content:center}
+ .room-v2.room-coexist #s4-4 .coexist-product>.v2-copy,.room-v2.room-coexist #s4-4 .coexist-product>figure{grid-row:1;align-self:center;margin-block:0}
+ .room-v2.room-coexist #s4-4 .coexist-product>.v2-copy{grid-column:1}
+ .room-v2.room-coexist #s4-4 .coexist-product>figure{grid-column:2}
+}
+.room-v2.room-coexist .room-transition{min-height:calc(100svh - var(--top,60px));margin-top:clamp(100px,25svh,300px);padding-block:48px;display:block;align-content:center}
