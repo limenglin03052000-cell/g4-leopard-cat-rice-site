@@ -49,9 +49,7 @@
   function setGain(node, value, time = 0.45) {
     node.gain.setTargetAtTime(value, context.currentTime, time);
   }
-  function mix() {
-    frame = 0;
-    if (!running()) return;
+  function levels() {
     let inside = 1;
     if (hero) {
       const rect = hero.getBoundingClientRect();
@@ -64,8 +62,51 @@
       }
       inside = inside * inside * (3 - 2 * inside);
     }
+    return inside;
+  }
+  function mix() { frame = 0;
+    if (!running()) return;
+    const inside = levels();
     if (tracks.crickets) setGain(tracks.crickets.gain, 0.36 * (1 - inside));
     setGain(tracks.music.gain, 0.33 * inside);
+  }
+  // Local previews cannot fetch file URLs with Web Audio. Use the same
+  // recordings and scroll positions via media elements in that case.
+  if (location.protocol === "file:") {
+    const music = new Audio("assets/sound/field-ambient.mp3");
+    const crickets = hero ? new Audio("assets/sound/field-crickets.mp3") : null;
+    const audio = crickets ? [music, crickets] : [music];
+    for (const track of audio) track.loop = true;
+    function balance() {
+      const inside = levels();
+      music.volume = 0.33 * inside;
+      if (crickets) crickets.volume = 0.36 * (1 - inside);
+    }
+    function setLocalState(active, label) {
+      button.setAttribute("aria-pressed", String(active));
+      button.setAttribute("aria-label", label);
+      button.title = label;
+    }
+    function pauseLocal() {
+      audio.forEach(track => track.pause());
+      setLocalState(false, "開啟環境音");
+    }
+    button.addEventListener("click", async () => {
+      if (!music.paused) return pauseLocal();
+      balance();
+      try {
+        await Promise.all(audio.map(track => track.play()));
+        setLocalState(true, "關閉環境音");
+      } catch (_) {
+        pauseLocal();
+        setLocalState(false, "環境音暫時無法播放，點選重試");
+      }
+    });
+    window.addEventListener("pagehide", pauseLocal);
+    window.addEventListener("scroll", balance, {passive:true});
+    window.addEventListener("resize", balance);
+    pauseLocal();
+    return;
   }
   function requestMix() {
     if (hero && running() && !frame) frame = requestAnimationFrame(mix);

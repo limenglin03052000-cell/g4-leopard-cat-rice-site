@@ -1,89 +1,120 @@
-// Run against the existing local server: node tests/check-home-opening.cjs
+// Run against a local HTTP preview with Playwright installed.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const base = process.env.BASE_URL || "http://127.0.0.1:8000";
-const isPreview = () => document.querySelector(".hero-image").currentSrc.startsWith("data:image/webp;base64,");
-const isFull = () => document.querySelector(".hero-image-full")?.naturalWidth === 2048 &&
-  document.querySelector(".hero-image-full").currentSrc.endsWith("/home-rice-field.png");
-const openingReady = () => document.querySelector(".hero-stage").classList.contains("home-copy-ready");
-const state = () => {
-  const stage = document.querySelector(".hero-stage");
-  const photo = document.querySelector(".hero-photo");
-  const image = document.querySelector(".hero-image");
-  const title = document.querySelector(".hero-left");
-  return {
-    stage: stage.getBoundingClientRect().top,
-    titleTop: title.getBoundingClientRect().top,
-    opacity: Number(getComputedStyle(title).opacity),
-    transform: getComputedStyle(photo).transform,
-    filter: getComputedStyle(image).filter,
-    background: getComputedStyle(photo).backgroundImage,
-    indexBackground: getComputedStyle(document.querySelector(".hero-index")).backgroundColor,
-    overflow: document.documentElement.scrollWidth - innerWidth
-  };
-};
+const { pathToFileURL } = require("node:url");
+const base = process.env.BASE_URL || "http://127.0.0.1:8765";
+const chapters = ["intro", "cat", "land", "risk", "coexist", "future"];
+async function checkAudio(page) {
+  const button = page.locator("#soundscape-toggle");
+  assert.equal(await button.getAttribute("aria-pressed"), "false");
+  await button.click();
+  await page.waitForSelector("#soundscape-toggle[aria-pressed=true]", {
+    timeout: 6000,
+  });
+  await button.click();
+  assert.equal(await button.getAttribute("aria-pressed"), "false");
+}
 (async () => {
-  const browser = await chromium.launch({headless:true, ...(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {})});
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH || undefined,
+  });
   const errors = [];
   try {
-    for (const width of [1440,820,390,320]) {
-      const context = await browser.newContext({viewport:{width,height:width>820?900:width>390?1180:844},reducedMotion:"no-preference"});
-      const page = await context.newPage();
-      page.on("pageerror", error => errors.push(error.message));
-      // Cold cache and delayed original: the photograph is already visible.
-      let release;
-      const gate = new Promise(resolve => { release=resolve; });
-      await page.route("**/home-rice-field.png", async route => { await gate; await route.continue(); });
-      await page.goto(base+"/index.html",{waitUntil:"domcontentloaded"});
-      await page.waitForFunction(openingReady);
-      assert.equal(await page.evaluate(isPreview),true);
-      assert.equal(await page.locator(".hero-photo").count(),1);
-      assert.equal(await page.locator(".hero-image:visible").count(),1);
-      assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector(".hero-image")).filter),"blur(7px)");
-      release();
-      await page.waitForFunction(isFull);
-      await page.waitForFunction(()=>document.querySelector(".hero-stage").classList.contains("home-photo-ready"));
-      await page.waitForFunction(()=>Number(getComputedStyle(document.querySelector(".hero-foot")).opacity)===1 &&
-        ["none","blur(0px)"].includes(getComputedStyle(document.querySelector(".hero-image")).filter));
-      const start=await page.evaluate(state);
-      assert.equal(start.background,"none");
-      assert.equal(start.overflow,0);
-      await page.evaluate(()=>window.scrollTo({top:Math.round(innerHeight*.8),behavior:"instant"}));
-      await page.waitForFunction(previous => getComputedStyle(document.querySelector(".hero-photo")).transform !== previous,start.transform,{timeout:5000});
-      const middle=await page.evaluate(state);
-      assert.ok(Math.abs(middle.stage)<2);
-      assert.ok(Math.abs(middle.titleTop-start.titleTop)<2);
-      assert.equal(middle.opacity,1);
-      assert.notEqual(middle.transform,start.transform);
-      await page.evaluate(()=>window.scrollTo({top:document.querySelector(".hero-journey").offsetHeight,behavior:"instant"}));
-      await page.waitForFunction(()=>!document.documentElement.classList.contains("opening-active"),null,{timeout:5000});
-      assert.equal(await page.locator(".hero-index .toc-list a").count(),5);
-      assert.equal((await page.evaluate(state)).indexBackground,"rgb(228, 229, 215)");
-      assert.equal((await page.evaluate(state)).overflow,0);
-      assert.ok(await page.locator("#menu-toggle").isVisible());
-      await page.locator("#menu-toggle").click();
-      assert.ok(await page.locator("#site-nav").isVisible());
-      await context.close();
-      console.log(width+"px: preview, full image, pan, fixed text, index, menu OK");
+    for (const [width, height] of [
+      [1440, 900],
+      [390, 844],
+      [320, 640],
+      [844, 390],
+    ]) {
+      const page = await browser.newPage({ viewport: { width, height } });
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(base + "/index.html");
+      await page.evaluate(() => document.fonts.ready);
+      await checkAudio(page);
+      await page.waitForFunction(
+        () => document.querySelector(".hero-image-full")?.naturalWidth === 2048,
+      );
+      for (const i of [0, 1, 2, 3, 4, 5, 4, 2, 0]) {
+        await page.evaluate(
+          (i) => scrollTo({ top: i * innerHeight, behavior: "instant" }),
+          i,
+        );
+        await page.waitForFunction(
+          ({ i, chapters }) =>
+            document.querySelector("output").textContent === "0" + i &&
+            document
+              .querySelector(".stage section:not([inert]) a")
+              ?.getAttribute("href") ===
+              "exhibit-" + chapters[i] + ".html",
+          { i, chapters },
+          { timeout: 2500 },
+        );
+        await page.waitForTimeout(350);
+        const bounds = await page.evaluate(() => {
+          const copy = document
+            .querySelector(".stage section:not([inert])")
+            .getBoundingClientRect();
+          return [
+            copy.top,
+            copy.bottom,
+            document.querySelector(".topbar").getBoundingClientRect().bottom,
+            document.querySelector(".journey-controls").getBoundingClientRect()
+              .top,
+          ];
+        });
+        assert(
+          bounds[0] >= bounds[2] - 2 && bounds[1] <= bounds[3] + 2,
+          width + " scene " + i + " overlap " + bounds,
+        );
+      }
+      assert.equal(await page.locator(".toc-list a").count(), 5);
+      await page.click("#menu-toggle");
+      assert(await page.isVisible("#site-nav"));
+      await page.keyboard.press("Escape");
+      await page.mouse.wheel(0, height);
+      await page.waitForFunction(
+        () => document.querySelector("output").value === "01",
+      );
+      await page.close();
+      console.log(
+        width,
+        "cover, chapter links, reverse scrolling, controls and audio OK",
+      );
     }
+    const local = await browser.newPage();
+    await local.goto(pathToFileURL(process.cwd() + "/index.html").href);
+    await checkAudio(local);
     const fail = await browser.newPage();
-    fail.on("pageerror", error=>errors.push(error.message));
-    await fail.route("**/home-rice-field.png",route=>route.abort());
-    await fail.goto(base+"/index.html");
-    await fail.waitForFunction(()=>document.querySelector(".hero-stage").classList.contains("home-photo-ready"));
-    assert.equal(await fail.evaluate(isPreview),true);
-    await fail.close();
-    const reduced = await browser.newPage({reducedMotion:"reduce"});
-    await reduced.goto(base+"/index.html");
-    await reduced.waitForFunction(isFull);
-    assert.equal(await reduced.evaluate(()=>getComputedStyle(document.querySelector(".hero-image")).filter),"none");
-    await reduced.close();
-    const nojs=await browser.newPage({javaScriptEnabled:false});
-    await nojs.goto(base+"/index.html");
-    assert.equal(await nojs.locator(".hero-image").isVisible(),false);
-    assert.ok((await nojs.evaluate(state)).background.includes("home-rice-field.png"));
-    await nojs.close();
-    assert.deepEqual(errors,[]);
-    console.log("Original failure, reduced motion, no JavaScript: OK");
-  } finally { await browser.close(); }
-})().catch(error=>{console.error(error);process.exit(1)});
+    await fail.route("**/home-rice-field.png", (route) => route.abort());
+    await fail.goto(base + "/index.html");
+    await fail.waitForFunction(() =>
+      document
+        .querySelector(".hero-stage")
+        .classList.contains("home-photo-ready"),
+    );
+    assert(
+      (await fail.locator(".hero-image").getAttribute("src")).startsWith(
+        "data:image/webp",
+      ),
+    );
+    const reduced = await browser.newPage({ reducedMotion: "reduce" });
+    await reduced.goto(base + "/index.html");
+    await reduced.click("#scroll");
+    await reduced.waitForSelector(
+      '.stage section:not([inert]) a[href="exhibit-cat.html"]',
+    );
+    assert.equal(await reduced.locator(".grain").isVisible(), false);
+    const nojs = await browser.newPage({ javaScriptEnabled: false });
+    await nojs.goto(base + "/index.html");
+    assert.equal(await nojs.locator(".toc-list a:visible").count(), 5);
+    assert.deepEqual(errors, []);
+    console.log(
+      "Local audio, image fallback, reduced motion and no-JS navigation OK",
+    );
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

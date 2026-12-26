@@ -8,11 +8,13 @@ import re
 from collections import Counter
 
 root=Path(__file__).resolve().parents[1]
-pages={p.name:html.parse(str(p)) for p in root.glob('*.html')}
+pages={p.name:html.parse(str(p),html.HTMLParser()) for p in root.glob('*.html')}
 expected={'exhibit-intro.html':0,'exhibit-cat.html':3,'exhibit-land.html':4,'exhibit-risk.html':3,'exhibit-coexist.html':5,'exhibit-future.html':3,'exhibit-sources.html':5}
 link_count=asset_count=interaction_count=0
 for name,doc in pages.items():
- assert not doc.parser.error_log, (name, list(doc.parser.error_log))
+ # libxml's HTML4 parser reports HTML5 and SVG elements as unknown.
+ errors=[err for err in doc.parser.error_log if err.type_name!='HTML_UNKNOWN_TAG']
+ assert not errors, (name,errors)
  ids=Counter(doc.xpath('//*[@id]/@id'))
  assert all(c==1 for c in ids.values()),(name,ids)
  assert len(doc.xpath('//h1'))==1,(name,'heading')
@@ -40,7 +42,7 @@ for name,doc in pages.items():
    assert len(group.xpath('.//*[@id=$id and @data-panel=$key]',id=target,key=key))==1,(name,key)
   interaction_count+=len(buttons)
  for img in doc.xpath('//img'):
-  assert img.get('alt'),name
+  assert img.get('alt') or (img.get('alt')=='' and (img.xpath('ancestor::*[@aria-hidden="true"]') or 'site-footer-emblem' in img.get('class',''))),name
 for f in (root/'css').glob('*.css'):
  text=f.read_text()
  # Basic delimiter/string validation; not a browser CSS conformance test.

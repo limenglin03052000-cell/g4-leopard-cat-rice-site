@@ -10,7 +10,7 @@
 ## 網站瀏覽
 
 - [線上展覽（GitHub Pages）](https://limenglin03052000-cell.github.io/g4-leopard-cat-rice-site/)：實際展示版本依 Pages 部署設定而定。
-- 本展原始碼位於 `neighbors-exhibition-v01` 分支。
+- 卷軸整合版位於 `feature/neighbors-scroll`，五章內容與紀實影像沿用 `neighbors-exhibition-v01`。整合分支未部署。
 
 本網站採靜態網頁架構，無須額外建置程序或後端 API。於專案根目錄執行：
 
@@ -33,6 +33,10 @@ python3 -m http.server 8000
 | `exhibit-future.html` | 05 未來的選擇 |
 | `exhibit-sources.html` | 關於本展、策展團隊、參考資料與素材來源 |
 
+## 卷軸導覽
+
+首頁可用滾輪、觸控、方向鍵或畫面下方按鈕切換五幕，展區連結會開啟完整內容。右上角可切換大字、環境音與目錄。使用本機伺服器預覽可保留跨頁音效設定，直接開啟檔案時則需在各頁手動開啟音效。兩張 OpenStreetMap 地圖需網路連線。
+
 ## 網站設計與維護
 
 - `css/`：版面、字體、響應式設計及視覺樣式。
@@ -52,14 +56,16 @@ python3 -m http.server 8000
 
 ```sh
 python tests/check-static.py
+python tests/check-v34.py
 node tests/check-interactions.cjs
 node --check js/rooms.js
 node --check js/exhibition.js
 ```
 
-靜態檢查須安裝 lxml。瀏覽器測試須安裝 Playwright 與 Chromium，並先啟動本機伺服器：
+靜態與圖片檢查須安裝 lxml、Pillow。瀏覽器測試須安裝 Playwright 與 Chromium，並先啟動本機伺服器：
 
 ```sh
+BASE_URL=http://127.0.0.1:8000 node tests/check-home-opening.cjs
 EXHIBIT_URL=http://127.0.0.1:8000 node tests/check-rooms.cjs
 ```
 
@@ -70,5 +76,5 @@ EXHIBIT_URL=http://127.0.0.1:8000 node tests/check-rooms.cjs
 ## 策展團隊
 
 靜宜大學中國文學系｜第四組  
-指導教師：陳品孜、汪淑珍  
+授課教師｜劉國有、汪淑珍、黃慧鳳
 組員：文彤茵、孫浩恩、林廷紘、黎孟林

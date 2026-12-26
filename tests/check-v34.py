@@ -37,6 +37,13 @@ for name in NAMES:
     for g in doc.xpath('//*[@data-interactive]'):
         assert len(g.xpath('.//button[@data-choice]'))==expected_interactions.pop(g.get('data-interactive'))
     for fig in doc.xpath('//figure[contains(concat(" ",normalize-space(@class)," ")," documentary-photo ")]'):
+        if 'v2-cover-photo' in fig.get('class','').split():
+            # The final chapter covers use their original files, outside the documentary registry.
+            img, = fig.xpath('.//img')
+            assert img.get('alt') and img.get('src').startswith('room-01-images/exhibition-covers-final/')
+            with Image.open(ROOT/img.get('src')) as im:
+                im.verify()
+            continue
         key=fig.get('data-image-slot'); assert key not in seen and key in registry,key
         seen.add(key); r=registry[key]
         manifest_key=r.get('manifestKey',key)
@@ -73,9 +80,9 @@ assert len(cat.xpath('//*[@class="feature-switch"]/button[@data-feature]'))==3
 land=html.parse(str(ROOT/'exhibit-land.html'))
 assert len(land.xpath('//*[@data-interactive="land-scale"]//iframe'))==2
 assert land.xpath('//*[@id="land-scale-local"]//iframe[contains(@title,"並非石虎監測位置")]')
-assert land.xpath('//*[@id="s2-1"]/details//p[contains(.,"不是生態監測資料")]')
+assert land.xpath('//*[@id="s2-1"]/details//p[contains(.,"地理底圖不繪製石虎點位")]')
 assert not land.xpath('//figcaption[contains(.,"若地圖無法顯示") or contains(.,"地理底圖：")]')
-assert land.xpath('//*[@id="s2-1"]/details//p[contains(text(),"不是生態監測資料")]')
+assert land.xpath('//*[@id="s2-1"]/details//p[contains(text(),"非石虎觀測位置")]')
 assert '南投草屯' in registry['05-3-caotun-closing-landscape']['caption']
 print(f'{len(seen)} new documentary figures: bytes/dimensions/sources/widths and 4 interaction groups verified.')
 
@@ -87,7 +94,7 @@ for name in NAMES:
     for fig in doc.xpath('//figure[.//img]'):
         assert len(fig.xpath('.//details[summary]'))==1
     assert not doc.xpath('//details[contains(@class,"v2-sources") or contains(@class,"cat-room-sources")]')
-    assert len(doc.xpath('//main//a[@href=$url]',url=f'exhibit-sources.html#sources-{name}'))==1
+    assert len(doc.xpath('//footer//a[@href=$url]',url=f'exhibit-sources.html#sources-{name}'))==1
     for a in doc.xpath('//main//a[starts-with(@href,"http") and not(ancestor::details)]'):
         assert a.xpath('ancestor::section[@id="s2-1"]') or (name=='coexist' and a.xpath('ancestor::section[@id="s4-5"]')),a.get('href')
     assert source.xpath('//*[@id=$id]',id=f'sources-{name}')
