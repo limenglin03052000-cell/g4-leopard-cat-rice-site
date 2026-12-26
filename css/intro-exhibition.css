@@ -26,3 +26,15 @@ html.large-type .room-intro .intro-story p,html.large-type .room-intro .cover-le
  .room-intro .intro-cover-caption .core-question{font-size:1rem;letter-spacing:.03em}
  .room-intro .intro-story{min-height:65svh;margin-block:65px 100px}
 }
+
+/* Approved desktop composition, measured against the viewport.
+   Title center 8%, image starts at 40%, ends at 96%.
+   Title spans both rows so its height cannot push the caption down. */
+@media(min-width:701px){
+ .room-intro .room-cover{width:100vw;max-width:none;margin-inline:calc(50% - 50vw);box-sizing:border-box;padding-inline:0;grid-template-columns:16% 24% 56% 4%;column-gap:0;row-gap:1.4vw;grid-template-rows:auto auto;align-content:start}
+ .room-intro .cover-copy{grid-column:1;grid-row:1 / 3;justify-self:center;align-self:start}
+ .room-intro .cover-photo{grid-column:3;grid-row:1;align-self:start;position:relative}
+ .room-intro .cover-photo figcaption{position:absolute;right:0;bottom:0;margin:0;background:var(--surface);padding:0 5px}
+ .room-intro .cover-photo figcaption details[open]{max-width:100%;padding:4px 8px}
+ .room-intro .intro-cover-caption{grid-column:3;grid-row:2;align-self:start}
+}
