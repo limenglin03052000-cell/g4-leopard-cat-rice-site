@@ -225,3 +225,8 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
  .room-v2.room-coexist #s4-4 .coexist-product>figure{grid-column:2}
 }
 .room-v2.room-coexist .room-transition{min-height:calc(100svh - var(--top,60px));margin-top:clamp(100px,25svh,300px);padding-block:48px;display:block;align-content:center}
+
+/* Room 04: center the closing text axis and raise its reading position. */
+@media(min-width:901px){
+ .room-v2.room-coexist .room-transition{width:min(100%,46vw);margin-inline:auto;padding-block:48px calc(48px + 30svh)}
+}
