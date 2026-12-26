@@ -191,3 +191,6 @@ html.large-type .room-land #s2-4>.documentary-pair>article>h3{position:static;wr
 @media(min-width:901px){
  .room-v2.room-coexist #s4-4 .coexist-product{box-sizing:border-box;min-height:100svh;padding-block:48px;margin-top:0;align-items:center}
 }
+
+/* Room 04 / 4.1: separate the life reading scene from the next section. */
+@media(min-width:901px){.room-v2.room-coexist #s4-1>.coexist-life{min-height:100svh;margin-bottom:20svh}}
