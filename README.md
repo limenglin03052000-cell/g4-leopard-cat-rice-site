@@ -1,64 +1,74 @@
 # 土地上的鄰居｜石虎、人與農業的共存之路
 
-**V14 — triển khai khung triển lãm 策展腳本 V0.1 trên nhánh `neighbors-exhibition-v01`, dựa trên V13.**
+靜宜大學｜中國文學系  
+2026・數位人文地方策展專題實作｜第四組
 
-## Chạy website
+## 展覽簡介
 
-Website tĩnh, không cần build, API hoặc thư viện bên ngoài.
+本展從石虎的生活與棲地出發，透過南投農村及鹿光米農場的案例，探討農業生產與生態保育之間的關係，以及人與野生動物在同一片土地上共存的可能。
+
+## 網站瀏覽
+
+- [線上展覽（GitHub Pages）](https://limenglin03052000-cell.github.io/g4-leopard-cat-rice-site/)：實際展示版本依 Pages 部署設定而定。
+- 本展原始碼位於 `neighbors-exhibition-v01` 分支。
+
+本網站採靜態網頁架構，無須額外建置程序或後端 API。於專案根目錄執行：
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Mở http://localhost:8000. Có thể mở trực tiếp `index.html`; cần internet để truy cập các nguồn bên ngoài.
+開啟 http://localhost:8000 即可瀏覽。外部地圖及資料連結須連接網路。
 
-## Sửa đúng phần
+## 展覽架構
 
-| Tệp | Nội dung |
+| 網頁檔案 | 展覽內容 |
 | --- | --- |
-| `index.html` | Mở màn và năm mục lục V13; V14 chỉ sửa tên 展區 04 và thêm liên kết phụ đến 序言 / 關於本展. |
+| `index.html` | 展覽入口與目錄 |
 | `exhibit-intro.html` | 展覽序言 |
 | `exhibit-cat.html` | 01 認識石虎 |
 | `exhibit-land.html` | 02 同一片土地 |
 | `exhibit-risk.html` | 03 生存的難題 |
 | `exhibit-coexist.html` | 04 田間的共存 |
 | `exhibit-future.html` | 05 未來的選擇 |
-| `exhibit-sources.html` | 關於本展, nguồn và nguyên tắc sử dụng dữ liệu |
-| `css/rooms.css` | Hệ thiết kế chung của các trang bên trong; màu riêng ở đầu tệp, breakpoint ở cuối tệp. |
-| `js/rooms.js` | Tương tác nhận diện, địa lý,棲地, canh tác, vai trò; menu và chữ lớn. |
-| `css/index-links.css` | Hai liên kết phụ của mục lục. |
-| `css/style.css`, `js/exhibition.js`, `data/content.js` | Tệp V13 giữ nguyên để bảo toàn mở màn; nội dung tương tác mới nằm trong từng trang HTML, không đọc dữ liệu cũ. |
-| `images/` | Ảnh V13 với nguồn, giấy phép và chú thích; thay ảnh và cập nhật nguồn tại 關於本展 cùng lúc. |
+| `exhibit-sources.html` | 關於本展、策展團隊、參考資料與素材來源 |
 
-Mỗi trang có `story-block` với ID cố định theo số mục kịch bản (ví dụ `s4-3`). Các lựa chọn tương tác sử dụng `data-interactive`, `data-choice` và `data-panel`. Không cần sửa JavaScript khi thay nội dung hoặc ảnh trong một bảng tương tác, miễn giữ quan hệ giữa ID, nút và bảng.
+## 網站設計與維護
 
-## Những việc cần chốt trước khi công bố
+- `css/`：版面、字體、響應式設計及視覺樣式。
+- `js/`：導覽、互動功能及閱讀體驗。
+- `data/`：展覽相關資料與影像資訊。
+- `assets/`、`images/`：展覽素材。
 
-- Xác nhận tên chính thức học phần, giảng viên, phân công nhóm, thông tin nông trại và các nguồn.
-- Chứng nhận hiện hành, chi phí, sản lượng, doanh thu, trợ cấp và dữ liệu giám sát riêng của 鹿光米農場 vẫn là 待查證. Số liệu Nam Đầu được ghi rõ thời điểm và phạm vi, không suy diễn hiệu quả nông trại.
-- Ảnh đã được bố trí theo manifest VFinal-18. Nguồn, điểm chụp và trạng thái quyền sử dụng ghi trong nút i và 關於本展; cần xác nhận quyền trước khi công bố công khai.
-- Trang 02 giữ bản đồ ba cấp V35: bản sao bản đồ phân bố lịch sử chính thức và hai lớp địa lý OpenStreetMap. Vị trí 鹿光米農場 không phải điểm quan sát石虎.
-- Chưa công bố lên Pages hoặc thay đổi main.
+各章節使用固定識別碼（例如 `s4-3`）；修改內容時應保留章節識別碼、導覽連結及互動元件之間的對應關係。
 
-## Kiểm thử
+## 資料與素材
+
+參考文獻、影像來源及 AI 輔助使用說明列於「關於本展」。尚未確認授權的影像，正式公開使用前仍須確認使用權限。
+
+農業統計與石虎分布資料應依其調查年份及地理範圍解讀，不宜直接推論個別農場的保育成效。鹿光米農場的地圖標記代表農場位置，並非石虎觀察紀錄。
+
+## 測試與驗收
 
 ```sh
-python tests/check-static.py       # yêu cầu lxml
-node tests/check-interactions.cjs  # fixture mô phỏng sự kiện, không cần thư viện
+python tests/check-static.py
+node tests/check-interactions.cjs
 node --check js/rooms.js
 node --check js/exhibition.js
 ```
 
-Kiểm tra trình duyệt thật (cần Playwright và Chromium đã cài, server đang chạy):
+靜態檢查須安裝 lxml。瀏覽器測試須安裝 Playwright 與 Chromium，並先啟動本機伺服器：
 
 ```sh
 EXHIBIT_URL=http://127.0.0.1:8000 node tests/check-rooms.cjs
 ```
 
-Tùy chọn `CHROMIUM_PATH` nếu Chromium không do Playwright cài. Bài kiểm tra bao phủ desktop, iPad, điện thoại, menu, chế độ chữ lớn, liên kết và các nút tương tác. Lưu ý: môi trường tạo V14 không có Chromium thực thi, nên chưa chạy được bộ kiểm thử trình duyệt này. Đã chạy kiểm thử cấu trúc và fixture JavaScript.
+必要時可透過 `CHROMIUM_PATH` 指定 Chromium 路徑。正式展示前應確認不同裝置的版面、導覽、字體放大、地圖、互動功能及環境音。
 
-Website không gửi dữ liệu tương tác ra ngoài. Chế độ chữ lớn lưu trong trình duyệt; các nội dung tương tác vẫn hiển thị khi tắt JavaScript. Trang mở màn tiếp tục tôn trọng thiết lập giảm chuyển động.
+歷次影像修訂與驗收資訊請參閱[影像與驗收紀錄](docs/vfinal18-revision.md)。
 
-## VFinal-18｜最終修訂
+## 策展團隊
 
-Xem [影像與驗收紀錄](docs/vfinal18-revision.md) để đối chiếu các ảnh đã dùng, bản gốc thay thế, ảnh bỏ qua và giới hạn kiểm thử. Ảnh mới nằm trong assets/room-01…room-05; nguồn và kích thước trong data/rooms-v2-images.js, bố cục ảnh trong css/documentary.css. Giữ 18 chương, ID và điều hướng.
+靜宜大學中國文學系｜第四組  
+指導教師：陳品孜、汪淑珍  
+組員：文彤茵、孫浩恩、林廷紘、黎孟林
