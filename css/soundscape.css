@@ -1,0 +1,17 @@
+/* Small optional audio control, matching the existing navigation. */
+.topbar #soundscape-toggle {
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  flex-shrink:0; min-width:36px; border-bottom:1px solid transparent;
+}
+.topbar #soundscape-toggle[aria-pressed="true"] { border-bottom-color:currentColor; }
+.topbar #soundscape-toggle .soundscape-icon {
+  font-family:Georgia,serif; font-size:1.08rem; line-height:1; margin:0;
+  opacity:.64;
+}
+.topbar #soundscape-toggle[aria-pressed="true"] .soundscape-icon { opacity:1; }
+.topbar #soundscape-toggle .soundscape-label { margin:0; }
+.topbar #soundscape-toggle.is-loading { opacity:.65; }
+@media(max-width:390px) {
+  .topbar #soundscape-toggle .soundscape-label { display:none; }
+  .topbar #soundscape-toggle { min-width:34px; padding-inline:3px; }
+}
